@@ -12,6 +12,21 @@ if ($citySlug === 'sydney' && $spokeSlug === 'ecommerce-development') {
     require __DIR__ . '/includes/city-sydney-ecommerce.php';
     exit;
 }
+if ($citySlug === 'sydney' && $spokeSlug === 'small-business-web-design') {
+    require __DIR__ . '/includes/city-sydney-small-business.php';
+    exit;
+}
+$sydneyDedicatedSpokes = [
+    'website-development'   => __DIR__ . '/includes/sydney-spokes/website-development.php',
+    'wordpress-development' => __DIR__ . '/includes/sydney-spokes/wordpress-development.php',
+    'shopify-development'   => __DIR__ . '/includes/sydney-spokes/shopify-development.php',
+    'ui-ux-design'          => __DIR__ . '/includes/sydney-spokes/ui-ux-design.php',
+    'seo-services'          => __DIR__ . '/includes/sydney-spokes/seo-services.php',
+];
+if ($citySlug === 'sydney' && isset($sydneyDedicatedSpokes[$spokeSlug])) {
+    require $sydneyDedicatedSpokes[$spokeSlug];
+    exit;
+}
 if (($spokeResult['status'] ?? '') === 'unavailable') {
     require __DIR__ . '/503.php';
     exit;

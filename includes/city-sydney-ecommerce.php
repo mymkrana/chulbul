@@ -393,9 +393,7 @@ $cbd_geo_page = [
     <meta name="twitter:image" content="<?= $esc($shareImage) ?>">
     <meta name="twitter:image:alt" content="<?= $esc($shareImageAlt) ?>">
 
-    <!-- Non-blocking Typography (Denk One display + Inter body + JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Non-blocking Typography (Denk One display + Inter body + JetBrains Mono; preconnects provided once by header.php) -->
     <link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 

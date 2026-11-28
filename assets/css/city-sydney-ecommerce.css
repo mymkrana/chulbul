@@ -609,7 +609,7 @@ footer, footer h3, footer a, footer p, footer li, footer span, footer button,
   box-shadow: 0 22px 50px rgba(37, 41, 115, 0.2);
 }
 
-.syde-checklist-card > * { position: relative; z-index: 2; }
+.syde-checklist-card > :not(.syde-pat-stars) { position: relative; z-index: 2; }
 .syde-checklist-card h3 { margin: 8px 0 10px; font-size: 22px; color: #ffffff; }
 .syde-checklist-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.68; color: rgba(226, 232, 240, 0.88); }
 
@@ -668,7 +668,7 @@ footer, footer h3, footer a, footer p, footer li, footer span, footer button,
   overflow: hidden;
 }
 
-.syde-plat-card.is-popular > * { position: relative; z-index: 2; }
+.syde-plat-card.is-popular > :not(.syde-pat-stars) { position: relative; z-index: 2; }
 
 .syde-plat-icon {
   width: 50px;

@@ -194,8 +194,8 @@ $sydneyServices = [
         'icClass'    => 'syd-ic-navy',
         'title'      => 'Website Development',
         'desc'       => 'Clean frontend and backend engineering in PHP, Laravel, React or Next.js for fast loading, reliable forms, CRM webhooks and scalable custom functionality.',
-        'href'       => '/web-development',
-        'link_label' => 'View Web Development',
+        'href'       => '/city/sydney/website-development',
+        'link_label' => 'View Sydney Web Development',
     ],
     [
         'num'        => '04',
@@ -205,8 +205,8 @@ $sydneyServices = [
         'icClass'    => 'syd-ic-cyan',
         'title'      => 'WordPress Development',
         'desc'       => 'Lightweight custom WordPress builds structured for straightforward in-house editing, clean URL architecture, security hygiene and long-term stability.',
-        'href'       => '/wordpress-development',
-        'link_label' => 'View WordPress Development',
+        'href'       => '/city/sydney/wordpress-development',
+        'link_label' => 'View Sydney WordPress Dev',
     ],
     [
         'num'        => '05',
@@ -216,8 +216,8 @@ $sydneyServices = [
         'icClass'    => 'syd-ic-emerald',
         'title'      => 'Shopify Development',
         'desc'       => 'Dedicated Shopify theme customization, app consolidation, recurring subscription setup and mobile checkout polish for growing Australian retail brands.',
-        'href'       => '/shopify-development',
-        'link_label' => 'View Shopify Development',
+        'href'       => '/city/sydney/shopify-development',
+        'link_label' => 'View Sydney Shopify Dev',
     ],
     [
         'num'        => '06',
@@ -227,8 +227,8 @@ $sydneyServices = [
         'icClass'    => 'syd-ic-violet',
         'title'      => 'UI/UX Design',
         'desc'       => 'Wireframes, interactive Figma prototypes and accessible interface systems tested for readability and conversion clarity before development begins.',
-        'href'       => '/ui-ux-branding',
-        'link_label' => 'Explore UI/UX Design',
+        'href'       => '/city/sydney/ui-ux-design',
+        'link_label' => 'Explore Sydney UI/UX Design',
     ],
     [
         'num'        => '07',
@@ -238,8 +238,8 @@ $sydneyServices = [
         'icClass'    => 'syd-ic-coral',
         'title'      => 'Technical & On-Page SEO',
         'desc'       => 'Semantic headings, structured JSON-LD schema, metadata continuity, Core Web Vitals optimization and local NSW search architecture built cleanly into every page.',
-        'href'       => '/seo-digital-marketing',
-        'link_label' => 'View SEO Services',
+        'href'       => '/city/sydney/seo-services',
+        'link_label' => 'View Sydney SEO Services',
     ],
 ];
 
@@ -512,9 +512,7 @@ $_geo_meta = null;
     <meta name="twitter:image" content="<?= $esc($shareImage) ?>">
     <meta name="twitter:image:alt" content="<?= $esc($shareImageAlt) ?>">
 
-    <!-- Non-blocking Sydney Typography (Denk One display + Inter body + JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Non-blocking Sydney Typography (Denk One display + Inter body + JetBrains Mono; preconnects provided once by header.php) -->
     <link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 

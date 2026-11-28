@@ -1,0 +1,1253 @@
+/* ==========================================================================
+   Chulbul Design — Bespoke Sydney Small Business Web Design Page
+   File: assets/css/city-sydney-small-business.css (100% isolated under .sydsb-*)
+   Unified Sydney Spoke Family Visual System (matching Sydney Ecommerce craft)
+   Palette: Official Sydney Flag (#252973 Blue, #D52F33 Red, #F0BA19 Gold)
+            + Sydney Harbour Teal (#1B9BBB) + Coastal Sand (#FAF7F0)
+   ========================================================================== */
+
+:root {
+  --sydsb-ink: #101338;
+  --sydsb-blue: #252973;
+  --sydsb-blue-deep: #131645;
+  --sydsb-red: #D52F33;
+  --sydsb-red-wcag: #BA2125;
+  --sydsb-gold: #F0BA19;
+  --sydsb-teal: #1B9BBB;
+  --sydsb-teal-dark: #0e6f88;
+  --sydsb-sand: #FAF7F0;
+  --sydsb-body: #475569;
+  --sydsb-muted: #4b5563;
+  --sydsb-border: rgba(37, 41, 115, 0.13);
+  --sydsb-display: 'Denk One', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sydsb-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sydsb-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Consistent loaded font family (Inter body, Denk One headings, JetBrains Mono code) */
+html, body,
+nav, nav a, nav button, nav span, nav p, nav div, nav li,
+footer, footer h3, footer a, footer p, footer li, footer span, footer button, footer div,
+.cbd-cookie-banner, .cbd-cookie-banner p, .cbd-cookie-banner a, .cbd-cookie-banner span, .cbd-cookie-banner button,
+.sydsb-page,
+.sydsb-page p, .sydsb-page a, .sydsb-page li, .sydsb-page span, .sydsb-page strong, .sydsb-page em,
+.sydsb-page button, .sydsb-page div, .sydsb-page input, .sydsb-page select, .sydsb-page textarea,
+.sydsb-page summary, .sydsb-page label {
+  font-family: var(--sydsb-sans);
+}
+
+.sydsb-page {
+  color: var(--sydsb-ink);
+  background: #ffffff;
+  overflow-x: clip;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sydsb-page h1, .sydsb-page h2, .sydsb-page h3,
+.sydsb-page h1 span, .sydsb-page h2 span,
+.sydsb-page .sydsb-h1, .sydsb-page .sydsb-h2,
+.sydsb-page .sydsb-checklist-title, .sydsb-page .sydsb-rel-heading,
+.sydsb-page .sydsb-rel-heading span, .sydsb-page .sydsb-res-title,
+.sydsb-page .sydsb-tier-price, .sydsb-page .cbd-work-title, .sydsb-page .cbd-work-proj-title {
+  font-family: var(--sydsb-display);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.sydsb-page .sydsb-step-num,
+.sydsb-page .sydsb-tz-clock,
+.sydsb-page .sydsb-mock-url,
+.sydsb-page .sydsb-tag-chip,
+.sydsb-page code {
+  font-family: var(--sydsb-mono);
+}
+
+.sydsb-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.sydsb-inline-link {
+  color: #252973;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sydsb-inline-link:hover { color: #BA2125; }
+
+/* Crisp Uncovered Australian Flag Badge (2:1 official ratio) */
+.sydsb-au-flag {
+  display: inline-block;
+  width: 22px;
+  height: 11px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   1. SYDNEY SMALL BUSINESS HERO + SLEEK INTERACTIVE WEB DESIGN PREVIEW
+   ========================================================================== */
+.sydsb-hero {
+  position: relative;
+  background: linear-gradient(148deg, #131645 0%, #252973 48%, #104e64 100%);
+  color: #ffffff;
+  padding: 44px 0 88px;
+  overflow: hidden;
+}
+
+.sydsb-glow-1 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: -220px;
+  left: -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27, 155, 187, 0.44) 0%, rgba(37, 41, 115, 0.28) 50%, transparent 74%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.sydsb-glow-2 {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  top: -185px;
+  right: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(213, 47, 51, 0.34) 0%, rgba(240, 186, 25, 0.18) 48%, transparent 72%);
+  filter: blur(82px);
+  pointer-events: none;
+}
+
+.sydsb-glow-3 {
+  position: absolute;
+  width: 540px;
+  height: 380px;
+  bottom: -160px;
+  left: 36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 186, 25, 0.24) 0%, rgba(27, 155, 187, 0.18) 52%, transparent 74%);
+  filter: blur(82px);
+  pointer-events: none;
+}
+
+.sydsb-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sydsb-hero-split {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.sydsb-crumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.74);
+  margin-bottom: 18px;
+}
+
+.sydsb-crumb a {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.sydsb-crumb a:hover,
+.sydsb-crumb span[aria-current] { color: #F0BA19; font-weight: 700; }
+
+.sydsb-live-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(240, 186, 25, 0.36);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 18px;
+}
+
+.sydsb-tz-clock { color: #F0BA19; font-weight: 700; font-size: 11.5px; }
+
+.sydsb-h1 {
+  margin: 0 0 18px;
+  font-size: clamp(31px, 3.9vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.sydsb-h1-accent {
+  background: linear-gradient(100deg, #5eead4 0%, #7dd3fc 38%, #F0BA19 76%, #ff8a8c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sydsb-hero-lead {
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 1.72;
+  color: rgba(241, 245, 249, 0.88);
+  max-width: 580px;
+}
+
+.sydsb-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sydsb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.sydsb-btn:hover { transform: translateY(-2px); }
+
+.sydsb-btn-red {
+  background: linear-gradient(135deg, #BA2125 0%, #D52F33 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(213, 47, 51, 0.36);
+}
+
+.sydsb-btn-red:hover {
+  background: linear-gradient(135deg, #9f1b1e 0%, #BA2125 100%);
+  color: #ffffff;
+}
+
+.sydsb-btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(240, 186, 25, 0.44);
+  backdrop-filter: blur(10px);
+}
+
+.sydsb-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #F0BA19;
+  color: #ffffff;
+}
+
+.sydsb-btn-blue {
+  background: #252973;
+  color: #ffffff;
+}
+
+.sydsb-btn-blue:hover { background: #1B9BBB; color: #ffffff; }
+
+.sydsb-trust-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(241, 245, 249, 0.86);
+}
+
+.sydsb-trust-list li { display: inline-flex; align-items: center; gap: 7px; }
+.sydsb-trust-list i { color: #F0BA19; }
+
+/* Right Column: Sleek Dark Glass Small Business Web Design Preview */
+.sydsb-mock-shell {
+  border-radius: 26px;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #F0BA19 0%, #1B9BBB 48%, #D52F33 100%);
+  box-shadow: 0 30px 72px rgba(9, 12, 36, 0.56);
+}
+
+.sydsb-mock-window {
+  background: #0d1236;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.sydsb-mock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sydsb-mock-dots { display: inline-flex; gap: 6px; }
+.sydsb-mock-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.sydsb-mock-dots i:nth-child(1) { background: #D52F33; }
+.sydsb-mock-dots i:nth-child(2) { background: #F0BA19; }
+.sydsb-mock-dots i:nth-child(3) { background: #1B9BBB; }
+
+.sydsb-mock-url {
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.84);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.sydsb-mock-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 12px 16px 0;
+}
+
+.sydsb-mock-tab {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(226, 232, 240, 0.86);
+  border-radius: 10px;
+  padding: 8px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sydsb-mock-tab.is-active {
+  background: #F0BA19;
+  border-color: #F0BA19;
+  color: #131645;
+}
+
+.sydsb-mock-body { padding: 16px; }
+
+.sydsb-preview-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sydsb-site-card,
+.sydsb-lead-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.sydsb-site-visual {
+  height: 76px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(27, 155, 187, 0.32), rgba(37, 41, 115, 0.65));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.sydsb-tag-chip {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #F0BA19;
+  background: rgba(240, 186, 25, 0.16);
+  border: 1px solid rgba(240, 186, 25, 0.34);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.sydsb-site-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.sydsb-pills-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.sydsb-pills-mini span {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sydsb-pills-mini span.is-on {
+  background: rgba(27, 155, 187, 0.28);
+  border-color: #5eead4;
+  color: #ffffff;
+}
+
+.sydsb-lead-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: #F0BA19;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.sydsb-lead-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.88);
+  margin-bottom: 10px;
+}
+
+.sydsb-lead-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sydsb-lead-row:last-child { border-bottom: 0; padding-bottom: 0; font-weight: 800; color: #ffffff; }
+
+.sydsb-preview-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #BA2125;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sydsb-stack-strip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.sydsb-stack-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  color: rgba(226, 232, 240, 0.78);
+  margin-bottom: 8px;
+}
+
+.sydsb-stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sydsb-stack-pills span {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SHARED SECTION CHROME (TWIN SYSTEM WITH SYDNEY ECOMMERCE)
+   ========================================================================== */
+.sydsb-sec { padding: 74px 0; position: relative; }
+.sydsb-sec-sand { background: linear-gradient(180deg, #FAF7F0 0%, #ffffff 100%); }
+.sydsb-sec-cosmic {
+  background: linear-gradient(148deg, #131645 0%, #252973 52%, #0f4c61 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.sydsb-pat-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='140' viewBox='0 0 160 140'%3E%3Cg fill='none' stroke='%23F0BA19' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cline x1='80' y1='22' x2='52' y2='58'/%3E%3Cline x1='80' y1='22' x2='112' y2='62'/%3E%3Cline x1='52' y1='58' x2='80' y2='108'/%3E%3Cline x1='112' y1='62' x2='80' y2='108'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.16'%3E%3Cpolygon points='80,14 82,19 87,19 83,22 85,27 80,24 75,27 77,22 73,19 78,19'/%3E%3Cpolygon points='52,52 53.5,56 58,56 54.5,58.5 56,63 52,60.5 48,63 49.5,58.5 46,56 50.5,56'/%3E%3Cpolygon points='112,56 113.5,60 118,60 114.5,62.5 116,67 112,64.5 108,67 109.5,62.5 106,60 110.5,60'/%3E%3Cpolygon points='80,100 82,105 87,105 83,108 85,113 80,110 75,113 77,108 73,105 78,105'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 140px;
+}
+
+.sydsb-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 44px;
+  position: relative;
+  z-index: 2;
+}
+
+.sydsb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #BA2125;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  margin-bottom: 14px;
+}
+
+.sydsb-sec-cosmic .sydsb-kicker {
+  color: #F0BA19;
+  background: rgba(240, 186, 25, 0.14);
+  border-color: rgba(240, 186, 25, 0.34);
+}
+
+.sydsb-h2,
+.sydsb-rel-heading {
+  margin: 0 0 14px;
+  font-size: clamp(27px, 3.3vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--sydsb-ink);
+}
+
+.sydsb-sec-cosmic .sydsb-h2 { color: #ffffff; }
+
+.sydsb-grad {
+  background: linear-gradient(105deg, #252973 0%, #1B9BBB 52%, #D52F33 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sydsb-sec-cosmic .sydsb-grad {
+  background: linear-gradient(105deg, #5eead4 0%, #F0BA19 52%, #ff8a8c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sydsb-lead {
+  margin: 0;
+  font-size: 15.8px;
+  line-height: 1.7;
+  color: var(--sydsb-body);
+}
+
+.sydsb-sec-cosmic .sydsb-lead { color: rgba(226, 232, 240, 0.86); }
+
+/* ==========================================================================
+   2. INTRO + NAVY CHECKLIST CARD + QUICK FACTS STRIP
+   ========================================================================== */
+.sydsb-intro-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.sydsb-prose p {
+  margin: 0 0 15px;
+  font-size: 15.5px;
+  line-height: 1.74;
+  color: #334155;
+}
+
+.sydsb-prose p:last-child { margin-bottom: 0; }
+.sydsb-prose a { color: #252973; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sydsb-prose a:hover { color: #BA2125; }
+
+.sydsb-checklist-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 26px;
+  background: linear-gradient(148deg, #131645 0%, #252973 56%, #115368 100%);
+  color: #ffffff;
+  border: 1px solid rgba(240, 186, 25, 0.34);
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(37, 41, 115, 0.2);
+}
+
+.sydsb-checklist-card > :not(.sydsb-pat-stars) { position: relative; z-index: 2; }
+.sydsb-checklist-title { margin: 8px 0 10px; font-size: 22px; line-height: 1.24; color: #ffffff; }
+.sydsb-checklist-card p { margin: 0 0 16px; font-size: 13.8px; line-height: 1.65; color: rgba(226, 232, 240, 0.88); }
+
+.sydsb-checklist-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sydsb-checklist-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.sydsb-checklist-card li i { color: #F0BA19; margin-top: 2px; flex-shrink: 0; }
+
+/* Quick Facts Summary Strip */
+.sydsb-summary-box {
+  background: linear-gradient(135deg, #FAF7F0 0%, #ffffff 100%);
+  border: 1px solid rgba(37, 41, 115, 0.14);
+  border-left: 4px solid #252973;
+  border-radius: 20px;
+  padding: 22px 26px;
+  box-shadow: 0 10px 28px rgba(16, 19, 56, 0.05);
+}
+
+.sydsb-summary-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #BA2125;
+  margin-bottom: 8px;
+}
+
+.sydsb-summary-text {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: #334155;
+}
+
+.sydsb-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sydsb-summary-cell {
+  background: #ffffff;
+  border: 1px solid rgba(37, 41, 115, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sydsb-summary-cell span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0e6f88;
+}
+
+.sydsb-summary-cell strong {
+  font-size: 13.5px;
+  color: var(--sydsb-ink);
+}
+
+/* ==========================================================================
+   3. SERVICE PLATFORM CARDS (3-COL, POPULAR NAVY)
+   ========================================================================== */
+.sydsb-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sydsb-plat-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid var(--sydsb-border);
+  border-radius: 24px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(16, 19, 56, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sydsb-plat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(27, 155, 187, 0.45);
+  box-shadow: 0 20px 44px rgba(16, 19, 56, 0.09);
+}
+
+.sydsb-plat-card.is-popular {
+  background: linear-gradient(148deg, #131645 0%, #252973 56%, #115368 100%);
+  color: #ffffff;
+  border-color: rgba(240, 186, 25, 0.5);
+  overflow: hidden;
+}
+
+.sydsb-plat-card.is-popular > :not(.sydsb-pat-stars) { position: relative; z-index: 2; }
+
+.sydsb-plat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: #eef4ff;
+  color: #252973;
+}
+
+.sydsb-plat-card.is-popular .sydsb-plat-icon {
+  background: rgba(240, 186, 25, 0.18);
+  border: 1px solid rgba(240, 186, 25, 0.36);
+  color: #F0BA19;
+}
+
+.sydsb-plat-card h3 { margin: 0; font-size: 20px; line-height: 1.26; color: var(--sydsb-ink); }
+.sydsb-plat-card.is-popular h3 { color: #ffffff; }
+
+.sydsb-plat-block {
+  font-size: 13.8px;
+  line-height: 1.64;
+  color: #334155;
+  margin: 0;
+}
+
+.sydsb-plat-card.is-popular .sydsb-plat-block { color: rgba(241, 245, 249, 0.88); }
+.sydsb-plat-block strong { color: var(--sydsb-ink); }
+.sydsb-plat-card.is-popular .sydsb-plat-block strong { color: #F0BA19; }
+
+.sydsb-plat-link {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #BA2125;
+  text-decoration: none;
+}
+
+.sydsb-plat-card.is-popular .sydsb-plat-link { color: #F0BA19; }
+.sydsb-plat-link:hover { gap: 10px; }
+
+/* ==========================================================================
+   4. ESSENTIAL FEATURES (STICKY SPLIT) & 5. PROCESS (6 CARDS)
+   ========================================================================== */
+.sydsb-arch-split {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.sydsb-arch-aside { position: sticky; top: 90px; }
+
+.sydsb-arch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.sydsb-arch-card {
+  background: #ffffff;
+  border: 1px solid var(--sydsb-border);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(16, 19, 56, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sydsb-arch-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #e9f7fa;
+  color: #0e6f88;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.sydsb-arch-card h3 { margin: 0; font-size: 18.5px; line-height: 1.28; color: var(--sydsb-ink); }
+.sydsb-arch-card p { margin: 0; font-size: 13.8px; line-height: 1.64; color: var(--sydsb-body); }
+
+.sydsb-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sydsb-step-card {
+  background: #ffffff;
+  border: 1.5px solid var(--sydsb-border);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sydsb-step-card:hover {
+  transform: translateY(-3px);
+  border-color: #1B9BBB;
+  box-shadow: 0 16px 34px rgba(16, 19, 56, 0.08);
+}
+
+.sydsb-step-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #252973, #1B9BBB);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sydsb-step-card h3 { margin: 0; font-size: 18px; line-height: 1.28; color: var(--sydsb-ink); }
+.sydsb-step-card p { margin: 0; font-size: 13.8px; line-height: 1.64; color: var(--sydsb-body); }
+
+/* ==========================================================================
+   6. DARK SYDNEY HARBOUR PACKAGES RIBBON + 6 INCLUSIONS
+   ========================================================================== */
+.sydsb-tier-ribbon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.sydsb-tier-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  backdrop-filter: blur(10px);
+}
+
+.sydsb-tier-pill.is-highlight {
+  background: rgba(240, 186, 25, 0.12);
+  border-color: rgba(240, 186, 25, 0.5);
+}
+
+.sydsb-tier-name {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #F0BA19;
+}
+
+.sydsb-tier-price {
+  font-size: 28px;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.sydsb-tier-meta {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.sydsb-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.sydsb-cap-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sydsb-cap-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(240, 186, 25, 0.16);
+  border: 1px solid rgba(240, 186, 25, 0.36);
+  color: #F0BA19;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.sydsb-cap-card h3 { margin: 0; font-size: 18px; line-height: 1.28; color: #ffffff; }
+.sydsb-cap-card p { margin: 0; font-size: 13.8px; line-height: 1.64; color: rgba(226, 232, 240, 0.86); }
+
+/* ==========================================================================
+   7. PRICING FACTORS + WHY CHOOSE US + PORTFOLIO BANNER + RESOURCES
+   ========================================================================== */
+.sydsb-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sydsb-factor-card {
+  background: #ffffff;
+  border: 1px solid var(--sydsb-border);
+  border-top: 3.5px solid #252973;
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 8px 24px rgba(16, 19, 56, 0.04);
+}
+
+.sydsb-factor-card:nth-child(2) { border-top-color: #1B9BBB; }
+.sydsb-factor-card:nth-child(3) { border-top-color: #F0BA19; }
+.sydsb-factor-card:nth-child(4) { border-top-color: #D52F33; }
+
+.sydsb-factor-card h3 { margin: 0 0 8px; font-size: 19px; color: var(--sydsb-ink); }
+.sydsb-factor-card p { margin: 0; font-size: 14px; line-height: 1.66; color: var(--sydsb-body); }
+
+.sydsb-pricing-note {
+  margin-top: 22px;
+  border-radius: 18px;
+  padding: 18px 22px;
+  background: #FAF7F0;
+  border: 1px solid rgba(240, 186, 25, 0.45);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+.sydsb-pricing-note i { color: #252973; font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+.sydsb-pricing-note code { background: #ffffff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: #252973; }
+
+.sydsb-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sydsb-why-card {
+  background: #ffffff;
+  border: 1px solid var(--sydsb-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(16, 19, 56, 0.04);
+}
+
+.sydsb-why-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #eef4ff;
+  color: #252973;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.sydsb-why-card h3 { margin: 0 0 8px; font-size: 18.5px; line-height: 1.28; color: var(--sydsb-ink); }
+.sydsb-why-card p { margin: 0; font-size: 13.8px; line-height: 1.64; color: var(--sydsb-body); }
+
+.sydsb-proof-banner {
+  max-width: 1200px;
+  margin: 0 auto 14px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FAF7F0 0%, #e9f7fa 100%);
+  border: 1px solid rgba(27, 155, 187, 0.34);
+  color: #1e293b;
+  font-size: 13.8px;
+  line-height: 1.66;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sydsb-proof-banner i { color: #0e6f88; font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+
+.sydsb-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sydsb-res-card {
+  background: #ffffff;
+  border: 1px solid var(--sydsb-border);
+  border-radius: 20px;
+  padding: 20px 22px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sydsb-res-card:hover {
+  transform: translateY(-3px);
+  border-color: #1B9BBB;
+  box-shadow: 0 14px 32px rgba(16, 19, 56, 0.08);
+}
+
+.sydsb-res-title { font-size: 17.5px; line-height: 1.3; color: var(--sydsb-ink); }
+.sydsb-res-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--sydsb-body); flex: 1; }
+.sydsb-res-card span { font-size: 13px; font-weight: 700; color: #BA2125; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* ==========================================================================
+   8. SPLIT FAQ + BOTTOM ENQUIRY PANEL (EXACT MATCH WITH SYDNEY ECOMMERCE)
+   ========================================================================== */
+.sydsb-faq-split {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 38px;
+  align-items: start;
+}
+
+.sydsb-faq-aside { position: sticky; top: 90px; }
+.sydsb-faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+.sydsb-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--sydsb-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(16, 19, 56, 0.04);
+}
+
+.sydsb-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 19px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sydsb-faq-item summary::-webkit-details-marker { display: none; }
+
+.sydsb-faq-h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--sydsb-ink);
+}
+
+.sydsb-faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #252973;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.sydsb-faq-item[open] .sydsb-faq-plus { transform: rotate(45deg); background: #252973; color: #ffffff; }
+
+.sydsb-faq-body {
+  padding: 0 22px 20px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #334155;
+}
+
+/* Conversion Enquiry Section */
+.sydsb-enquiry-panel {
+  position: relative;
+  border-radius: 30px;
+  padding: 46px 42px;
+  background: linear-gradient(148deg, #131645 0%, #252973 52%, #115368 100%);
+  color: #ffffff;
+  overflow: hidden;
+  border: 1px solid rgba(240, 186, 25, 0.36);
+  box-shadow: 0 28px 64px rgba(37, 41, 115, 0.28);
+}
+
+.sydsb-enquiry-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 38px;
+  align-items: start;
+}
+
+.sydsb-enquiry-copy h2 { margin: 0 0 14px; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.18; color: #ffffff; }
+.sydsb-enquiry-copy p { margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: rgba(226, 232, 240, 0.88); }
+
+.sydsb-enquiry-bullets {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.sydsb-enquiry-bullets li { display: flex; align-items: center; gap: 9px; }
+.sydsb-enquiry-bullets i { color: #F0BA19; }
+
+.sydsb-form-box {
+  background: #ffffff;
+  color: var(--sydsb-ink);
+  border-radius: 22px;
+  padding: 28px 26px;
+  box-shadow: 0 20px 50px rgba(7, 10, 30, 0.35);
+}
+
+.sydsb-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sydsb-field { display: flex; flex-direction: column; gap: 5px; }
+.sydsb-field label { font-size: 12px; font-weight: 700; color: #334155; }
+
+.sydsb-input {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  color: #0f172a;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.sydsb-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #252973;
+  box-shadow: 0 0 0 3px rgba(37, 41, 115, 0.14);
+}
+
+.sydsb-form-msg {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sydsb-form-msg.is-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.sydsb-form-msg.is-error   { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .sydsb-hero-split,
+  .sydsb-intro-grid,
+  .sydsb-arch-split,
+  .sydsb-faq-split,
+  .sydsb-enquiry-grid { grid-template-columns: 1fr; }
+  .sydsb-arch-aside, .sydsb-faq-aside { position: static; }
+  .sydsb-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sydsb-platform-grid,
+  .sydsb-process-grid,
+  .sydsb-tier-ribbon,
+  .sydsb-cap-grid,
+  .sydsb-why-grid,
+  .sydsb-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .sydsb-hero { padding: 34px 0 64px; }
+  .sydsb-glow-1, .sydsb-glow-2 { filter: blur(55px); }
+  .sydsb-glow-3 { display: none; }
+  .sydsb-sec { padding: 54px 0; }
+  .sydsb-preview-grid,
+  .sydsb-summary-grid,
+  .sydsb-platform-grid,
+  .sydsb-arch-grid,
+  .sydsb-process-grid,
+  .sydsb-tier-ribbon,
+  .sydsb-cap-grid,
+  .sydsb-factors-grid,
+  .sydsb-why-grid,
+  .sydsb-res-grid,
+  .sydsb-form-row { grid-template-columns: 1fr; }
+  .sydsb-enquiry-panel { padding: 30px 20px; }
+}

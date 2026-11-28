@@ -376,6 +376,20 @@ foreach ($city_spoke_rows as $spoke_row) {
     $xml .= sm_url("$domain/city/$city_slug/$spoke_slug", $lastmod, 'monthly', '0.82');
 }
 
+// 7b. Dedicated file-backed Sydney service spokes (auto-deduplicated by sm_url)
+$sydney_dedicated_spokes = [
+    'website-development'   => $root . '/includes/sydney-spokes/website-development.php',
+    'wordpress-development' => $root . '/includes/sydney-spokes/wordpress-development.php',
+    'shopify-development'   => $root . '/includes/sydney-spokes/shopify-development.php',
+    'ui-ux-design'          => $root . '/includes/sydney-spokes/ui-ux-design.php',
+    'seo-services'          => $root . '/includes/sydney-spokes/seo-services.php',
+];
+foreach ($sydney_dedicated_spokes as $syd_slug => $syd_file) {
+    if (is_file($syd_file)) {
+        $xml .= sm_url("$domain/city/sydney/$syd_slug", sm_lastmod(filemtime($syd_file), $today), 'monthly', '0.82');
+    }
+}
+
 // 8. Blog posts (exclude 301-consolidated duplicate slugs managed in blog/.htaccess)
 $redirected_blog_slugs = array_fill_keys([
     'shopify-vs-woocommerce',

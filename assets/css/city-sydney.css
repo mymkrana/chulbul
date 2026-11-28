@@ -637,7 +637,7 @@ footer button,
   box-shadow: 0 24px 54px rgba(37, 41, 115, 0.2);
 }
 
-.syd-market-card > * { position: relative; z-index: 2; }
+.syd-market-card > :not(.syd-pat-sails):not(.syd-pat-stars) { position: relative; z-index: 2; }
 
 .syd-market-tag {
   display: inline-flex;
@@ -797,7 +797,7 @@ footer button,
   border-color: rgba(240, 186, 25, 0.34);
 }
 
-.syd-bento-card.is-featured > * { position: relative; z-index: 2; }
+.syd-bento-card.is-featured > :not(.syd-pat-sails):not(.syd-pat-stars) { position: relative; z-index: 2; }
 
 .syd-bento-top {
   display: flex;
@@ -1091,7 +1091,7 @@ footer button,
   transform: translateY(-6px);
 }
 
-.syd-price-card.is-popular > * { position: relative; z-index: 2; }
+.syd-price-card.is-popular > :not(.syd-pat-sails):not(.syd-pat-stars) { position: relative; z-index: 2; }
 
 .syd-pop-badge {
   display: inline-flex;
@@ -1383,7 +1383,7 @@ footer button,
   box-shadow: 0 28px 64px rgba(37, 41, 115, 0.28);
 }
 
-.syd-cta-panel > * { position: relative; z-index: 2; }
+.syd-cta-panel > :not(.syd-pat-sails):not(.syd-pat-stars) { position: relative; z-index: 2; }
 
 .syd-cta-copy { max-width: 620px; }
 .syd-cta-copy h2 { margin: 0 0 12px; font-size: clamp(26px, 3.3vw, 38px); line-height: 1.18; color: #ffffff; }
