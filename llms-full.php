@@ -144,6 +144,9 @@ if ($pdo instanceof PDO) {
                     $st = trim((string)($r['state_region'] ?? ''));
                     $loc = $r['name'] . ($st !== '' && strcasecmp($st, (string)$r['name']) !== 0 ? ', ' . $st : '');
                     $price = trim((string)($r['price_range'] ?? ''));
+                    if ((string)$r['slug'] === 'sydney') {
+                        $price = 'Starter A$699 · Growth A$1,299 · Enterprise Custom Quote';
+                    }
                     $out[] = '- [' . $loc . ' Web Design & Development](' . $origin . '/city/' . $r['slug'] . ')' . ($price !== '' ? ' — Typical range: ' . $price : '');
                 }
             }
@@ -163,12 +166,64 @@ if ($pdo instanceof PDO) {
              ORDER BY ci.name, sp.sort_order, sp.slug"
         )->fetchAll();
 
-        if ($spokeRows) {
-            $out[] = '## 7. Published City Service Spokes (' . count($spokeRows) . ' Dedicated Service Pages)';
-            foreach ($spokeRows as $sp) {
-                $label = trim((string)($sp['breadcrumb_label'] ?: ucwords(str_replace('-', ' ', (string)$sp['spoke_slug']))));
-                $desc = trim((string)($sp['meta_description'] ?? ''));
-                $out[] = '- [' . $sp['city_name'] . ' — ' . $label . '](' . $origin . '/city/' . $sp['city_slug'] . '/' . $sp['spoke_slug'] . ')' . ($desc !== '' ? ': ' . $desc : '');
+        $sydneyDedicatedMeta = [
+            'small-business-web-design' => [
+                'label' => 'Small Business Web Design',
+                'desc'  => 'Get professional small business web design in Sydney. Mobile-friendly, SEO-ready websites with custom designs, enquiry forms and transparent pricing from A$699.',
+            ],
+            'ecommerce-development' => [
+                'label' => 'Ecommerce Website Development',
+                'desc'  => 'Build a custom ecommerce website in Sydney with Shopify or WooCommerce, Australian payment and shipping integrations, and a clear written AUD project quote.',
+            ],
+            'website-development' => [
+                'label' => 'Website Development',
+                'desc'  => 'Custom website development in Sydney using PHP, Laravel, React and Next.js with clean code, CRM & API integrations, and fixed-scope AUD quotes.',
+            ],
+            'wordpress-development' => [
+                'label' => 'WordPress Development',
+                'desc'  => 'Custom WordPress development in Sydney with lightweight block themes, clean URL architecture, speed & security hygiene, and transparent AUD quotes.',
+            ],
+            'shopify-development' => [
+                'label' => 'Shopify Development',
+                'desc'  => 'Custom Shopify development in Sydney: Online Store 2.0 theme customisation, subscription UX, app consolidation, and mobile checkout polish.',
+            ],
+            'ui-ux-design' => [
+                'label' => 'UI/UX Design',
+                'desc'  => 'Custom UI/UX design in Sydney: wireframes, interactive Figma prototypes, UX audits, and WCAG-conscious accessible design systems.',
+            ],
+            'seo-services' => [
+                'label' => 'Technical & On-Page SEO',
+                'desc'  => 'Engineering-led technical and on-page SEO services for Sydney businesses: crawl audits, semantic headings, JSON-LD schema, Core Web Vitals, and local NSW search setup.',
+            ],
+        ];
+
+        $mergedSpokes = [];
+        $seenSpokeKeys = [];
+        foreach ($spokeRows as $sp) {
+            $cSlug = (string)$sp['city_slug'];
+            $sSlug = (string)$sp['spoke_slug'];
+            $key = $cSlug . '/' . $sSlug;
+            $seenSpokeKeys[$key] = true;
+            if ($cSlug === 'sydney' && isset($sydneyDedicatedMeta[$sSlug])) {
+                $label = $sydneyDedicatedMeta[$sSlug]['label'];
+                $desc  = $sydneyDedicatedMeta[$sSlug]['desc'];
+            } else {
+                $label = trim((string)($sp['breadcrumb_label'] ?: ucwords(str_replace('-', ' ', $sSlug))));
+                $desc  = trim((string)($sp['meta_description'] ?? ''));
+            }
+            $mergedSpokes[] = '- [' . $sp['city_name'] . ' — ' . $label . '](' . $origin . '/city/' . $cSlug . '/' . $sSlug . ')' . ($desc !== '' ? ': ' . $desc : '');
+        }
+        foreach ($sydneyDedicatedMeta as $sSlug => $meta) {
+            $key = 'sydney/' . $sSlug;
+            if (!isset($seenSpokeKeys[$key])) {
+                $mergedSpokes[] = '- [Sydney — ' . $meta['label'] . '](' . $origin . '/city/sydney/' . $sSlug . '): ' . $meta['desc'];
+            }
+        }
+
+        if ($mergedSpokes) {
+            $out[] = '## 7. Published City Service Spokes (' . count($mergedSpokes) . ' Dedicated Service Pages)';
+            foreach ($mergedSpokes as $line) {
+                $out[] = $line;
             }
             $out[] = '';
         }
