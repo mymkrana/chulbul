@@ -84,7 +84,7 @@ if (!function_exists('cbd_render_ai_summary_box')) {
             $stylePrinted = true;
             echo '<style>
 .cbd-ai-summary-wrap{padding:24px 0 8px}
-.cbd-ai-summary{max-width:1180px;margin:0 auto;padding:24px 28px;border-radius:18px;background:#f8f9ff;border:1px solid #e2e6f5;border-left:4px solid #ee483d;box-shadow:0 8px 24px rgba(30,30,92,.04);font-family:"Plus Jakarta Sans",Inter,sans-serif;box-sizing:border-box}
+.cbd-ai-summary{max-width:1180px;margin:0 auto;padding:24px 28px;border-radius:18px;background:#f8f9ff;border:1px solid #e2e6f5;border-left:4px solid #ee483d;box-shadow:0 8px 24px rgba(30,30,92,.04);font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;box-sizing:border-box}
 .cbd-ai-summary-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ee483d;margin-bottom:6px}
 .cbd-ai-summary h2{margin:0 0 8px;font-size:clamp(18px,2.1vw,22px);font-weight:800;color:#1e1e5c;line-height:1.25}
 .cbd-ai-summary p{margin:0 0 14px;font-size:14.5px;line-height:1.65;color:#374151}

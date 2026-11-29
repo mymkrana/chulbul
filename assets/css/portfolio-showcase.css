@@ -27,7 +27,7 @@
     border-bottom: 1px solid #eef0fb;
     color: var(--cw-ink);
     overflow: hidden;
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     box-sizing: border-box;
 }
 

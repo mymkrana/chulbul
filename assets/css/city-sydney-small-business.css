@@ -19,9 +19,9 @@
   --sydsb-body: #475569;
   --sydsb-muted: #4b5563;
   --sydsb-border: rgba(37, 41, 115, 0.13);
-  --sydsb-display: 'Denk One', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sydsb-display: 'Xmind', -apple-system, BlinkMacSystemFont, sans-serif;
   --sydsb-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --sydsb-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --sydsb-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Consistent loaded font family (Inter body, Denk One headings, JetBrains Mono code) */
@@ -51,8 +51,7 @@ footer, footer h3, footer a, footer p, footer li, footer span, footer button, fo
 .sydsb-page .sydsb-rel-heading span, .sydsb-page .sydsb-res-title,
 .sydsb-page .sydsb-tier-price, .sydsb-page .cbd-work-title, .sydsb-page .cbd-work-proj-title {
   font-family: var(--sydsb-display);
-  font-weight: 400;
-  font-synthesis: none;
+  font-weight: 700;
 }
 
 .sydsb-page .sydsb-step-num,

@@ -19,9 +19,9 @@
   --syde-body: #475569;
   --syde-muted: #4b5563;
   --syde-border: rgba(37, 41, 115, 0.13);
-  --syde-display: 'Denk One', -apple-system, BlinkMacSystemFont, sans-serif;
+  --syde-display: 'Xmind', -apple-system, BlinkMacSystemFont, sans-serif;
   --syde-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --syde-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --syde-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Consistent loaded font family across entire Sydney Ecommerce page */
@@ -48,8 +48,7 @@ footer, footer h3, footer a, footer p, footer li, footer span, footer button,
 .syde-page .syde-h1, .syde-page .syde-h2,
 .syde-page .cbd-work-title, .syde-page .cbd-work-proj-title {
   font-family: var(--syde-display);
-  font-weight: 400;
-  font-synthesis: none;
+  font-weight: 700;
 }
 
 .syde-page .syde-mono,

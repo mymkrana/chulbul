@@ -19,9 +19,9 @@
   --ht-body: #475069;
   --ht-muted: #6c7693;
   --ht-border: rgba(23, 26, 74, 0.1);
-  --ht-display: 'Denk One', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ht-display: 'Xmind', -apple-system, BlinkMacSystemFont, sans-serif;
   --ht-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ht-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ht-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .ht-page {
@@ -65,8 +65,7 @@
 .ht-page .cbd-work-title,
 .ht-page .cbd-work-proj-title {
   font-family: var(--ht-display);
-  font-weight: 400;
-  font-synthesis: none;
+  font-weight: 700;
 }
 
 .ht-page code,

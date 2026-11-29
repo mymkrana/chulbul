@@ -168,8 +168,8 @@ $_menu_icons = [
     <style>
 [x-cloak]{display:none!important}
 #back-to-top{opacity:0;pointer-events:none}
-*{font-family:'Plus Jakarta Sans',Inter,sans-serif}
-h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h5 span,h6 span{font-family:'Denk One','Plus Jakarta Sans',sans-serif;font-weight:400;font-synthesis:none;letter-spacing:-0.01em}
+*{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h5 span,h6 span{font-family:'Xmind','Inter',sans-serif;font-weight:700;letter-spacing:-0.02em}
 .typewrite>.wrap{border-right:.08em solid #EE483D}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .hero-gradient{background:linear-gradient(-45deg,#1e1e5c,#49499A,#2d2d7a,#3b0f6e);background-size:400% 400%;animation:gradientShift 10s ease infinite}
@@ -186,9 +186,9 @@ h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h5 span,h6 span{font-family:'D
     </style>
 
     <?php if (empty($cbd_skip_header_fonts)): ?>
-    <!-- Google Fonts (non-blocking) -->
-    <link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+    <!-- Google Fonts (non-blocking — site-wide Xmind headings + Inter body only) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Xmind:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Xmind:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
     <?php endif; ?>
 
     <!-- Bootstrap Icons (non-blocking, does not compete with critical CSS on slow 4G) -->

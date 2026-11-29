@@ -465,7 +465,7 @@ $breadcrumbSchema = [
 $cbd_page_has_charset       = true;
 $cbd_skip_global_org_schema = true;
 $cbd_defer_custom_css       = true;
-$cbd_skip_header_fonts      = true;
+$cbd_skip_header_fonts      = false;
 $page_styles                = ['/assets/css/city-sydney.css'];
 $cbd_geo_page = [
     'url'         => $canonicalUrl,
@@ -511,10 +511,6 @@ $_geo_meta = null;
     <meta name="twitter:description" content="<?= $esc($metaDesc) ?>">
     <meta name="twitter:image" content="<?= $esc($shareImage) ?>">
     <meta name="twitter:image:alt" content="<?= $esc($shareImageAlt) ?>">
-
-    <!-- Non-blocking Sydney Typography (Denk One display + Inter body + JetBrains Mono; preconnects provided once by header.php) -->
-    <link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Denk+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 
     <!-- Structured Data: Organization + Service + FAQPage + BreadcrumbList (+ WebPage via header.php) -->
     <script type="application/ld+json"><?= json_encode($organizationSchema, $jf) ?></script>

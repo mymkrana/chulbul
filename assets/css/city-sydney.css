@@ -22,9 +22,9 @@
   --syd-body: #475569;
   --syd-muted: #4b5563;
   --syd-border: rgba(37, 41, 115, 0.13);
-  --syd-display: 'Denk One', -apple-system, BlinkMacSystemFont, sans-serif;
+  --syd-display: 'Xmind', -apple-system, BlinkMacSystemFont, sans-serif;
   --syd-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --syd-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --syd-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Ensure entire Sydney page (including navbar, footer & cookie card) uses loaded Inter font — never unloaded Plus Jakarta Sans */
@@ -83,8 +83,7 @@ footer button,
 .syd-page .cbd-work-title,
 .syd-page .cbd-work-proj-title {
   font-family: var(--syd-display);
-  font-weight: 400;
-  font-synthesis: none;
+  font-weight: 700;
 }
 
 .syd-page .syd-mono,

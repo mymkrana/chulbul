@@ -9,7 +9,7 @@
 $__cbd_cc_base = function_exists('cbd_base_path') ? cbd_base_path() : '';
 ?>
 <style>
-.cbd-cookie-banner{position:fixed;left:20px;bottom:20px;z-index:9990;width:min(410px,calc(100vw - 32px));background:#0f1233;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px 20px;box-shadow:0 22px 54px rgba(10,13,41,.38);font-family:'Plus Jakarta Sans',Inter,sans-serif;display:none;animation:cbdCookieSlide .28s ease-out}
+.cbd-cookie-banner{position:fixed;left:20px;bottom:20px;z-index:9990;width:min(410px,calc(100vw - 32px));background:#0f1233;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:18px 20px;box-shadow:0 22px 54px rgba(10,13,41,.38);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:none;animation:cbdCookieSlide .28s ease-out}
 .cbd-cookie-banner.is-visible{display:block}
 @keyframes cbdCookieSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .cbd-cookie-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:14px;font-weight:800;color:#fff}
