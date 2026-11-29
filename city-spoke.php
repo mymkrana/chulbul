@@ -27,6 +27,114 @@ if ($citySlug === 'sydney' && isset($sydneyDedicatedSpokes[$spokeSlug])) {
     require $sydneyDedicatedSpokes[$spokeSlug];
     exit;
 }
+$seattleAllSpokeSlugs = [
+    'ui-ux-design',
+    'custom-web-development',
+    'ecommerce-development',
+    'small-business-web-design',
+    'wordpress-developer',
+    'contractor-web-design',
+];
+$seattleFileBackedSlugs = ['ui-ux-design', 'custom-web-development'];
+
+if ($citySlug === 'seattle' && in_array($spokeSlug, $seattleFileBackedSlugs, true) && ($spokeResult['status'] ?? '') !== 'ok') {
+    $seattleHubResult = cbd_location_page('seattle');
+    $hubData = (($seattleHubResult['status'] ?? '') === 'ok' && is_array($seattleHubResult['data'] ?? null))
+        ? $seattleHubResult['data']
+        : [];
+    $spokeResult = [
+        'status' => 'ok',
+        'data' => [
+            'page' => [
+                'slug'                => $spokeSlug,
+                'canonical_url'       => 'https://www.chulbuldesign.com/city/seattle/' . $spokeSlug,
+                'meta_title'          => '',
+                'meta_description'    => '',
+                'heading_html'        => '',
+                'eyebrow'             => '',
+                'breadcrumb_label'    => '',
+                'hero_description'    => '',
+                'introduction'        => '',
+                'schema_service_name' => '',
+                'schema_service_type' => '',
+                'cta_title'           => '',
+                'cta_description'     => '',
+            ],
+            'city' => $hubData['city'] ?? [
+                'slug'             => 'seattle',
+                'name'             => 'Seattle',
+                'state'            => 'Washington',
+                'schema_city_name' => 'Seattle',
+                'canonical_url'    => 'https://www.chulbuldesign.com/city/seattle',
+                'geo_region'       => 'US-WA',
+                'geo_position'     => '',
+                'geo_icbm'         => '',
+            ],
+            'country' => $hubData['country'] ?? [
+                'iso_code'  => 'US',
+                'hreflang'  => 'en-US',
+                'og_locale' => 'en_US',
+            ],
+            'content' => [],
+            'proof'   => [],
+            'faqs'    => [],
+            'spokes'  => $hubData['spokes'] ?? [],
+            'blogs'   => $hubData['blogs'] ?? [],
+        ],
+    ];
+}
+
+$kirklandSpokeSlugs = [
+    'custom-web-development',
+    'wordpress-developer',
+    'small-business-web-design',
+    'ecommerce-development',
+    'contractor-web-design',
+];
+
+if ($citySlug === 'kirkland' && in_array($spokeSlug, $kirklandSpokeSlugs, true) && ($spokeResult['status'] ?? '') !== 'ok') {
+    $spokeResult = [
+        'status' => 'ok',
+        'data' => [
+            'page' => [
+                'slug'                => $spokeSlug,
+                'canonical_url'       => 'https://www.chulbuldesign.com/city/kirkland/' . $spokeSlug,
+                'meta_title'          => '',
+                'meta_description'    => '',
+                'heading_html'        => '',
+                'eyebrow'             => '',
+                'breadcrumb_label'    => '',
+                'hero_description'    => '',
+                'introduction'        => '',
+                'schema_service_name' => '',
+                'schema_service_type' => '',
+                'cta_title'           => '',
+                'cta_description'     => '',
+            ],
+            'city' => [
+                'slug'             => 'kirkland',
+                'name'             => 'Kirkland',
+                'state'            => 'Washington',
+                'schema_city_name' => 'Kirkland',
+                'canonical_url'    => 'https://www.chulbuldesign.com/city/kirkland',
+                'geo_region'       => 'US-WA',
+                'geo_position'     => '',
+                'geo_icbm'         => '',
+            ],
+            'country' => [
+                'iso_code'  => 'US',
+                'hreflang'  => 'en-US',
+                'og_locale' => 'en_US',
+            ],
+            'content' => [],
+            'proof'   => [],
+            'faqs'    => [],
+            'spokes'  => [],
+            'blogs'   => [],
+        ],
+    ];
+}
+
 if (($spokeResult['status'] ?? '') === 'unavailable') {
     require __DIR__ . '/503.php';
     exit;
@@ -41,11 +149,21 @@ $page = $data['page'];
 $city = $data['city'];
 $country = $data['country'];
 $content = $data['content'];
-$isSeattleSpoke = $city['slug'] === 'seattle' && in_array($page['slug'], ['ecommerce-development', 'small-business-web-design', 'wordpress-developer', 'contractor-web-design'], true);
+$isSeattleSpoke = $city['slug'] === 'seattle' && in_array($page['slug'], $seattleAllSpokeSlugs, true);
+$isKirklandSpoke = $city['slug'] === 'kirkland' && in_array($page['slug'], $kirklandSpokeSlugs, true);
+$isWashingtonSpoke = $isSeattleSpoke || $isKirklandSpoke;
 $proof = $data['proof'];
 $faqs = $data['faqs'];
 $siblingSpokes = $data['spokes'] ?? [];
 $cityBlogs = $data['blogs'] ?? [];
+
+if ($isSeattleSpoke) {
+    require_once __DIR__ . '/includes/seattle-spoke-seo-overrides.php';
+    cbd_apply_seattle_spoke_seo_overrides($page, $content, $faqs, $proof, $siblingSpokes, $cityBlogs);
+} elseif ($isKirklandSpoke) {
+    require_once __DIR__ . '/includes/kirkland-spoke-seo-overrides.php';
+    cbd_apply_kirkland_spoke_overrides($page, $content, $faqs, $proof);
+}
 
 if (cbd_is_direct_script_request('city-spoke.php')) {
     cbd_redirect_path('/city/' . rawurlencode($city['slug']) . '/' . rawurlencode($page['slug']));
@@ -144,11 +262,18 @@ $serviceSchema = [
 $breadcrumbSchema = [
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://www.chulbuldesign.com/'],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => $city['name'] . ' Web Design', 'item' => $city['canonical_url']],
-        ['@type' => 'ListItem', 'position' => 3, 'name' => $page['breadcrumb_label'], 'item' => $page['canonical_url']],
-    ],
+    'itemListElement' => $isKirklandSpoke
+        ? [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://www.chulbuldesign.com/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Cities We Serve', 'item' => 'https://www.chulbuldesign.com/cities'],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => 'Kirkland Web Design', 'item' => $city['canonical_url']],
+            ['@type' => 'ListItem', 'position' => 4, 'name' => $page['breadcrumb_label'], 'item' => $page['canonical_url']],
+        ]
+        : [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://www.chulbuldesign.com/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $city['name'] . ' Web Design', 'item' => $city['canonical_url']],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $page['breadcrumb_label'], 'item' => $page['canonical_url']],
+        ],
 ];
 
 $faqSchema = [
@@ -193,31 +318,63 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
     <script type="application/ld+json"><?= json_encode($faqSchema, $jsonFlags) ?></script>
 <?php
 $page_robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
-$_geo_meta = [
-    'region' => $city['geo_region'],
-    'placename' => $city['name'],
-    'pos' => $city['geo_position'],
-    'icbm' => $city['geo_icbm'],
-];
+if ($isWashingtonSpoke) {
+    // Eliminate duplicate <meta charset> and avoid implying a physical Washington office via geo coordinates.
+    $cbd_page_has_charset = true;
+    $_geo_meta = null;
+    $page_styles = [$isKirklandSpoke ? '/assets/css/city-kirkland-spoke.css' : '/assets/css/city-seattle-spoke.css'];
+} else {
+    $_geo_meta = [
+        'region' => $city['geo_region'],
+        'placename' => $city['name'],
+        'pos' => $city['geo_position'],
+        'icbm' => $city['geo_icbm'],
+    ];
+}
 $cbd_geo_page = [
     'url' => (string)$page['canonical_url'],
     'name' => (string)$page['meta_title'],
     'description' => (string)$page['meta_description'],
-    'inLanguage' => (string)($country['hreflang'] ?: 'en'),
-    'about' => [
-        $page['breadcrumb_label'] . ' in ' . $city['name'],
-        $city['name'] . ' Web Design & Development',
-    ],
+    'inLanguage' => $isWashingtonSpoke ? 'en-US' : (string)($country['hreflang'] ?: 'en'),
+    'about' => ($isWashingtonSpoke && !empty($content['_geo_about_override']) && is_array($content['_geo_about_override']))
+        ? $content['_geo_about_override']
+        : [
+            $page['breadcrumb_label'] . ' in ' . $city['name'],
+            $city['name'] . ' Web Design & Development',
+        ],
     'speakable' => ['h1', '.cbd-ai-summary', '#faq'],
 ];
 require __DIR__ . '/includes/header.php';
 ?>
 
-<div class="cbd-spoke-page<?= $isSeattleSpoke ? ' cbd-seattle-spoke' : '' ?>">
+<div class="cbd-spoke-page<?= $isSeattleSpoke ? ' cbd-seattle-spoke' : ($isKirklandSpoke ? ' cbd-kirkland-spoke' : '') ?>">
     <section class="cbd-spoke-hero">
+        <?php if ($isSeattleSpoke): ?>
+        <div class="ss-hero-grid-bg" aria-hidden="true"></div>
+        <svg class="ss-skyline-bg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <path d="M0 240 L0 178 Q190 124 380 164 Q560 90 730 146 Q920 118 1120 158 Q1290 128 1440 166 L1440 240 Z" fill="rgba(20,184,166,0.08)"/>
+            <g fill="rgba(255,255,255,0.09)">
+                <rect x="268" y="34" width="3" height="24"/>
+                <ellipse cx="269.5" cy="64" rx="34" ry="7"/>
+                <ellipse cx="269.5" cy="70" rx="22" ry="4"/>
+                <path d="M262 72 L254 195 L261 195 L267 72 Z M277 72 L285 195 L278 195 L272 72 Z M268 72 L268 195 L271 195 L271 72 Z"/>
+            </g>
+            <path d="M0 205 C240 185 460 226 720 204 C980 182 1210 222 1440 198 L1440 240 L0 240 Z" fill="rgba(0,139,139,0.16)"/>
+        </svg>
+        <?php elseif ($isKirklandSpoke): ?>
+        <div class="ks-hero-grid-bg" aria-hidden="true"></div>
+        <svg class="ks-waterfront-bg" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <path d="M0 220 L0 162 Q170 116 350 150 Q560 88 760 142 Q980 104 1210 148 Q1340 124 1440 148 L1440 220 Z" fill="rgba(45,212,191,0.08)"/>
+            <path d="M0 186 C260 168 510 208 780 186 C1030 166 1240 202 1440 182 L1440 220 L0 220 Z" fill="rgba(13,110,91,0.2)"/>
+        </svg>
+        <?php endif; ?>
         <div class="cbd-spoke-container">
             <nav class="cbd-spoke-breadcrumb" aria-label="Breadcrumb">
                 <a href="<?= $base ?>/">Home</a>
+                <?php if ($isKirklandSpoke): ?>
+                <span aria-hidden="true">/</span>
+                <a href="<?= $base ?>/cities">Cities We Serve</a>
+                <?php endif; ?>
                 <span aria-hidden="true">/</span>
                 <a href="<?= $base ?>/city/<?= $escape($city['slug']) ?>"><?= $escape($city['name']) ?> Web Design</a>
                 <span aria-hidden="true">/</span>
@@ -226,7 +383,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="cbd-spoke-hero-grid">
                 <div>
-                    <span class="cbd-spoke-eyebrow"><i class="bi <?= $escape($contentText('hero_icon', 'bi-cart-check')) ?>" aria-hidden="true"></i> <?= $escape($page['eyebrow']) ?></span>
+                    <span class="cbd-spoke-eyebrow"><?php if ($isWashingtonSpoke): ?><svg class="sea-us-flag" viewBox="0 0 76 40" width="24" height="13" aria-hidden="true" focusable="false"><clipPath id="usSeaSpokeFlag1"><rect width="76" height="40" rx="2"/></clipPath><g clip-path="url(#usSeaSpokeFlag1)"><rect width="76" height="40" fill="#B22234"/><path d="M0 4.6h76M0 10.8h76M0 16.9h76M0 23.1h76M0 29.2h76M0 35.4h76" stroke="#FFFFFF" stroke-width="3.08"/><rect width="30.4" height="21.5" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="4.5" cy="3.5" r="1.05"/><circle cx="10.2" cy="3.5" r="1.05"/><circle cx="15.9" cy="3.5" r="1.05"/><circle cx="21.6" cy="3.5" r="1.05"/><circle cx="26.5" cy="3.5" r="1.05"/><circle cx="7.4" cy="7.1" r="1.05"/><circle cx="13.1" cy="7.1" r="1.05"/><circle cx="18.8" cy="7.1" r="1.05"/><circle cx="24.2" cy="7.1" r="1.05"/><circle cx="4.5" cy="10.7" r="1.05"/><circle cx="10.2" cy="10.7" r="1.05"/><circle cx="15.9" cy="10.7" r="1.05"/><circle cx="21.6" cy="10.7" r="1.05"/><circle cx="26.5" cy="10.7" r="1.05"/><circle cx="7.4" cy="14.3" r="1.05"/><circle cx="13.1" cy="14.3" r="1.05"/><circle cx="18.8" cy="14.3" r="1.05"/><circle cx="24.2" cy="14.3" r="1.05"/><circle cx="4.5" cy="17.9" r="1.05"/><circle cx="10.2" cy="17.9" r="1.05"/><circle cx="15.9" cy="17.9" r="1.05"/><circle cx="21.6" cy="17.9" r="1.05"/><circle cx="26.5" cy="17.9" r="1.05"/></g></g></svg><?php else: ?><i class="bi <?= $escape($contentText('hero_icon', 'bi-cart-check')) ?>" aria-hidden="true"></i><?php endif; ?> <?= $escape($page['eyebrow']) ?></span>
                     <h1><?= $safeHeading ?></h1>
                     <p class="cbd-spoke-hero-copy"><?= $escape($page['hero_description']) ?></p>
                     <div class="cbd-spoke-hero-actions">
@@ -240,7 +397,7 @@ require __DIR__ . '/includes/header.php';
                     </ul>
                 </div>
 
-                <?php if ($isSeattleSpoke): require __DIR__ . '/includes/seattle-spoke-enquiry.php'; else: ?>
+                <?php if ($isWashingtonSpoke): require __DIR__ . '/includes/seattle-spoke-enquiry.php'; else: ?>
                 <aside class="cbd-spoke-hero-card" aria-label="<?= $escape($heroCard['aria_label'] ?? 'Project planning checklist') ?>">
                     <span class="cbd-spoke-card-kicker"><?= $escape($heroCard['kicker'] ?? 'Before choosing a platform') ?></span>
                     <h2><?= $escape($heroCard['title'] ?? 'Define the store behind the storefront.') ?></h2>
@@ -279,7 +436,7 @@ require __DIR__ . '/includes/header.php';
             'Specialist Service' => (string)$page['breadcrumb_label'],
             'Target Market'      => $city['name'] . ($city['state'] !== '' ? ', ' . $city['state'] : ''),
             'Scoping Model'      => 'Fixed milestones & written quote',
-            'Delivery Team'      => 'Chulbul Design (Remote Worldwide)',
+            'Delivery Team'      => $isWashingtonSpoke ? 'Chulbul Design (Gurugram, India — Remote PST)' : 'Chulbul Design (Remote Worldwide)',
         ],
     ]);
     ?>
@@ -434,6 +591,16 @@ require __DIR__ . '/includes/header.php';
         ];
     };
 
+    if ($isWashingtonSpoke) {
+        foreach ($content['related_links'] ?? [] as $link) {
+            $appendRelatedLink(
+                (string)($link['href'] ?? ''),
+                (string)($link['label'] ?? ''),
+                (string)($link['description'] ?? '')
+            );
+        }
+    }
+
     $appendRelatedLink(
         '/city/' . rawurlencode($city['slug']),
         $city['name'] . ' Web Design & Development Agency',
@@ -489,11 +656,14 @@ require __DIR__ . '/includes/header.php';
         $spokeStartSlug = 'ayla-solutions';
     }
     cbd_render_portfolio_showcase([
-        'id'         => 'portfolio',
-        'eyebrow'    => 'Verified Delivery Portfolio',
-        'title'      => 'Work Worth Showing Off',
-        'subtitle'   => 'Preview live desktop and mobile client builds delivered across ecommerce, B2B websites and SaaS platforms — comparable to the quality we engineer for ' . $city['name'] . ' businesses.',
-        'start_slug' => $spokeStartSlug,
+        'id'           => 'portfolio',
+        'eyebrow'      => $isWashingtonSpoke ? 'Selected Delivery Examples' : 'Verified Delivery Portfolio',
+        'title'        => 'Work Worth Showing Off',
+        'subtitle'     => $isWashingtonSpoke
+            ? 'Preview cross-market desktop and mobile builds across ecommerce, B2B websites, and SaaS platforms (not ' . $city['name'] . ' client case studies) illustrating our engineering quality.'
+            : 'Preview live desktop and mobile client builds delivered across ecommerce, B2B websites and SaaS platforms — comparable to the quality we engineer for ' . $city['name'] . ' businesses.',
+        'start_slug'   => $spokeStartSlug,
+        'hide_metrics' => $isWashingtonSpoke,
     ]);
     ?>
 
@@ -508,7 +678,7 @@ require __DIR__ . '/includes/header.php';
         <div class="cbd-spoke-container">
             <div class="cbd-spoke-section-heading">
                 <span class="cbd-spoke-section-label"><?= $escape($contentText('related_label', 'Related planning resources')) ?></span>
-                <h2>More <?= $escape($city['name']) ?> Web Design Services &amp; Local Pricing Guides</h2>
+                <h2><?= $isWashingtonSpoke ? 'Related ' . $escape($city['name']) . ' Services &amp; Resources' : 'More ' . $escape($city['name']) . ' Web Design Services &amp; Local Pricing Guides' ?></h2>
                 <p><?= $escape($content['related_intro'] ?: ('Compare specialized services, pricing guides, and planning checklists tailored for ' . $city['name'] . ' businesses.')) ?></p>
             </div>
             <div class="cbd-spoke-related-grid">
@@ -540,7 +710,7 @@ require __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <section class="cbd-spoke-cta" id="<?= $isSeattleSpoke ? 'project-discussion' : 'project-enquiry' ?>">
+    <section class="cbd-spoke-cta" id="<?= $isWashingtonSpoke ? 'project-discussion' : 'project-enquiry' ?>">
         <div class="cbd-spoke-container cbd-spoke-cta-grid">
             <div class="cbd-spoke-cta-copy">
                 <span class="cbd-spoke-eyebrow"><i class="bi bi-chat-square-text" aria-hidden="true"></i> <?= $escape($contentText('form_eyebrow', $page['breadcrumb_label'] . ' enquiry')) ?></span>
@@ -552,7 +722,7 @@ require __DIR__ . '/includes/header.php';
                     <?php endforeach; ?>
                 </ul>
             </div>
-            <?php if ($isSeattleSpoke): ?>
+            <?php if ($isWashingtonSpoke): ?>
             <div class="cbd-seattle-contact-options">
                 <h3>Discuss your website requirements</h3>
                 <p>Send your current website, goals and required features. We will confirm the scope before quoting.</p>

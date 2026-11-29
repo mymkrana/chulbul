@@ -1090,7 +1090,7 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JS
     <?php
     $locationGroups = [
         ['key' => 'india',        'flag' => '🇮🇳', 'country' => 'India',        'cities' => [['Delhi','delhi'],['Gurgaon','gurgaon'],['Noida','noida'],['Mumbai','mumbai'],['Bangalore','bangalore'],['Hyderabad','hyderabad'],['Chennai','chennai'],['Pune','pune'],['Kolkata','kolkata'],['Ahmedabad','ahmedabad'],['Jaipur','jaipur'],['Chandigarh','chandigarh'],['Amritsar','amritsar'],['Meerut','meerut'],['Coimbatore','coimbatore'],['Bhubaneswar','bhubaneswar']]],
-        ['key' => 'usa',          'flag' => '🇺🇸', 'country' => 'USA',          'cities' => [['New York','new-york'],['Los Angeles','los-angeles'],['Chicago','chicago'],['Houston','houston'],['Dallas','dallas'],['San Francisco','san-francisco'],['Miami','miami'],['Seattle','seattle'],['Boston','boston'],['Atlanta','atlanta']]],
+        ['key' => 'usa',          'flag' => '🇺🇸', 'country' => 'USA',          'cities' => [['New York','new-york'],['Los Angeles','los-angeles'],['Chicago','chicago'],['Houston','houston'],['Dallas','dallas'],['San Francisco','san-francisco'],['Miami','miami'],['Seattle','seattle'],['Kirkland','kirkland'],['Boston','boston'],['Atlanta','atlanta']]],
         ['key' => 'uk',           'flag' => '🇬🇧', 'country' => 'UK',           'cities' => [['London','london'],['Manchester','manchester'],['Birmingham','birmingham'],['Leeds','leeds'],['Glasgow','glasgow'],['Edinburgh','edinburgh'],['Bristol','bristol']]],
         ['key' => 'australia',    'flag' => '🇦🇺', 'country' => 'Australia',    'cities' => [['Sydney','sydney'],['Melbourne','melbourne'],['Brisbane','brisbane'],['Perth','perth'],['Adelaide','adelaide']]],
         ['key' => 'canada',       'flag' => '🇨🇦', 'country' => 'Canada',       'cities' => [['Toronto','toronto'],['Vancouver','vancouver'],['Calgary','calgary'],['Montreal','montreal'],['Ottawa','ottawa']]],
@@ -1118,7 +1118,7 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JS
                 <!-- Interactive Country Filter Tabs -->
                 <div class="ht-loc-tabs" role="tablist" aria-label="Filter service locations by country">
                     <button type="button" class="ht-loc-tab is-active" role="tab" aria-selected="true" data-loc-filter="all">
-                        🌍 All Regions <small>50</small>
+                        🌍 All Regions <small><?= array_sum(array_map(static fn(array $g): int => count($g['cities']), $locationGroups)) ?></small>
                     </button>
                     <?php foreach ($locationGroups as $grp): ?>
                     <button type="button" class="ht-loc-tab" role="tab" aria-selected="false" data-loc-filter="<?= htmlspecialchars($grp['key'], ENT_QUOTES, 'UTF-8') ?>">

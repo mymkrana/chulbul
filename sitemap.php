@@ -390,6 +390,26 @@ foreach ($sydney_dedicated_spokes as $syd_slug => $syd_file) {
     }
 }
 
+// 7c. Dedicated file-backed Washington city & Seattle service spokes (auto-deduplicated by sm_url)
+$kirkland_hub_file = $root . '/includes/city-kirkland.php';
+if (is_file($kirkland_hub_file)) {
+    $xml .= sm_url("$domain/city/kirkland", sm_lastmod(filemtime($kirkland_hub_file), $today), 'monthly', '0.88');
+}
+$kirkland_spoke_file = $root . '/includes/kirkland-spoke-seo-overrides.php';
+if (is_file($kirkland_spoke_file)) {
+    $kirkland_spoke_lastmod = sm_lastmod(filemtime($kirkland_spoke_file), $today);
+    foreach (['custom-web-development', 'wordpress-developer', 'small-business-web-design', 'ecommerce-development', 'contractor-web-design'] as $krk_slug) {
+        $xml .= sm_url("$domain/city/kirkland/$krk_slug", $kirkland_spoke_lastmod, 'monthly', '0.82');
+    }
+}
+$seattle_override_file = $root . '/includes/seattle-spoke-seo-overrides.php';
+if (is_file($seattle_override_file)) {
+    $seattle_lastmod = sm_lastmod(filemtime($seattle_override_file), $today);
+    foreach (['ui-ux-design', 'custom-web-development'] as $sea_slug) {
+        $xml .= sm_url("$domain/city/seattle/$sea_slug", $seattle_lastmod, 'monthly', '0.82');
+    }
+}
+
 // 8. Blog posts (exclude 301-consolidated duplicate slugs managed in blog/.htaccess)
 $redirected_blog_slugs = array_fill_keys([
     'shopify-vs-woocommerce',

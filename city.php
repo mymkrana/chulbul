@@ -8,6 +8,14 @@ if ($slug === 'sydney') {
     require __DIR__ . '/includes/city-sydney.php';
     exit;
 }
+if ($slug === 'seattle') {
+    require __DIR__ . '/includes/city-seattle.php';
+    exit;
+}
+if ($slug === 'kirkland') {
+    require __DIR__ . '/includes/city-kirkland.php';
+    exit;
+}
 $db_location_data = null;
 $cities = [];
 $city_testimonials_data = [];

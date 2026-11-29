@@ -1,0 +1,881 @@
+/* ==========================================================================
+   Chulbul Design — Seattle Service Subpages Theme (Emerald City / USA Edition)
+   Scoped 100% under .cbd-seattle-spoke (loaded ONLY on the 4 Seattle spokes)
+   Palette matches /city/seattle:
+     Puget Navy #081E2E / #0D2F45 | Seattle Teal #008B8B / #076666
+     Pacific Emerald #14B8A6 | USA Crimson #B22234 / #9B1C2C | Mist #F1F8F8
+   ========================================================================== */
+
+.cbd-seattle-spoke {
+  --ss-ink: #081E2E;
+  --ss-navy: #0D2F45;
+  --ss-teal: #008B8B;
+  --ss-teal-dark: #076666;
+  --ss-emerald: #14B8A6;
+  --ss-emerald-soft: #5EEAD4;
+  --ss-crimson: #B22234;
+  --ss-crimson-dark: #9B1C2C;
+  --ss-mist: #F1F8F8;
+  --ss-surface: #F8FCFC;
+  --ss-body: #33485A;
+  --ss-border: rgba(8, 30, 46, 0.12);
+  color: var(--ss-ink);
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.cbd-seattle-spoke h1,
+.cbd-seattle-spoke h2,
+.cbd-seattle-spoke h3,
+.cbd-seattle-spoke h1 span,
+.cbd-seattle-spoke h2 span {
+  font-family: 'Xmind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+}
+
+/* Crisp Uncovered Miniature U.S. National Flag SVG (19:10 proportion) */
+.cbd-seattle-spoke .sea-us-flag {
+  display: inline-block;
+  width: 24px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   1. SEATTLE EMERALD CITY HERO + SPACE NEEDLE SKYLINE + QUOTE CARD
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-hero {
+  position: relative;
+  background: linear-gradient(146deg, #071927 0%, #0D2F45 48%, #07595C 100%);
+  color: #ffffff;
+  padding: 48px 0 84px;
+  overflow: hidden;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero::before {
+  content: '';
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  top: -210px;
+  left: -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.34) 0%, rgba(0, 139, 139, 0.18) 52%, transparent 74%);
+  filter: blur(78px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero::after {
+  content: '';
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  top: -160px;
+  right: -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(178, 34, 52, 0.28) 0%, rgba(245, 158, 11, 0.12) 50%, transparent 74%);
+  filter: blur(76px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cbd-seattle-spoke .ss-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cbd-seattle-spoke .ss-skyline-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 210px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero > .cbd-spoke-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Breadcrumb — WCAG AAA contrast on deep navy */
+.cbd-seattle-spoke .cbd-spoke-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 24px;
+}
+
+.cbd-seattle-spoke .cbd-spoke-breadcrumb a {
+  color: #8CF5E8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cbd-seattle-spoke .cbd-spoke-breadcrumb a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.cbd-seattle-spoke .cbd-spoke-breadcrumb [aria-current="page"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Hero Eyebrow Pill with U.S. Flag */
+.cbd-seattle-spoke .cbd-spoke-hero .cbd-spoke-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  color: #ECFEFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero .cbd-spoke-eyebrow i {
+  color: #5EEAD4;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero h1 {
+  max-width: 24ch;
+  margin-top: 18px;
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero h1 span {
+  display: inline;
+  background: linear-gradient(96deg, #5EEAD4 0%, #67E8F9 52%, #FDE68A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cbd-seattle-spoke .cbd-spoke-hero-copy {
+  margin-top: 18px;
+  max-width: 58ch;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: rgba(241, 250, 250, 0.92);
+}
+
+/* Buttons — USA Crimson Primary + Emerald Glass Secondary */
+.cbd-seattle-spoke .cbd-spoke-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-btn-primary {
+  background: linear-gradient(135deg, #B22234 0%, #9B1C2C 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(178, 34, 52, 0.34);
+}
+
+.cbd-seattle-spoke .cbd-spoke-btn-primary:hover {
+  background: linear-gradient(135deg, #9B1C2C 0%, #7F1522 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(178, 34, 52, 0.44);
+}
+
+.cbd-seattle-spoke .cbd-spoke-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.cbd-seattle-spoke .cbd-spoke-btn-secondary:hover {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: rgba(94, 234, 212, 0.55);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Trust pills under hero CTA */
+.cbd-seattle-spoke .cbd-spoke-trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 26px;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  list-style: none;
+}
+
+.cbd-seattle-spoke .cbd-spoke-trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #E2F6F6;
+}
+
+.cbd-seattle-spoke .cbd-spoke-trust-list li i {
+  color: #5EEAD4;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   2. RIGHT-HAND QUOTE FORM CARD (#project-enquiry)
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-seattle-enquiry {
+  position: relative;
+  padding: 28px 26px 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  color: var(--ss-ink);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 26px 60px rgba(4, 16, 26, 0.36), 0 0 0 1px rgba(20, 184, 166, 0.18);
+  overflow: hidden;
+  scroll-margin-top: 90px;
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #008B8B 0%, #14B8A6 52%, #B22234 100%);
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #E8F6F6;
+  color: #07595C;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry h2 {
+  margin: 12px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--ss-ink);
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry > p {
+  margin: 0;
+  color: var(--ss-body);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-form {
+  padding: 0;
+  margin-top: 16px;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  gap: 11px;
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-form label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ss-ink);
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-form input,
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-form textarea {
+  border: 1.5px solid rgba(8, 30, 46, 0.18);
+  border-radius: 12px;
+  padding: 10px 13px;
+  background: #FAFDFD;
+  color: var(--ss-ink);
+  font-size: 0.92rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-form input:focus,
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-form textarea:focus {
+  outline: none;
+  border-color: var(--ss-teal);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 139, 139, 0.16);
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-help {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #3E5365;
+}
+
+.cbd-seattle-spoke .cbd-seattle-project-details {
+  border: 1px solid rgba(8, 30, 46, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--ss-surface);
+}
+
+.cbd-seattle-spoke .cbd-seattle-project-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ss-teal-dark);
+}
+
+.cbd-seattle-spoke .cbd-seattle-enquiry .cbd-spoke-btn-primary {
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 18px;
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--ss-teal-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-link:hover {
+  color: var(--ss-crimson-dark);
+}
+
+/* ==========================================================================
+   3. SHARED SECTION LABELS, HEADINGS & SURFACES (HIGH-CONTRAST WCAG AAA)
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-section {
+  background: #ffffff;
+  padding: 76px 0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-section-alt {
+  background: var(--ss-mist);
+  border-top: 1px solid rgba(0, 139, 139, 0.1);
+  border-bottom: 1px solid rgba(0, 139, 139, 0.1);
+}
+
+.cbd-seattle-spoke .cbd-spoke-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #E4F5F5;
+  color: #07595C;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cbd-seattle-spoke .cbd-spoke-section h2 {
+  color: var(--ss-ink);
+  letter-spacing: -0.02em;
+}
+
+.cbd-seattle-spoke .cbd-spoke-section p {
+  color: var(--ss-body);
+}
+
+/* Intro context callout */
+.cbd-seattle-spoke .cbd-spoke-context-link {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--ss-mist);
+  border-left: 4px solid var(--ss-teal);
+  color: var(--ss-ink);
+  font-weight: 500;
+}
+
+.cbd-seattle-spoke .cbd-spoke-context-link a {
+  color: var(--ss-teal-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cbd-seattle-spoke .cbd-spoke-context-link a:hover {
+  color: var(--ss-crimson-dark);
+}
+
+/* Quick Facts AI Summary Box (GEO/AEO) */
+.cbd-seattle-spoke .cbd-ai-summary {
+  background: linear-gradient(180deg, #F4FAFA 0%, #EAF5F5 100%) !important;
+  border: 1px solid rgba(0, 139, 139, 0.22) !important;
+  border-top: 4px solid var(--ss-teal) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 28px rgba(8, 30, 46, 0.06);
+}
+
+.cbd-seattle-spoke .cbd-ai-summary h2 {
+  color: var(--ss-ink) !important;
+}
+
+.cbd-seattle-spoke .cbd-ai-summary p,
+.cbd-seattle-spoke .cbd-ai-summary dd {
+  color: var(--ss-body) !important;
+}
+
+.cbd-seattle-spoke .cbd-ai-summary dt {
+  color: var(--ss-teal-dark) !important;
+}
+
+/* ==========================================================================
+   4. PLATFORM / BUILD CARDS & ARCHITECTURE LIST
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-platform-card {
+  background: #ffffff;
+  border: 1px solid var(--ss-border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 28px rgba(8, 30, 46, 0.05);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-platform-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 139, 139, 0.42);
+  box-shadow: 0 18px 36px rgba(8, 30, 46, 0.1);
+}
+
+.cbd-seattle-spoke .cbd-spoke-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0D2F45 0%, #008B8B 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 8px 18px rgba(0, 139, 139, 0.24);
+}
+
+.cbd-seattle-spoke .cbd-spoke-platform-card h3 {
+  color: var(--ss-ink);
+}
+
+.cbd-seattle-spoke .cbd-spoke-platform-card strong {
+  color: var(--ss-ink);
+}
+
+.cbd-seattle-spoke .cbd-spoke-platform-card a {
+  color: var(--ss-teal-dark);
+  font-weight: 700;
+}
+
+.cbd-seattle-spoke .cbd-spoke-platform-card a:hover {
+  color: var(--ss-crimson-dark);
+}
+
+/* Architecture detail items */
+.cbd-seattle-spoke .cbd-spoke-detail-list article {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-detail-list article:hover {
+  border-color: rgba(0, 139, 139, 0.36);
+  box-shadow: 0 12px 24px rgba(8, 30, 46, 0.06);
+}
+
+.cbd-seattle-spoke .cbd-spoke-detail-list article i {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #E4F5F5;
+  color: var(--ss-teal-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-detail-list h3 {
+  color: var(--ss-ink);
+}
+
+/* ==========================================================================
+   5. DEEP PUGET NAVY PROCESS BAND (#process)
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-process-section {
+  background: linear-gradient(146deg, #071927 0%, #0D2F45 52%, #07595C 100%);
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-section .cbd-spoke-section-label {
+  background: rgba(94, 234, 212, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  color: #A7F3D0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-section h2 {
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-section .cbd-spoke-section-heading p {
+  color: rgba(236, 252, 252, 0.88);
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-list li {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-list li:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.48);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.cbd-seattle-spoke .cbd-spoke-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #008B8B 0%, #14B8A6 100%);
+  color: #052028;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-list h3 {
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-process-list p {
+  color: rgba(235, 248, 248, 0.88);
+}
+
+/* ==========================================================================
+   6. OPERATIONS GRID, PRICING FACTORS & PROJECT CHECKLIST
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-feature-grid article,
+.cbd-seattle-spoke .cbd-spoke-pricing-grid article {
+  background: #ffffff;
+  border: 1px solid var(--ss-border);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 8px 22px rgba(8, 30, 46, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-feature-grid article:hover,
+.cbd-seattle-spoke .cbd-spoke-pricing-grid article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 139, 139, 0.38);
+}
+
+.cbd-seattle-spoke .cbd-spoke-feature-grid article i {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #E4F5F5;
+  color: var(--ss-teal-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.cbd-seattle-spoke .cbd-spoke-feature-grid h3,
+.cbd-seattle-spoke .cbd-spoke-pricing-grid h3 {
+  color: var(--ss-ink);
+}
+
+.cbd-seattle-spoke .cbd-spoke-pricing-note {
+  background: var(--ss-mist);
+  border: 1px solid rgba(0, 139, 139, 0.24);
+  border-left: 4px solid var(--ss-teal);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.cbd-seattle-spoke .cbd-spoke-pricing-note i {
+  color: var(--ss-teal-dark);
+}
+
+.cbd-seattle-spoke .cbd-spoke-pricing-note p {
+  color: var(--ss-ink);
+  font-weight: 500;
+}
+
+/* Project planning checklist card (#project-proof) */
+.cbd-seattle-spoke .cbd-spoke-proof-section {
+  background: var(--ss-mist);
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-card {
+  background: #ffffff;
+  border: 1px solid rgba(8, 30, 46, 0.14);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(8, 30, 46, 0.08);
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-heading {
+  background: linear-gradient(135deg, #081E2E 0%, #0D3549 60%, #07595C 100%);
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-heading .cbd-spoke-section-label {
+  background: rgba(94, 234, 212, 0.18);
+  color: #A7F3D0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-heading h2 {
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-heading p,
+.cbd-seattle-spoke .cbd-spoke-proof-location {
+  color: rgba(236, 250, 250, 0.9);
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-location i {
+  color: #5EEAD4;
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-story article span {
+  color: var(--ss-teal-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.76rem;
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-story article p {
+  color: var(--ss-body);
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-footer {
+  background: var(--ss-surface);
+  border-top: 1px solid var(--ss-border);
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-footer a {
+  color: var(--ss-teal-dark);
+  font-weight: 700;
+}
+
+.cbd-seattle-spoke .cbd-spoke-proof-footer a:hover {
+  color: var(--ss-crimson-dark);
+}
+
+/* ==========================================================================
+   7. RELATED SERVICES & FAQs
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-related-grid a {
+  background: #ffffff;
+  border: 1px solid var(--ss-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-related-grid a:hover {
+  transform: translateY(-3px);
+  border-color: var(--ss-teal);
+  box-shadow: 0 14px 30px rgba(8, 30, 46, 0.08);
+}
+
+.cbd-seattle-spoke .cbd-spoke-related-grid a span {
+  color: var(--ss-ink);
+  font-weight: 700;
+}
+
+.cbd-seattle-spoke .cbd-spoke-related-grid a:hover span {
+  color: var(--ss-teal-dark);
+}
+
+.cbd-seattle-spoke .cbd-spoke-related-grid a small {
+  color: var(--ss-body);
+}
+
+.cbd-seattle-spoke .cbd-spoke-related-grid a i {
+  color: var(--ss-teal-dark);
+}
+
+/* FAQ Accordion */
+.cbd-seattle-spoke .cbd-spoke-faq-list details {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-faq-list details[open] {
+  background: #ffffff;
+  border-color: rgba(0, 139, 139, 0.42);
+  box-shadow: 0 10px 26px rgba(8, 30, 46, 0.06);
+}
+
+.cbd-seattle-spoke .cbd-spoke-faq-list summary {
+  color: var(--ss-ink);
+  font-weight: 700;
+}
+
+.cbd-seattle-spoke .cbd-spoke-faq-list summary i {
+  color: var(--ss-teal-dark);
+  transition: transform 0.2s ease;
+}
+
+.cbd-seattle-spoke .cbd-spoke-faq-list details[open] summary i {
+  transform: rotate(45deg);
+  color: var(--ss-crimson);
+}
+
+.cbd-seattle-spoke .cbd-spoke-faq-list details p {
+  color: var(--ss-body);
+}
+
+/* ==========================================================================
+   8. EMERALD CITY BOTTOM CTA BANNER (#project-discussion) — ZERO LEFT-GAP BUG
+   ========================================================================== */
+.cbd-seattle-spoke .cbd-spoke-cta {
+  position: relative;
+  background: linear-gradient(138deg, #071927 0%, #0D2F45 50%, #07595C 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cbd-seattle-spoke .cbd-spoke-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-cta > .cbd-spoke-container {
+  position: relative;
+  z-index: 2;
+}
+
+.cbd-seattle-spoke .cbd-spoke-cta .cbd-spoke-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.14);
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  color: #A7F3D0;
+}
+
+.cbd-seattle-spoke .cbd-spoke-cta h2 {
+  color: #ffffff;
+}
+
+.cbd-seattle-spoke .cbd-spoke-cta-copy p,
+.cbd-seattle-spoke .cbd-spoke-cta-copy li {
+  color: rgba(236, 252, 252, 0.92);
+}
+
+.cbd-seattle-spoke .cbd-spoke-cta-copy li i {
+  color: #5EEAD4;
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-options {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  padding: 30px 28px;
+  backdrop-filter: blur(10px);
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-options h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.35rem;
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-options p {
+  margin: 0;
+  color: rgba(235, 248, 248, 0.9);
+  line-height: 1.6;
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-options > a:not(.cbd-spoke-btn) {
+  color: #A7F3D0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cbd-seattle-spoke .cbd-seattle-contact-options > a:not(.cbd-spoke-btn):hover {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .cbd-seattle-spoke .cbd-spoke-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .cbd-seattle-spoke .cbd-spoke-hero {
+    padding: 34px 0 64px;
+  }
+}

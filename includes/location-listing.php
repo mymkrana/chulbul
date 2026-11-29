@@ -104,6 +104,23 @@ function cbd_location_listing(): array
             }
 
             $iso = strtoupper((string)$country['iso_code']);
+            if ($iso === 'US' && is_file(__DIR__ . '/city-kirkland.php')) {
+                $hasKirkland = false;
+                foreach ($countryCities as $cc) {
+                    if ($cc[1] === 'kirkland') {
+                        $hasKirkland = true;
+                        break;
+                    }
+                }
+                if (!$hasKirkland) {
+                    $countryCities[] = [
+                        'Kirkland',
+                        'kirkland',
+                        'Washington — Small Business, Healthcare, B2B Tech, Contractors',
+                        '$799',
+                    ];
+                }
+            }
             $symbol = trim((string)$country['currency_symbol']);
             $currencyCode = strtoupper((string)$country['currency_code']);
             $currency = strtoupper($symbol) === $currencyCode

@@ -70,8 +70,14 @@ if (!function_exists('cbd_service_city_destinations')) {
                 [
                     'href' => '/city/seattle/wordpress-developer',
                     'icon' => 'bi-wordpress',
-                    'title' => 'Seattle & Kirkland WordPress Dev',
+                    'title' => 'Seattle WordPress Developer',
                     'desc' => 'Clean block themes & migrations from $799',
+                ],
+                [
+                    'href' => '/city/kirkland/wordpress-developer',
+                    'icon' => 'bi-wordpress',
+                    'title' => 'Kirkland WordPress Developer',
+                    'desc' => 'Custom Gutenberg blocks & migrations from $799',
                 ],
                 [
                     'href' => '/city/london/small-business-web-design',
@@ -117,8 +123,8 @@ if (!function_exists('cbd_service_city_destinations')) {
                 [
                     'href' => '/city/seattle/ecommerce-development',
                     'icon' => 'bi-cart-check',
-                    'title' => 'Seattle & Kirkland Ecommerce Design',
-                    'desc' => 'Shopify, WooCommerce & ERP sync from $799',
+                    'title' => 'Seattle Ecommerce Web Design',
+                    'desc' => 'Shopify, WooCommerce & ERP sync',
                 ],
             ];
         }
@@ -138,7 +144,13 @@ if (!function_exists('cbd_service_city_destinations')) {
                     'desc' => 'ADA-ready corporate redesigns & CRM sync from $799',
                 ],
                 [
-                    'href' => '/city/dallas/b2b-web-design',
+                    'href' => '/city/kirkland',
+                'icon' => 'bi-geo-alt-fill',
+                'title' => 'Kirkland WA Web Design & Dev',
+                'desc' => 'Custom websites & WordPress for Kirkland from $799',
+            ],
+            [
+                'href' => '/city/dallas/b2b-web-design',
                     'icon' => 'bi-building',
                     'title' => 'Dallas TX B2B Website Design',
                     'desc' => 'DFW enterprise & industrial RFQ sites from $799',
@@ -184,8 +196,8 @@ if (!function_exists('cbd_service_city_destinations')) {
                 [
                     'href' => '/city/seattle/ecommerce-development',
                     'icon' => 'bi-cart-check',
-                    'title' => 'Seattle & Kirkland Ecommerce Design',
-                    'desc' => 'Shopify, WooCommerce & ERP sync from $799',
+                    'title' => 'Seattle Ecommerce Web Design',
+                    'desc' => 'Shopify, WooCommerce & ERP sync',
                 ],
                 [
                     'href' => '/city/birmingham/ecommerce-development',
@@ -215,6 +227,12 @@ if (!function_exists('cbd_service_city_destinations')) {
         }
 
         return [
+            [
+                'href' => '/city/kirkland',
+                'icon' => 'bi-geo-alt-fill',
+                'title' => 'Kirkland WA Web Design & Dev',
+                'desc' => 'Custom websites & WordPress for Kirkland from $799',
+            ],
             [
                 'href' => '/city/dallas/b2b-web-design',
                 'icon' => 'bi-building',
@@ -296,7 +314,7 @@ if (!function_exists('cbd_render_service_city_links')) {
         <div class="wd-heading wd-reveal">
             <span class="wd-kicker">Global &amp; local delivery</span>
             <h2 id="service-city-links-title">Popular Cities We Serve</h2>
-            <p>Compare local website packages, ecommerce deliverables and transparent starter pricing in our top client cities, or <a href="<?= $esc($base) ?>/cities">view all 52 cities we serve</a>.</p>
+            <p>Compare local website packages, ecommerce deliverables and transparent starter pricing in our top client cities, or <a href="<?= $esc($base) ?>/cities">view all 53 cities we serve</a>.</p>
         </div>
         <div class="wd-related-grid wd-related-grid--three">
             <?php foreach ($items as $item): ?>

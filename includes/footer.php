@@ -77,8 +77,10 @@
                     <a href="<?= $base ?>/city/london"     class="text-gray-600 hover:text-[#EE483D] text-sm transition">London</a>
                     <a href="<?= $base ?>/city/dubai"      class="text-gray-600 hover:text-[#EE483D] text-sm transition">Dubai</a>
                     <a href="<?= $base ?>/city/toronto"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Toronto</a>
+                    <a href="<?= $base ?>/city/seattle"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Seattle</a>
+                    <a href="<?= $base ?>/city/kirkland"   class="text-gray-600 hover:text-[#EE483D] text-sm transition">Kirkland</a>
                 </div>
-                <a href="<?= $base ?>/cities" class="inline-block mt-3 text-xs hover:underline font-semibold" style="color:#c8231a;min-height:28px;display:inline-flex;align-items:center;">View all 52 cities →</a>
+                <a href="<?= $base ?>/cities" class="inline-block mt-3 text-xs hover:underline font-semibold" style="color:#c8231a;min-height:28px;display:inline-flex;align-items:center;">View all 53 cities →</a>
             </div>
 
             <!-- Col 4: Contact -->

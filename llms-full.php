@@ -146,8 +146,22 @@ if ($pdo instanceof PDO) {
                     $price = trim((string)($r['price_range'] ?? ''));
                     if ((string)$r['slug'] === 'sydney') {
                         $price = 'Starter A$699 · Growth A$1,299 · Enterprise Custom Quote';
+                    } elseif ((string)$r['slug'] === 'seattle') {
+                        $price = 'Starter $799 · Growth $1,499 · Enterprise Custom Quote';
                     }
                     $out[] = '- [' . $loc . ' Web Design & Development](' . $origin . '/city/' . $r['slug'] . ')' . ($price !== '' ? ' — Typical range: ' . $price : '');
+                }
+                if (strcasecmp($cName, 'United States') === 0 && is_file(__DIR__ . '/includes/city-kirkland.php')) {
+                    $hasKrk = false;
+                    foreach ($rows as $r) {
+                        if ((string)$r['slug'] === 'kirkland') {
+                            $hasKrk = true;
+                            break;
+                        }
+                    }
+                    if (!$hasKrk) {
+                        $out[] = '- [Kirkland, Washington Web Design & Development](' . $origin . '/city/kirkland) — Typical range: Starter $799 · Growth $1,499 · Enterprise Custom Quote';
+                    }
                 }
             }
             $out[] = '';
@@ -197,6 +211,33 @@ if ($pdo instanceof PDO) {
             ],
         ];
 
+        $seattleDedicatedMeta = [
+            'ui-ux-design' => [
+                'label' => 'UI/UX & Custom Website Design',
+                'desc'  => 'UI/UX and custom website design in Seattle: Figma wireframes, responsive redesigns, landing pages, and WCAG-accessible design systems. Remote PST delivery.',
+            ],
+            'custom-web-development' => [
+                'label' => 'Custom Web Development',
+                'desc'  => 'Custom web development in Seattle using PHP, Laravel, React, and Next.js. Bespoke business websites, portals, CRM/API integrations, and remote PST delivery.',
+            ],
+            'small-business-web-design' => [
+                'label' => 'Small Business Web Design',
+                'desc'  => 'Small business web design in Seattle from $799 starter scope. Mobile-friendly service pages, inquiry forms, editable content, and SEO foundations. PST reviews.',
+            ],
+            'wordpress-developer' => [
+                'label' => 'WordPress Developer',
+                'desc'  => 'Need a WordPress developer in Seattle? Custom WordPress web design, Gutenberg themes, plugin integration, migrations, speed, and security. Remote PST delivery.',
+            ],
+            'ecommerce-development' => [
+                'label' => 'Ecommerce Development',
+                'desc'  => 'Ecommerce web design and development in Seattle for Shopify, WooCommerce, and custom stores. Product catalogs, checkout, payments, shipping, and migrations.',
+            ],
+            'contractor-web-design' => [
+                'label' => 'Contractor Web Design',
+                'desc'  => 'Contractor web design in Seattle for HVAC, plumbing, roofing, and home-service trades. Service pages, project galleries, mobile call buttons & quote forms.',
+            ],
+        ];
+
         $mergedSpokes = [];
         $seenSpokeKeys = [];
         foreach ($spokeRows as $sp) {
@@ -207,6 +248,9 @@ if ($pdo instanceof PDO) {
             if ($cSlug === 'sydney' && isset($sydneyDedicatedMeta[$sSlug])) {
                 $label = $sydneyDedicatedMeta[$sSlug]['label'];
                 $desc  = $sydneyDedicatedMeta[$sSlug]['desc'];
+            } elseif ($cSlug === 'seattle' && isset($seattleDedicatedMeta[$sSlug])) {
+                $label = $seattleDedicatedMeta[$sSlug]['label'];
+                $desc  = $seattleDedicatedMeta[$sSlug]['desc'];
             } else {
                 $label = trim((string)($sp['breadcrumb_label'] ?: ucwords(str_replace('-', ' ', $sSlug))));
                 $desc  = trim((string)($sp['meta_description'] ?? ''));
@@ -217,6 +261,41 @@ if ($pdo instanceof PDO) {
             $key = 'sydney/' . $sSlug;
             if (!isset($seenSpokeKeys[$key])) {
                 $mergedSpokes[] = '- [Sydney — ' . $meta['label'] . '](' . $origin . '/city/sydney/' . $sSlug . '): ' . $meta['desc'];
+            }
+        }
+        $kirklandDedicatedMeta = [
+            'custom-web-development' => [
+                'label' => 'Custom Web Development & UI/UX',
+                'desc'  => 'Custom web development & Figma UI/UX design for Kirkland, WA businesses. Bespoke PHP, Laravel, React & Next.js websites, portals, and CRM/API integrations.',
+            ],
+            'wordpress-developer' => [
+                'label' => 'WordPress Developer',
+                'desc'  => 'Hire a WordPress developer serving Kirkland, WA for custom Gutenberg themes, plugin integrations, speed fixes, migrations, and security. Remote PST reviews.',
+            ],
+            'small-business-web-design' => [
+                'label' => 'Small Business Web Design',
+                'desc'  => 'Small business web design in Kirkland, WA starting at $799 starter scope. Mobile-friendly service pages, inquiry forms, editable content & local SEO setup.',
+            ],
+            'ecommerce-development' => [
+                'label' => 'Ecommerce Development',
+                'desc'  => 'Ecommerce web design and development for Kirkland, WA stores on Shopify, WooCommerce, or custom builds. Product catalogs, checkout, payments & migrations.',
+            ],
+            'contractor-web-design' => [
+                'label' => 'Contractor Web Design',
+                'desc'  => 'Contractor web design for Kirkland, WA HVAC, plumbing, roofing, and remodeling trades. Service pages, project galleries, mobile call buttons & quote forms.',
+            ],
+        ];
+
+        foreach ($seattleDedicatedMeta as $sSlug => $meta) {
+            $key = 'seattle/' . $sSlug;
+            if (!isset($seenSpokeKeys[$key])) {
+                $mergedSpokes[] = '- [Seattle — ' . $meta['label'] . '](' . $origin . '/city/seattle/' . $sSlug . '): ' . $meta['desc'];
+            }
+        }
+        foreach ($kirklandDedicatedMeta as $kSlug => $meta) {
+            $key = 'kirkland/' . $kSlug;
+            if (!isset($seenSpokeKeys[$key])) {
+                $mergedSpokes[] = '- [Kirkland — ' . $meta['label'] . '](' . $origin . '/city/kirkland/' . $kSlug . '): ' . $meta['desc'];
             }
         }
 

@@ -842,6 +842,9 @@ function cbd_location_page(string $slug): array
         foreach ($relatedRows as $relatedCity) {
             $related[$relatedCity['name']] = $relatedCity['slug'];
         }
+        if ($countryKey === 'usa' && (string)$row['slug'] !== 'kirkland' && is_file(__DIR__ . '/city-kirkland.php') && !isset($related['Kirkland'])) {
+            $related['Kirkland'] = 'kirkland';
+        }
 
         $citySpokes = cbd_location_fetch_city_spokes($pdo, $cityId, (string)$row['slug'], (string)$row['name']);
         $cityBlogs = cbd_location_fetch_city_blogs($pdo, (string)$row['slug'], (string)$row['name'], $countryKey);
