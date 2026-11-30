@@ -4,11 +4,13 @@ declare(strict_types=1);
 /**
  * Dedicated Chicago Service Subpages — Complete SEO, Content & GEO/AEO Definitions.
  *
- * Scoped strictly to the 4 Chicago service spokes:
- *  1. /city/chicago/small-business-web-design  — Primary: Small Business Web Design Chicago
- *  2. /city/chicago/ecommerce-development      — Primary: Ecommerce Web Design Chicago
- *  3. /city/chicago/wordpress-developer        — Primary: WordPress Developer Chicago
- *  4. /city/chicago/b2b-web-design             — Primary: B2B Web Design Chicago
+ * Scoped strictly to the 6 Chicago service spokes:
+ *  1. /city/chicago/ui-ux-design               — Primary: UI/UX Design Chicago
+ *  2. /city/chicago/custom-web-development     — Primary: Custom Web Development Chicago
+ *  3. /city/chicago/small-business-web-design  — Primary: Small Business Web Design Chicago
+ *  4. /city/chicago/ecommerce-development      — Primary: Ecommerce Web Design Chicago
+ *  5. /city/chicago/wordpress-developer        — Primary: WordPress Developer Chicago
+ *  6. /city/chicago/b2b-web-design             — Primary: B2B Web Design Chicago
  *
  * Cannibalization Control:
  *  - Main hub /city/chicago owns broad "Website Design Chicago" / "Web Design Chicago".
@@ -32,6 +34,18 @@ function cbd_apply_chicago_spoke_overrides(
     $slug = (string)($page['slug'] ?? '');
 
     $allChicagoSpokes = [
+        'ui-ux-design' => [
+            'slug'        => 'ui-ux-design',
+            'label'       => 'UI/UX Design & Prototyping',
+            'href'        => '/city/chicago/ui-ux-design',
+            'description' => 'Figma wireframes, reusable design systems, mobile-first interfaces, and UX audits for Chicago websites and web apps.',
+        ],
+        'custom-web-development' => [
+            'slug'        => 'custom-web-development',
+            'label'       => 'Custom Web Development',
+            'href'        => '/city/chicago/custom-web-development',
+            'description' => 'Full-stack PHP, Laravel, React, and Next.js engineering, portals, and API/CRM integrations for Chicago teams.',
+        ],
         'small-business-web-design' => [
             'slug'        => 'small-business-web-design',
             'label'       => 'Small Business Web Design',
@@ -823,6 +837,380 @@ function cbd_apply_chicago_spoke_overrides(
                 [
                     'question' => 'Who owns the website codebase, design files, and accounts after launch?',
                     'answer'   => 'Your domain, hosting, analytics, and CRM accounts stay registered under your company name. Once final milestone payment is complete, you receive ownership of the agreed custom deliverables—including custom-written source code, database content, and editable Figma design files—subject to the license terms of any third-party software, CMS, themes, plugins, fonts, or stock assets used.',
+                ],
+            ],
+        ],
+
+        /* ==================================================================
+           TASK 5 — UI/UX DESIGN & PROTOTYPING CHICAGO
+           ================================================================== */
+        'ui-ux-design' => [
+            'page' => [
+                'meta_title'          => 'UI/UX Design Chicago | Figma Prototyping & Interface UX',
+                'meta_description'    => 'Custom UI/UX design & Figma prototyping for Chicago websites and web apps. Wireframes, design systems, usability flows & CST reviews. Written quote.',
+                'heading_html'        => 'UI/UX Design &amp; Prototyping in <span>Chicago</span>',
+                'eyebrow'             => 'Chicago, IL · Custom Figma UI/UX & Interface Design (Remote CST/CDT)',
+                'breadcrumb_label'    => 'UI/UX Design',
+                'hero_description'    => 'Turn complex websites, SaaS dashboards, and conversion journeys into clear, intuitive Figma interfaces before a single line of code is written. Headquartered in Gurugram, India, Chulbul Design delivers custom wireframes, interactive prototypes, and developer-ready design systems for Chicago teams with scheduled Central Time (CST/CDT) design walkthroughs.',
+                'introduction'        => "Whether you are refreshing an outdated business website, designing a SaaS application in River North or Fulton Market, or simplifying multi-step quote and checkout flows, clear UI/UX design prevents expensive engineering rewrites later.\n\nOur UI/UX design service starts with user flows and information architecture, progresses to clickable Figma wireframes, and finishes with documented component libraries covering desktop and mobile states, typography scales, contrast-checked color tokens, and developer handoff specs. You can take the finished Figma files to your own developers or pair them seamlessly with our custom web development or WordPress engineering teams.\n\nChulbul Design operates remotely from Gurugram, India—we do not maintain a physical Chicago studio. Every design milestone is reviewed on live Central Time calls or annotated Figma links with written USD quotes up front.",
+                'schema_service_name' => 'UI/UX Design Chicago',
+                'schema_service_type' => 'Custom UI/UX Design, Figma Prototyping, and Design Systems',
+                'cta_title'           => 'Request a Chicago UI/UX Design Scope',
+                'cta_description'     => 'Share your website URL, product screens, or user-flow goals. We will outline recommended wireframe and Figma deliverables with a written USD quote.',
+            ],
+            'content' => [
+                'hero_icon'                => 'bi-palette2',
+                'hero_primary_cta'         => 'Request a UI/UX Quote',
+                'hero_secondary_cta'       => 'Explore Full Chicago Web Services',
+                'hero_trust_items'         => [
+                    ['icon' => 'bi-vector-pen',  'text' => 'Original Figma wireframes & design systems'],
+                    ['icon' => 'bi-phone',       'text' => 'Desktop & mobile responsive UI states'],
+                    ['icon' => 'bi-clock',       'text' => 'Remote Gurugram team · CST/CDT reviews'],
+                ],
+                'intro_label'              => 'User-centered interface design',
+                'intro_title'              => 'Custom UI/UX Design Built for Real User Flows',
+                'hub_link_intro'           => 'Looking for an end-to-end website design and build package instead of standalone UI/UX?',
+                'hub_link_label'           => 'Explore our main Chicago web design and development hub',
+                'platform_label'           => 'UI/UX deliverables',
+                'platform_title'           => 'Wireframes, Figma Prototypes & Reusable Design Systems',
+                'platform_intro'           => 'Choose standalone Figma UI/UX files for your internal engineering team or pair design directly with our front-end and full-stack build.',
+                'platform_primary_label'   => 'Best fit',
+                'platform_secondary_label' => 'Plan carefully for',
+                'platforms'                => [
+                    [
+                        'name'       => 'Website UI/UX Redesign in Figma',
+                        'icon'       => 'bi-layout-wtf',
+                        'best_fit'   => 'Marketing and leadership teams replacing dated templates with clear visual hierarchy, mobile-first grids, and conversion-focused page layouts.',
+                        'tradeoff'   => 'Copy outlines and core messaging priorities should be aligned during wireframing so visual polish reflects real content length.',
+                        'href'       => '/city/chicago/small-business-web-design',
+                        'link_label' => 'Explore small business web design',
+                    ],
+                    [
+                        'name'       => 'SaaS, Portal & Web App Interface UX',
+                        'icon'       => 'bi-window-stack',
+                        'best_fit'   => 'Software and B2B teams designing dashboards, onboarding flows, filterable tables, empty states, and multi-step forms in Figma before sprint work.',
+                        'tradeoff'   => 'Interactive prototypes should account for edge cases—validation errors, loading states, permissions, and narrow viewports—early in design.',
+                        'href'       => '/city/chicago/custom-web-development',
+                        'link_label' => 'Explore custom web development',
+                    ],
+                    [
+                        'name'       => 'Component Library & Dev Handoff',
+                        'icon'       => 'bi-grid-3x2-gap',
+                        'best_fit'   => 'Growing companies whose developers need consistent Figma tokens (colors, spacing, typography, buttons, forms) to ship new pages cleanly.',
+                        'tradeoff'   => 'Design systems stay useful only when component naming matches front-end code structure and governance is clear.',
+                        'href'       => '/city/chicago/b2b-web-design',
+                        'link_label' => 'Explore B2B corporate web design',
+                    ],
+                ],
+                'architecture_label'       => 'Usability & clarity',
+                'architecture_title'       => 'Information Architecture, Accessibility Care & Conversion UX',
+                'architecture_intro'       => 'Strong UI/UX removes guesswork for visitors and developers alike.',
+                'architecture_items'       => [
+                    [
+                        'icon'        => 'bi-diagram-2',
+                        'title'       => 'Navigation & Information Architecture',
+                        'description' => 'Logical page menus, scannable section grouping, and clear content hierarchy so visitors find answers and next actions without hunting.',
+                    ],
+                    [
+                        'icon'        => 'bi-cursor',
+                        'title'       => 'Interactive Clickable Figma Prototypes',
+                        'description' => 'Review real page flows, navigation menus, and form transitions interactively in your browser before committing engineering hours.',
+                    ],
+                    [
+                        'icon'        => 'bi-universal-access',
+                        'title'       => 'High-Contrast & Readable UI Foundations',
+                        'description' => 'Legible type scales, clear button focus indicators, accessible color-contrast ratios, and clean form labeling built into the Figma tokens (formal legal accessibility audits remain with your chosen auditor).',
+                    ],
+                    [
+                        'icon'        => 'bi-file-earmark-code',
+                        'title'       => 'Developer-Ready Specs & Editable Files',
+                        'description' => 'Auto-layout Figma frames, exported SVG/icon kits, and documented spacing/breakpoint specs ready for either your in-house developers or our build team.',
+                    ],
+                ],
+                'process_label'            => 'Collaborative Figma process',
+                'process_title'            => 'Our Remote UI/UX Design Process',
+                'process_intro'            => 'Structured feedback checkpoints in Central Time keep design decisions moving without endless revision loops.',
+                'process'                  => [
+                    ['step' => '01', 'title' => 'UX Discovery & Heuristic Review', 'description' => 'Review your current site or product, user personas, friction points, and screen list to confirm a written USD design scope.'],
+                    ['step' => '02', 'title' => 'User Flows & Low-Fidelity Wireframes', 'description' => 'Map navigation, page hierarchy, and key interaction steps before locking visual styling.'],
+                    ['step' => '03', 'title' => 'Visual Direction & UI System', 'description' => 'Establish color palette, typography, card/form components, and mobile breakpoints in Figma.'],
+                    ['step' => '04', 'title' => 'Full Screen Design & Prototype Review', 'description' => 'Design desktop and mobile screens across all scoped templates with interactive prototype walkthroughs in Central Time.'],
+                    ['step' => '05', 'title' => 'Design Handoff or Development Build', 'description' => 'Deliver organized, editable Figma source files and asset exports—or move directly into development with our engineering team.'],
+                ],
+                'operations_label'         => 'Design quality checks',
+                'operations_title'         => 'What Every Figma UI/UX Handoff Includes',
+                'operations_intro'         => 'Clean documentation makes implementation faster and prevents visual drift after launch.',
+                'operations_items'         => [
+                    ['icon' => 'bi-laptop',       'title' => 'Desktop & Mobile Breakpoints', 'description' => 'Key templates designed explicitly for both desktop and mobile screens so responsive stacking is intentional, not improvised in CSS.'],
+                    ['icon' => 'bi-ui-radios',    'title' => 'Interactive Component States', 'description' => 'Default, hover, focus, active, empty, and error states documented for forms, cards, navigation, and CTAs.'],
+                    ['icon' => 'bi-palette',      'title' => 'Design Tokens & Style Guide', 'description' => 'Clean Figma styles for colors, text sizes, border radii, and spacing grids ready for CSS variables or Tailwind tokens.'],
+                    ['icon' => 'bi-check2-all',   'title' => 'Optional Front-End Design QA', 'description' => 'When paired with development, our designers inspect staging builds against the approved Figma frames before launch.'],
+                ],
+                'pricing_label'            => 'UI/UX design scoping',
+                'pricing_title'            => 'UI/UX Design Costs in Chicago',
+                'pricing_intro'            => 'Original Figma UI is included inside our $1,499 Growth Business website package, or quoted in writing for standalone UI/UX and web-app design sprints.',
+                'pricing_factors'          => [
+                    ['title' => 'Design + Build Package — $1,499 USD (Growth)', 'description' => 'Includes original desktop and mobile Figma UI design plus responsive development for up to 15 pages (WordPress Gutenberg CMS or custom build) and 3 months of support.'],
+                    ['title' => 'Standalone Website UI/UX in Figma — Written Quote', 'description' => 'Quoted by unique template count, responsive breakpoint coverage, and prototype depth when your internal developers handle coding.'],
+                    ['title' => 'SaaS & Web App Design Systems — Written Quote', 'description' => 'Scoped around application workflows, dashboard modules, component library size, and iterative usability review rounds.'],
+                ],
+                'pricing_note'             => 'All UI/UX scopes, screen lists, and revision rounds are confirmed in writing before work starts. Upon final milestone payment, you receive ownership of the agreed custom Figma design files and custom visual deliverables, subject to third-party font, icon, and stock-media license terms.',
+                'form_eyebrow'             => 'UI/UX design consultation',
+                'form_service'             => 'UI/UX Design Chicago',
+                'form_source'              => 'city-chicago-ui-ux-design-spoke',
+                'form_success_message'     => 'Thank you. Your Chicago UI/UX design inquiry has been received.',
+                'form_message_label'       => 'Tell us about your UI/UX project',
+                'form_message_placeholder' => 'e.g. Website redesign in Figma, SaaS dashboard UX, ~10 unique templates, design-only or design + build',
+                'form_bullets'             => [
+                    'Editable Figma source files & responsive layouts',
+                    'Standalone UI/UX or combined design + development',
+                    'Scheduled Central Time (CST/CDT) walkthroughs',
+                ],
+                'related_label'            => 'Explore related Chicago services',
+                'related_intro'            => 'Pair your Figma design with custom web development, WordPress, ecommerce, or B2B website engineering.',
+                'faq_label'                => 'UI/UX design questions',
+                'faq_title'                => 'UI/UX Design FAQs',
+                'og_image'                 => 'https://www.chulbuldesign.com/assets/images/service-heroes/web-design-hero.webp',
+                'schema_catalog_name'      => 'UI/UX Design Chicago Services',
+                'schema_offers'            => [
+                    'Website Wireframing & Information Architecture',
+                    'Original Figma Desktop & Mobile UI Design',
+                    'Interactive Clickable Prototypes & UX Audits',
+                    'Reusable Figma Component Libraries & Dev Handoff',
+                ],
+                '_geo_about_override'      => [
+                    'UI/UX Design Chicago',
+                    'UI UX Design Agency Chicago',
+                    'Figma Website Design Chicago',
+                    'UX Design Services Chicago',
+                ],
+            ],
+            'proof' => [
+                'eyebrow'       => 'Design handoff standard',
+                'title'         => 'What a Developer-Ready Figma Handoff Includes',
+                'location'      => 'Remote delivery from Gurugram, India · Serving Chicago, IL in Central Time (CST/CDT)',
+                'context'       => 'Every UI/UX engagement focuses on practical usability and build-ready Figma documentation—without fabricated conversion promises.',
+                'problem_label' => 'Common design gap',
+                'problem'       => 'Static mockups without mobile states, form errors, or consistent spacing tokens force developers to guess during coding, causing bloated CSS and uneven layouts.',
+                'work_label'    => 'Our Figma structure',
+                'work'          => 'Auto-layout desktop and mobile frames, named color/typography tokens, interactive prototype links, form state specs, and clean SVG exports.',
+                'result_label'  => 'Client outcome',
+                'result'        => 'Editable Figma source files your team owns upon final payment (subject to third-party font/stock licenses), ready for smooth handoff to any developer.',
+                'metrics'       => [
+                    ['value' => 'Figma',   'label' => 'Editable component files'],
+                    ['value' => 'Mobile',  'label' => 'Responsive states mapped'],
+                    ['value' => 'CST/CDT', 'label' => 'Live design walkthroughs'],
+                ],
+                'source_href'   => '/#portfolio',
+                'source_label'  => 'Preview live UI/UX builds',
+            ],
+            'faqs' => [
+                [
+                    'question' => 'Can we hire Chulbul Design for Figma UI/UX design only, without development?',
+                    'answer'   => 'Yes. You can engage us for standalone wireframes, interactive Figma prototypes, and component design systems handed off to your internal developers, or combine UI/UX design with our custom development, WordPress, or ecommerce build.',
+                ],
+                [
+                    'question' => 'How much does UI/UX design cost for a Chicago website or web app?',
+                    'answer'   => 'Original desktop and mobile Figma UI design is included inside our $1,499 USD Growth Business website package (up to 15 pages plus development and 3 months of support). Standalone Figma UI/UX sprints, SaaS dashboards, and multi-template design systems are quoted in writing based on screen count and workflow complexity.',
+                ],
+                [
+                    'question' => 'Do we receive editable Figma source files once the project is complete?',
+                    'answer'   => 'Yes. Once final milestone payment is complete, you receive full access and ownership of the agreed custom Figma files and custom design deliverables—subject to the license terms of any third-party fonts, icon sets, or stock assets used.',
+                ],
+                [
+                    'question' => 'Do you design both desktop and mobile layouts?',
+                    'answer'   => 'Yes. Every website and interface scope explicitly covers desktop and mobile responsive layouts, navigation drawers, and touch-friendly interactive states so mobile usability is planned rather than left as an afterthought.',
+                ],
+                [
+                    'question' => 'How are UI/UX reviews handled remotely with Chicago teams?',
+                    'answer'   => 'Chulbul Design is headquartered in Gurugram, India and collaborates remotely with Chicago teams. We share interactive Figma links for asynchronous comments and run live design walkthroughs during Central Time (CST/CDT) business hours.',
+                ],
+            ],
+        ],
+
+        /* ==================================================================
+           TASK 6 — CUSTOM WEB DEVELOPMENT CHICAGO
+           ================================================================== */
+        'custom-web-development' => [
+            'page' => [
+                'meta_title'          => 'Custom Web Development Chicago | PHP, Laravel & Next.js',
+                'meta_description'    => 'Custom web development for Chicago businesses in PHP, Laravel, React & Next.js. Portals, API integrations, clean code & CST reviews. Written quote.',
+                'heading_html'        => 'Custom Web Development in <span>Chicago</span>',
+                'eyebrow'             => 'Chicago, IL · Full-Stack PHP, Laravel, React & Next.js (Remote CST/CDT)',
+                'breadcrumb_label'    => 'Custom Web Development',
+                'hero_description'    => 'Engineer custom websites, client portals, interactive tools, and API-connected web applications tailored to your exact business logic—without forcing your workflow into rigid templates. Headquartered in Gurugram, India, Chulbul Design delivers clean PHP, Laravel, React, and Next.js engineering for Chicago organizations with scheduled Central Time (CST/CDT) sprint reviews.',
+                'introduction'        => "When off-the-shelf themes or stacked CMS plugins cannot support your quoting logic, customer portal, database workflows, or third-party integrations, custom web development gives your team clean, maintainable architecture built around real operational requirements.\n\nOur full-stack engineering team builds custom PHP, Laravel, React, Next.js, and headless web solutions with structured relational databases, tested REST API and CRM webhook integrations, accessible semantic HTML, and clean technical SEO foundations. Every project is developed on a private staging environment with Git version control so your team can inspect real working code at every milestone.\n\nChulbul Design operates remotely from Gurugram, India—we do not operate a physical Chicago office. You collaborate directly with the engineers writing your code through scheduled Central Time calls, written specifications, and clear ownership of agreed custom source code.",
+                'schema_service_name' => 'Custom Web Development Chicago',
+                'schema_service_type' => 'Custom Full-Stack Web Development in PHP, Laravel, React, and Next.js',
+                'cta_title'           => 'Scope Your Custom Web Development Project',
+                'cta_description'     => 'Share your functional requirements, preferred tech stack, API or database needs, and target timeline. We will prepare a technical approach and written USD estimate.',
+            ],
+            'content' => [
+                'hero_icon'                => 'bi-code-slash',
+                'hero_primary_cta'         => 'Request a Dev Quote',
+                'hero_secondary_cta'       => 'Explore Full Chicago Web Services',
+                'hero_trust_items'         => [
+                    ['icon' => 'bi-terminal',     'text' => 'PHP, Laravel, React, Next.js & MySQL'],
+                    ['icon' => 'bi-git',          'text' => 'Git version control & staging QA'],
+                    ['icon' => 'bi-clock',        'text' => 'Remote Gurugram team · CST/CDT reviews'],
+                ],
+                'intro_label'              => 'Full-stack engineering',
+                'intro_title'              => 'Custom Web Development Built for Maintainability',
+                'hub_link_intro'           => 'Looking for general Chicago website design packages or comparing custom code against WordPress?',
+                'hub_link_label'           => 'Review our main Chicago web design and development hub',
+                'platform_label'           => 'Technology stacks',
+                'platform_title'           => 'PHP, Laravel, React & Next.js Engineering Options',
+                'platform_intro'           => 'We recommend proven, widely supported frameworks so your application remains straightforward to host, extend, and maintain long term.',
+                'platform_primary_label'   => 'Best fit',
+                'platform_secondary_label' => 'Plan carefully for',
+                'platforms'                => [
+                    [
+                        'name'       => 'Custom PHP & Laravel Applications',
+                        'icon'       => 'bi-server',
+                        'best_fit'   => 'Business websites, multi-role client portals, internal dashboards, quote calculators, and database-driven platforms needing dependable server-rendered performance.',
+                        'tradeoff'   => 'Database schema design, role permissions, and automated backup schedules should be defined clearly before sprint one.',
+                        'href'       => '/web-development',
+                        'link_label' => 'Explore web development services',
+                    ],
+                    [
+                        'name'       => 'React & Next.js Front-End / Headless',
+                        'icon'       => 'bi-filetype-jsx',
+                        'best_fit'   => 'Interactive web apps, SaaS marketing sites, and headless front ends requiring server-side rendering (SSR/SSG), snappy client interactions, and API orchestration.',
+                        'tradeoff'   => 'Hosting setup (Node/edge), SEO metadata rendering, and CMS content workflows should be verified early so editorial teams stay independent.',
+                        'href'       => '/city/chicago/b2b-web-design',
+                        'link_label' => 'Explore Chicago B2B web design',
+                    ],
+                    [
+                        'name'       => 'API, Webhook & Database Integrations',
+                        'icon'       => 'bi-diagram-3',
+                        'best_fit'   => 'Connecting custom web forms, portals, or storefronts with supported CRM, ERP, booking, payment, or reporting APIs.',
+                        'tradeoff'   => 'Third-party API rate limits, authentication scopes, and webhook retry/error logging must be tested against sandbox credentials before launch.',
+                        'href'       => '/city/chicago/ui-ux-design',
+                        'link_label' => 'Explore Chicago UI/UX design',
+                    ],
+                ],
+                'architecture_label'       => 'Engineering practices',
+                'architecture_title'       => 'Clean Architecture, Security Hygiene & Technical SEO',
+                'architecture_intro'       => 'Practical engineering discipline prevents brittle codebases and deployment surprises.',
+                'architecture_items'       => [
+                    [
+                        'icon'        => 'bi-database',
+                        'title'       => 'Structured Database & Backend Logic',
+                        'description' => 'Normalized relational schemas (MySQL/PostgreSQL), parameterized queries, clean validation layers, and predictable API response contracts.',
+                    ],
+                    [
+                        'icon'        => 'bi-shield-lock',
+                        'title'       => 'Baseline Application Security Practices',
+                        'description' => 'Server-side input validation, CSRF protection, output escaping, HTTPS enforcement, environment-based secrets, and least-privilege roles—without promising unbreakable security.',
+                    ],
+                    [
+                        'icon'        => 'bi-speedometer',
+                        'title'       => 'Clean Front-End & Technical SEO',
+                        'description' => 'Server-rendered semantic HTML, lean CSS/JS bundles, clean URL routing, XML sitemaps, canonical headers, and valid JSON-LD structured data.',
+                    ],
+                    [
+                        'icon'        => 'bi-git',
+                        'title'       => 'Git Repositories & Staging Workflow',
+                        'description' => 'All custom code tracked in Git with staging previews for stakeholder acceptance testing before deploying to your production server.',
+                    ],
+                ],
+                'process_label'            => 'Milestone engineering',
+                'process_title'            => 'Our Remote Custom Development Process',
+                'process_intro'            => 'Written functional specs and milestone staging builds keep complex web projects transparent from kickoff to repository handoff.',
+                'process'                  => [
+                    ['step' => '01', 'title' => 'Technical Discovery & Architecture Spec', 'description' => 'Document user roles, data models, API integrations, hosting target, and written USD milestones before coding starts.'],
+                    ['step' => '02', 'title' => 'UI/UX Prototypes & Endpoint Plan', 'description' => 'Finalize Figma screens (or ingest your existing designs) alongside database schemas and API contracts.'],
+                    ['step' => '03', 'title' => 'Iterative Full-Stack Engineering', 'description' => 'Build front-end and back-end modules in Git with regular staging link demos during Central Time review calls.'],
+                    ['step' => '04', 'title' => 'Functional, Form, Security & Device QA', 'description' => 'Test edge cases, form/API error states, responsive layouts, 301 redirects (for redesigns), and browser console cleanliness.'],
+                    ['step' => '05', 'title' => 'Deployment & Repository Handover', 'description' => 'Deploy to your hosting/cloud environment, verify SSL and logs, and hand over Git repositories, setup notes, and agreed custom source code.'],
+                ],
+                'operations_label'         => 'Post-launch readiness',
+                'operations_title'         => 'Maintainable Code, Documentation & Ownership',
+                'operations_intro'         => 'Built so your internal developers—or our team—can confidently maintain and expand the application later.',
+                'operations_items'         => [
+                    ['icon' => 'bi-journal-code',  'title' => 'Readable Code & Environment Docs', 'description' => 'Clear folder structure, `.env` variable documentation, and deployment instructions so nothing is hidden inside undocumented server tweaks.'],
+                    ['icon' => 'bi-arrow-repeat',  'title' => 'URL-Safe Legacy Migrations', 'description' => 'Structured data imports and 301 redirect maps when replacing an older custom site or CMS platform.'],
+                    ['icon' => 'bi-bar-chart',     'title' => 'Analytics & Event Instrumentation', 'description' => 'Clean GA4 pageview and custom conversion-event wiring verified without bloating client-side scripts.'],
+                    ['icon' => 'bi-key',           'title' => 'Clear Source-Code Ownership', 'description' => 'Your hosting, cloud, domain, and Git accounts stay under your control; custom-written source code transfers upon final payment, subject to open-source and third-party library licenses.'],
+                ],
+                'pricing_label'            => 'Development scoping',
+                'pricing_title'            => 'Custom Web Development Costs in Chicago',
+                'pricing_intro'            => 'Defined custom-coded marketing sites fit our Growth package, while custom portals, web apps, and API-heavy builds are quoted in writing by milestone.',
+                'pricing_factors'          => [
+                    ['title' => 'Custom-Coded Growth Website — $1,499 USD', 'description' => 'Up to 15 bespoke responsive pages with original Figma UI, clean custom HTML/PHP build (or WordPress Gutenberg), technical SEO, CRM/booking wiring, and 3 months of support. (Defined 5-page Starter sites begin at $799 USD.)'],
+                    ['title' => 'Web Apps, Portals & Calculators — Written Quote', 'description' => 'Scoped by user roles, database complexity, interactive front-end views, and admin/reporting dashboards.'],
+                    ['title' => 'Third-Party API & Legacy Migrations — Written Quote', 'description' => 'Quoted after inspecting API documentation, sandbox access, data migration volume, and error-handling requirements.'],
+                ],
+                'pricing_note'             => 'Standard custom marketing sites typically launch in 2 to 4 weeks; custom web applications and portals follow an agreed milestone schedule documented in writing. Upon final milestone payment, client ownership covers agreed custom-written source code, database schemas/content, and custom deliverables—subject to open-source framework (e.g. Laravel, React, Next.js) and third-party software/asset license terms.',
+                'form_eyebrow'             => 'Custom development quote',
+                'form_service'             => 'Custom Web Development Chicago',
+                'form_source'              => 'city-chicago-custom-web-development-spoke',
+                'form_success_message'     => 'Thank you. Your Chicago custom web development inquiry has been received.',
+                'form_message_label'       => 'Tell us about your technical requirements',
+                'form_message_placeholder' => 'e.g. PHP/Laravel portal, Next.js marketing site, CRM/API integration, or custom rebuild of existing site',
+                'form_bullets'             => [
+                    'Direct communication with full-stack engineers',
+                    'Git-tracked code, staging QA & written USD milestones',
+                    'Scheduled Central Time (CST/CDT) sprint walkthroughs',
+                ],
+                'related_label'            => 'Explore related Chicago services',
+                'related_intro'            => 'Compare custom development against WordPress, ecommerce, B2B websites, or UI/UX prototyping in Chicago.',
+                'faq_label'                => 'Development questions',
+                'faq_title'                => 'Custom Web Development FAQs',
+                'og_image'                 => 'https://www.chulbuldesign.com/assets/images/service-heroes/web-development-hero.webp',
+                'schema_catalog_name'      => 'Custom Web Development Chicago Services',
+                'schema_offers'            => [
+                    'Custom PHP & Laravel Web Application Development',
+                    'React & Next.js Front-End and Headless Engineering',
+                    'Custom Client Portals, Quote Tools & Databases',
+                    'REST API, Webhook & CRM Integration Engineering',
+                ],
+                '_geo_about_override'      => [
+                    'Custom Web Development Chicago',
+                    'Custom Website Development Chicago',
+                    'Web Application Development Chicago',
+                    'Full Stack Web Developer Chicago',
+                ],
+            ],
+            'proof' => [
+                'eyebrow'       => 'Engineering standard',
+                'title'         => 'Pre-Launch Custom Web Engineering QA Checklist',
+                'location'      => 'Remote delivery from Gurugram, India · Serving Chicago, IL in Central Time (CST/CDT)',
+                'context'       => 'Every custom codebase is verified on staging before production deployment—with clean Git history and zero hidden vendor lock-in.',
+                'problem_label' => 'Common technical debt',
+                'problem'       => 'Over-customized CMS templates and undocumented scripts break during hosting upgrades, expose unvalidated form endpoints, and block internal teams from scaling features.',
+                'work_label'    => 'Our engineering QA',
+                'work'          => 'Git-tracked PHP/Laravel or React/Next.js modules, server-side input validation, tested API/form error paths, responsive device checks, and documented environment setup.',
+                'result_label'  => 'Client outcome',
+                'result'        => 'A clean, maintainable custom web application deployed on your own hosting or cloud account with clear ownership of agreed custom source code.',
+                'metrics'       => [
+                    ['value' => 'Git',     'label' => 'Version-controlled code'],
+                    ['value' => 'Staging', 'label' => 'Pre-launch QA link'],
+                    ['value' => 'CST/CDT', 'label' => 'Scheduled sprint reviews'],
+                ],
+                'source_href'   => '/#portfolio',
+                'source_label'  => 'Inspect cross-market engineering builds',
+            ],
+            'faqs' => [
+                [
+                    'question' => 'When should a Chicago business choose custom web development over WordPress?',
+                    'answer'   => 'Choose custom development when your site requires tailored user portals, custom quoting or booking workflows, specialized database logic, headless Next.js rendering, or tight control over front-end code without plugin overhead. If frequent in-house blog and page publishing is your primary need, our custom Gutenberg WordPress build is often more practical.',
+                ],
+                [
+                    'question' => 'Which programming languages and frameworks do you develop in?',
+                    'answer'   => 'Our primary custom web stack covers modern PHP, Laravel, JavaScript/TypeScript, React, Next.js, HTML5/CSS3, and MySQL/PostgreSQL databases, along with REST API and webhook integrations.',
+                ],
+                [
+                    'question' => 'How much does custom web development cost in Chicago?',
+                    'answer'   => 'A custom-coded marketing website up to 15 responsive pages fits our $1,499 USD Growth Business package (5-page Starter sites start at $799 USD). Custom web applications, multi-role portals, and complex API integrations are scoped and quoted in writing by milestone after reviewing technical requirements.',
+                ],
+                [
+                    'question' => 'Will we own the Git repository and custom source code?',
+                    'answer'   => 'Yes. Once final milestone payment is complete, you receive full ownership of the agreed custom-written source code, database schemas/content, and project documentation deployed to your own hosting or cloud accounts—subject to the standard open-source licenses of underlying frameworks (such as Laravel, React, or Next.js) and any third-party libraries or assets used.',
+                ],
+                [
+                    'question' => 'How do remote development sprints work with Chicago teams?',
+                    'answer'   => 'Chulbul Design is headquartered in Gurugram, India and delivers remotely for Chicago clients. You review working staging links and discuss milestones directly with our engineering team on scheduled Central Time (CST/CDT) calls backed by written progress updates.',
                 ],
             ],
         ],

@@ -93,6 +93,8 @@ $kirklandSpokeSlugs = [
 ];
 
 $chicagoSpokeSlugs = [
+    'ui-ux-design',
+    'custom-web-development',
     'small-business-web-design',
     'ecommerce-development',
     'wordpress-developer',
@@ -694,6 +696,8 @@ require __DIR__ . '/includes/header.php';
             continue;
         }
         $sibTitle = match ($sibSlug) {
+            'ui-ux-design' => 'UI/UX Design & Prototyping in ' . $city['name'],
+            'custom-web-development' => 'Custom Web Development in ' . $city['name'],
             'small-business-web-design' => 'Small Business Web Design in ' . $city['name'],
             'ecommerce-development' => 'Ecommerce Website Design in ' . $city['name'],
             'wordpress-developer' => 'WordPress Web Design in ' . $city['name'],

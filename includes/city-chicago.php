@@ -52,7 +52,7 @@ $metaDesc      = 'Looking for website design in Chicago? Chulbul Design builds c
 $shareImage    = 'https://www.chulbuldesign.com/assets/images/service-heroes/web-design-hero.webp';
 $shareImageAlt = 'Custom website design and web development services for Chicago, IL businesses by Chulbul Design';
 
-// 6 Core Website Design & Development Service Cards (Links cleanly to the 4 existing Chicago sub-pages)
+// 6 Core Website Design & Development Service Cards (Links cleanly to all 6 dedicated Chicago sub-pages)
 $chicagoServices = [
     [
         'num'        => '01',
@@ -61,8 +61,8 @@ $chicagoServices = [
         'icon'       => 'bi-palette2',
         'title'      => 'Custom Website Design & UI/UX',
         'desc'       => 'Original Figma layouts, clear visual hierarchy, and mobile-first grids tailored around your brand and buyer journey—never generic recycled templates.',
-        'href'       => '/web-design',
-        'link_label' => 'Explore Custom Web Design',
+        'href'       => '/city/chicago/ui-ux-design',
+        'link_label' => 'Explore UI/UX Design',
     ],
     [
         'num'        => '02',
@@ -71,8 +71,8 @@ $chicagoServices = [
         'icon'       => 'bi-code-slash',
         'title'      => 'Custom Website Development',
         'desc'       => 'Clean front-end and back-end engineering in PHP, Laravel, React, or Next.js with reliable inquiry forms, CRM webhooks, and maintainable architecture.',
-        'href'       => '/web-development',
-        'link_label' => 'Explore Web Development',
+        'href'       => '/city/chicago/custom-web-development',
+        'link_label' => 'Explore Custom Development',
     ],
     [
         'num'        => '03',
@@ -628,7 +628,7 @@ $cbd_geo_page = [
             <div class="chi-sec-head">
                 <span class="chi-eyebrow">Core Capabilities</span>
                 <h2 class="chi-h2">Our Website Design &amp; <span class="chi-h2-accent">Development Services</span></h2>
-                <p class="chi-sub">Start with broad custom web design and development below, or explore one of our four specialized Chicago service pages for platform-specific scope.</p>
+                <p class="chi-sub">Start with broad custom web design and development below, or explore one of our six specialized Chicago service pages for platform-specific scope.</p>
             </div>
 
             <div class="chi-bento">

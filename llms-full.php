@@ -239,6 +239,14 @@ if ($pdo instanceof PDO) {
         ];
 
         $chicagoDedicatedMeta = [
+            'ui-ux-design' => [
+                'label' => 'UI/UX Design & Prototyping',
+                'desc'  => 'Custom UI/UX design & Figma prototyping for Chicago websites and web apps. Wireframes, design systems, usability flows & CST reviews. Written quote.',
+            ],
+            'custom-web-development' => [
+                'label' => 'Custom Web Development',
+                'desc'  => 'Custom web development for Chicago businesses in PHP, Laravel, React & Next.js. Portals, API integrations, clean code & CST reviews. Written quote.',
+            ],
             'small-business-web-design' => [
                 'label' => 'Small Business Web Design',
                 'desc'  => 'Custom small business web design for Chicago companies from $799 USD. Clear service pages, mobile usability, tested quote forms & SEO foundations. Remote CST.',
