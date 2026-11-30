@@ -1,0 +1,948 @@
+/* ==========================================================================
+   Chulbul Design — Bespoke Chicago Main Landing Page (/city/chicago)
+   File: assets/css/city-chicago.css (100% isolated under .chi-*)
+   Palette: Chicago Municipal Flag Sky Blue (#41B6E6 / #0284C7 / #0369A1)
+            + Lake Michigan Deep Navy (#0A1A2F / #122D4F)
+            + Chicago 6-Pointed Star Crimson (#C8102E / #A50D26)
+            + Lakefront Mist (#EFF7FC) + Crisp White
+   Typography: Site-wide Xmind (headings) + Inter (body)
+   ========================================================================== */
+
+:root {
+  --chi-ink: #0A1A2F;
+  --chi-navy: #122D4F;
+  --chi-sky: #41B6E6;
+  --chi-blue: #0284C7;
+  --chi-blue-wcag: #0369A1;
+  --chi-crimson: #C8102E;
+  --chi-crimson-wcag: #A50D26;
+  --chi-mist: #EFF7FC;
+  --chi-surface: #F7FBFE;
+  --chi-body: #33485E;
+  --chi-border: rgba(10, 26, 47, 0.12);
+  --chi-display: 'Xmind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --chi-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --chi-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.chi-page {
+  color: var(--chi-ink);
+  background: #ffffff;
+  overflow-x: clip;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+.chi-page h1,
+.chi-page h2,
+.chi-page h3,
+.chi-page h1 span,
+.chi-page h2 span,
+.chi-page .chi-price-val {
+  font-family: var(--chi-display);
+  font-weight: 700;
+}
+
+.chi-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Crisp Uncovered Miniature U.S. National Flag SVG (19:10 proportion) */
+.chi-us-flag {
+  display: inline-block;
+  width: 24px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Chicago Flag 6-Pointed Star Accent */
+.chi-star-svg {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   1. CHICAGO LAKEFRONT & SKYLINE HERO + FLAGSHIP QUOTE FORM
+   ========================================================================== */
+.chi-hero {
+  position: relative;
+  background: linear-gradient(144deg, #071426 0%, #102A4B 48%, #0E4D73 100%);
+  color: #ffffff;
+  padding: 44px 0 88px;
+  overflow: hidden;
+}
+
+/* Subtle Chicago Flag Horizontal Ribbon Accent at Top of Hero */
+.chi-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #41B6E6 0%, #41B6E6 38%, #C8102E 50%, #41B6E6 62%, #41B6E6 100%);
+  z-index: 3;
+}
+
+.chi-glow-1 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: -230px;
+  left: -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(65, 182, 230, 0.34) 0%, rgba(2, 132, 199, 0.2) 52%, transparent 74%);
+  filter: blur(82px);
+  pointer-events: none;
+}
+
+.chi-glow-2 {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  top: -170px;
+  right: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 16, 46, 0.28) 0%, rgba(65, 182, 230, 0.14) 50%, transparent 74%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.chi-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.chi-skyline-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 225px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.chi-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.chi-crumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 18px;
+}
+
+.chi-crumb a {
+  color: #BAE6FD;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.chi-crumb a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.chi-crumb [aria-current="page"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.chi-live-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(186, 230, 253, 0.36);
+  color: #F0F9FF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.chi-tz-clock {
+  font-family: var(--chi-mono);
+  color: #FDE68A;
+  font-weight: 700;
+}
+
+.chi-h1 {
+  margin: 18px 0 0;
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  max-width: 20ch;
+}
+
+.chi-h1-grad {
+  background: linear-gradient(96deg, #7DD3FC 0%, #BAE6FD 52%, #FDE68A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chi-hero-lead {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: rgba(240, 249, 255, 0.92);
+}
+
+.chi-hero-lead strong {
+  color: #ffffff;
+}
+
+.chi-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.chi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.chi-btn-primary {
+  background: linear-gradient(135deg, #C8102E 0%, #A50D26 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(200, 16, 46, 0.36);
+}
+
+.chi-btn-primary:hover {
+  background: linear-gradient(135deg, #A50D26 0%, #860A1E 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(200, 16, 46, 0.45);
+}
+
+.chi-btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.chi-btn-ghost:hover {
+  background: rgba(65, 182, 230, 0.2);
+  border-color: rgba(186, 230, 253, 0.6);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.chi-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 26px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  list-style: none;
+}
+
+.chi-trust-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: #E0F2FE;
+}
+
+.chi-trust-row li i {
+  color: #7DD3FC;
+}
+
+/* Flagship Gradient-Rimmed Chicago Quote Card */
+.chi-form-shell {
+  border-radius: 26px;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #41B6E6 0%, #0284C7 50%, #C8102E 100%);
+  box-shadow: 0 30px 72px rgba(4, 15, 28, 0.52);
+  scroll-margin-top: 90px;
+}
+
+.chi-form-card {
+  background: #ffffff;
+  color: var(--chi-ink);
+  border-radius: 24px;
+  padding: 26px;
+}
+
+.chi-form-head {
+  margin-bottom: 14px;
+}
+
+.chi-form-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.chi-form-title {
+  margin: 0 0 4px;
+  font-family: var(--chi-display);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--chi-ink);
+}
+
+.chi-form-sub {
+  margin: 0;
+  color: var(--chi-body);
+  font-size: 0.84rem;
+  line-height: 1.52;
+}
+
+.chi-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.chi-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.chi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chi-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.chi-input {
+  width: 100%;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #F8FBFE;
+  color: var(--chi-ink);
+  font-size: 0.86rem;
+  font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.chi-input:focus {
+  outline: none;
+  border-color: var(--chi-blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.chi-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+}
+
+.chi-form-status {
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.chi-form-status.is-success {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #6EE7B7;
+}
+
+.chi-form-status.is-error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+.chi-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--chi-blue-wcag);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chi-wa-link:hover {
+  color: var(--chi-crimson-wcag);
+}
+
+/* ==========================================================================
+   2. SHARED SECTION CHROME & QUICK FACTS (GEO/AEO)
+   ========================================================================== */
+.chi-sec {
+  padding: 78px 0;
+  background: #ffffff;
+}
+
+.chi-sec-mist {
+  background: var(--chi-mist);
+  border-top: 1px solid rgba(2, 132, 199, 0.12);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.12);
+}
+
+.chi-sec-dark {
+  background: linear-gradient(144deg, #071426 0%, #102A4B 54%, #0E4D73 100%);
+  color: #ffffff;
+}
+
+.chi-sec-head {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.chi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chi-sec-dark .chi-eyebrow {
+  background: rgba(125, 211, 252, 0.15);
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  color: #BAE6FD;
+}
+
+.chi-h2 {
+  margin: 14px 0 0;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--chi-ink);
+}
+
+.chi-sec-dark .chi-h2 { color: #ffffff; }
+.chi-h2-accent { color: var(--chi-blue-wcag); }
+.chi-sec-dark .chi-h2-accent { color: #7DD3FC; }
+
+.chi-sub {
+  margin: 14px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--chi-body);
+}
+
+.chi-sec-dark .chi-sub { color: rgba(235, 247, 255, 0.9); }
+
+/* Intro + Quick Facts */
+.chi-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.chi-intro-copy p {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--chi-body);
+}
+
+.chi-intro-copy strong { color: var(--chi-ink); }
+
+.cbd-ai-summary.chi-ai-card {
+  background: linear-gradient(180deg, #F5FAFE 0%, #E8F4FC 100%);
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  border-top: 4px solid var(--chi-blue);
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 28px rgba(10, 26, 47, 0.06);
+}
+
+.chi-ai-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+  color: var(--chi-ink);
+}
+
+.chi-ai-card > p {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--chi-body);
+}
+
+.chi-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.chi-fact-cell {
+  background: #ffffff;
+  border: 1px solid var(--chi-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.chi-fact-cell span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--chi-blue-wcag);
+}
+
+.chi-fact-cell strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9rem;
+  color: var(--chi-ink);
+}
+
+/* ==========================================================================
+   3. SERVICE BENTO GRID (6 CARDS — HUB + 4 EXISTING CHICAGO SUB-PAGES)
+   ========================================================================== */
+.chi-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chi-bento-card {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--chi-border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 26px rgba(10, 26, 47, 0.05);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.chi-bento-card.is-third { grid-column: span 3; }
+
+.chi-bento-card.is-featured {
+  background: linear-gradient(144deg, #071426 0%, #102A4B 58%, #0E4D73 100%);
+  border-color: rgba(125, 211, 252, 0.3);
+  color: #ffffff;
+}
+
+.chi-bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(2, 132, 199, 0.44);
+  box-shadow: 0 18px 36px rgba(10, 26, 47, 0.1);
+}
+
+.chi-bento-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.chi-bento-ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #E0F2FE;
+  color: var(--chi-blue-wcag);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.chi-bento-card.is-featured .chi-bento-ic {
+  background: rgba(125, 211, 252, 0.16);
+  color: #7DD3FC;
+}
+
+.chi-bento-num {
+  font-family: var(--chi-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4D637A;
+}
+
+.chi-bento-card.is-featured .chi-bento-num { color: rgba(255, 255, 255, 0.75); }
+.chi-bento-card h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--chi-ink); }
+.chi-bento-card.is-featured h3 { color: #ffffff; }
+
+.chi-bento-card p {
+  margin: 0 0 18px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--chi-body);
+  flex: 1;
+}
+
+.chi-bento-card.is-featured p { color: rgba(235, 247, 255, 0.88); }
+
+.chi-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--chi-crimson-wcag);
+  text-decoration: none;
+}
+
+.chi-card-link:hover { text-decoration: underline; }
+.chi-bento-card.is-featured .chi-card-link { color: #7DD3FC; }
+
+/* ==========================================================================
+   4. CARDS, DISTRICTS, WHY US, PROCESS & PRICING
+   ========================================================================== */
+.chi-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chi-card {
+  background: #ffffff;
+  border: 1px solid var(--chi-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 22px rgba(10, 26, 47, 0.04);
+}
+
+.chi-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.chi-card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--chi-ink); }
+.chi-card p { margin: 0; font-size: 0.93rem; line-height: 1.65; color: var(--chi-body); }
+
+.chi-remote-note {
+  margin-top: 26px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(2, 132, 199, 0.24);
+  border-left: 4px solid var(--chi-blue);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--chi-ink);
+}
+
+/* 5-Step Process */
+.chi-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chi-steps li {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 22px 18px;
+}
+
+.chi-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #41B6E6 0%, #BAE6FD 100%);
+  color: #071426;
+  font-family: var(--chi-mono);
+  font-weight: 800;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+
+.chi-steps h3 { margin: 0 0 8px; font-size: 1.04rem; color: #ffffff; }
+.chi-steps p { margin: 0; font-size: 0.88rem; line-height: 1.62; color: rgba(235, 247, 255, 0.88); }
+
+/* Pricing */
+.chi-price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.chi-price-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--chi-border);
+  border-radius: 22px;
+  padding: 30px 26px;
+  box-shadow: 0 10px 28px rgba(10, 26, 47, 0.05);
+}
+
+.chi-price-card.is-popular {
+  background: linear-gradient(160deg, #071426 0%, #102A4B 60%, #0E4D73 100%);
+  color: #ffffff;
+  border-color: rgba(125, 211, 252, 0.36);
+  box-shadow: 0 22px 48px rgba(10, 26, 47, 0.22);
+}
+
+.chi-price-tier {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chi-blue-wcag);
+}
+
+.chi-price-card.is-popular .chi-price-tier { color: #7DD3FC; }
+.chi-price-val { margin: 10px 0 6px; font-size: 2.3rem; line-height: 1.1; color: var(--chi-ink); }
+.chi-price-card.is-popular .chi-price-val { color: #ffffff; }
+.chi-price-desc { margin: 0 0 18px; font-size: 0.92rem; line-height: 1.6; color: var(--chi-body); }
+.chi-price-card.is-popular .chi-price-desc { color: rgba(235, 247, 255, 0.88); }
+
+.chi-price-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--chi-border);
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+
+.chi-price-card.is-popular .chi-price-list { border-top-color: rgba(255, 255, 255, 0.16); }
+.chi-price-list li { display: flex; gap: 9px; font-size: 0.9rem; line-height: 1.5; color: var(--chi-body); }
+.chi-price-card.is-popular .chi-price-list li { color: rgba(240, 249, 255, 0.92); }
+.chi-price-list li i { color: var(--chi-blue); margin-top: 2px; flex-shrink: 0; }
+.chi-price-card.is-popular .chi-price-list li i { color: #7DD3FC; }
+
+.chi-price-btn-outline {
+  width: 100%;
+  background: var(--chi-mist);
+  color: var(--chi-ink);
+  border: 1.5px solid rgba(10, 26, 47, 0.2);
+}
+
+.chi-price-btn-outline:hover { background: var(--chi-ink); color: #ffffff; }
+
+/* Resources, Related Cities & FAQs */
+.chi-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chi-res-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid var(--chi-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chi-res-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--chi-blue);
+  box-shadow: 0 14px 28px rgba(10, 26, 47, 0.08);
+}
+
+.chi-res-card h3 { margin: 0 0 8px; font-size: 1.06rem; color: var(--chi-ink); }
+.chi-res-card p { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.6; color: var(--chi-body); flex: 1; }
+.chi-res-cta { font-size: 0.88rem; font-weight: 700; color: var(--chi-blue-wcag); }
+
+.chi-cities-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.chi-city-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--chi-border);
+  color: var(--chi-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.chi-city-pill:hover { border-color: var(--chi-blue); color: var(--chi-blue-wcag); transform: translateY(-1px); }
+
+.chi-faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.chi-faq-list details {
+  background: var(--chi-surface);
+  border: 1px solid var(--chi-border);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.chi-faq-list details[open] {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.42);
+  box-shadow: 0 10px 24px rgba(10, 26, 47, 0.06);
+}
+
+.chi-faq-list summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--chi-ink);
+}
+
+.chi-faq-list summary::-webkit-details-marker { display: none; }
+.chi-faq-list summary i { color: var(--chi-blue-wcag); transition: transform 0.2s ease; flex-shrink: 0; }
+.chi-faq-list details[open] summary i { transform: rotate(45deg); color: var(--chi-crimson); }
+.chi-faq-list details p { margin: 12px 0 0; font-size: 0.95rem; line-height: 1.72; color: var(--chi-body); }
+
+/* Bottom CTA Band — ZERO Left-Gap Bug */
+.chi-cta-band {
+  padding: 72px 0;
+  background: linear-gradient(138deg, #071426 0%, #102A4B 52%, #0E4D73 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.chi-cta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.chi-cta-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.chi-cta-box h3 { margin: 0; font-size: 1.3rem; color: #ffffff; }
+.chi-cta-box p { margin: 0; font-size: 0.93rem; line-height: 1.62; color: rgba(235, 247, 255, 0.9); }
+.chi-cta-link { color: #BAE6FD; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.chi-cta-link:hover { color: #ffffff; }
+
+@media (max-width: 1024px) {
+  .chi-bento-card.is-third { grid-column: span 6; }
+  .chi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .chi-hero-split,
+  .chi-intro-grid,
+  .chi-price-grid,
+  .chi-grid-3,
+  .chi-res-grid,
+  .chi-cta-grid { grid-template-columns: 1fr; }
+  .chi-bento-card,
+  .chi-bento-card.is-third { grid-column: span 12; }
+  .chi-hero { padding: 32px 0 64px; }
+}
+
+@media (max-width: 600px) {
+  .chi-steps,
+  .chi-facts-grid,
+  .chi-form-row { grid-template-columns: 1fr; }
+}

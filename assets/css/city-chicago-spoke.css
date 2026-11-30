@@ -1,0 +1,690 @@
+/* ==========================================================================
+   Chulbul Design — Chicago Service Subpages Theme (Lakefront & Flag Edition)
+   Scoped 100% under .cbd-chicago-spoke (loaded ONLY on the 4 Chicago spokes)
+   Palette matches /city/chicago:
+     Lake Michigan Navy #0A1A2F / #102A4B | Chicago Flag Sky Blue #41B6E6 / #0284C7 / #0369A1
+     6-Pointed Star Crimson #C8102E / #A50D26 | Lakefront Mist #EFF7FC
+   ========================================================================== */
+
+.cbd-chicago-spoke {
+  --cs-ink: #0A1A2F;
+  --cs-navy: #102A4B;
+  --cs-sky: #41B6E6;
+  --cs-blue: #0284C7;
+  --cs-blue-dark: #0369A1;
+  --cs-crimson: #C8102E;
+  --cs-crimson-dark: #A50D26;
+  --cs-mist: #EFF7FC;
+  --cs-surface: #F7FBFE;
+  --cs-body: #33485E;
+  --cs-border: rgba(10, 26, 47, 0.12);
+  color: var(--cs-ink);
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.cbd-chicago-spoke h1,
+.cbd-chicago-spoke h2,
+.cbd-chicago-spoke h3,
+.cbd-chicago-spoke h1 span,
+.cbd-chicago-spoke h2 span {
+  font-family: 'Xmind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+}
+
+.cbd-chicago-spoke .sea-us-flag {
+  display: inline-block;
+  width: 24px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.cbd-chicago-spoke .chi-star-svg {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   1. LAKE MICHIGAN & CHICAGO SKYLINE HERO + QUOTE FORM CARD
+   ========================================================================== */
+.cbd-chicago-spoke .cbd-spoke-hero {
+  position: relative;
+  background: linear-gradient(142deg, #071324 0%, #0E2747 50%, #0C3B5E 100%);
+  color: #ffffff;
+  padding: 48px 0 84px;
+  overflow: hidden;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero::before {
+  content: '';
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  top: -210px;
+  left: -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(65, 182, 230, 0.3) 0%, rgba(2, 132, 199, 0.18) 52%, transparent 74%);
+  filter: blur(78px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero::after {
+  content: '';
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  top: -160px;
+  right: -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 16, 46, 0.24) 0%, rgba(65, 182, 230, 0.14) 52%, transparent 74%);
+  filter: blur(76px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cbd-chicago-spoke .cs-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 35%, #000 32%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cbd-chicago-spoke .cs-skyline-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 210px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero > .cbd-spoke-container {
+  position: relative;
+  z-index: 2;
+}
+
+.cbd-chicago-spoke .cbd-spoke-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 24px;
+}
+
+.cbd-chicago-spoke .cbd-spoke-breadcrumb a {
+  color: #BAE6FD;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cbd-chicago-spoke .cbd-spoke-breadcrumb a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.cbd-chicago-spoke .cbd-spoke-breadcrumb [aria-current="page"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero .cbd-spoke-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  color: #F0F9FF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero h1 {
+  max-width: 24ch;
+  margin-top: 18px;
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero h1 span {
+  display: inline;
+  background: linear-gradient(96deg, #7DD3FC 0%, #41B6E6 52%, #E0F2FE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cbd-chicago-spoke .cbd-spoke-hero-copy {
+  margin-top: 18px;
+  max-width: 58ch;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: rgba(240, 249, 255, 0.92);
+}
+
+.cbd-chicago-spoke .cbd-spoke-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.cbd-chicago-spoke .cbd-spoke-btn-primary {
+  background: linear-gradient(135deg, #C8102E 0%, #A50D26 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(200, 16, 46, 0.34);
+}
+
+.cbd-chicago-spoke .cbd-spoke-btn-primary:hover {
+  background: linear-gradient(135deg, #A50D26 0%, #860A1E 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(200, 16, 46, 0.44);
+}
+
+.cbd-chicago-spoke .cbd-spoke-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.cbd-chicago-spoke .cbd-spoke-btn-secondary:hover {
+  background: rgba(65, 182, 230, 0.2);
+  border-color: rgba(186, 230, 253, 0.56);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.cbd-chicago-spoke .cbd-spoke-trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 26px;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  list-style: none;
+}
+
+.cbd-chicago-spoke .cbd-spoke-trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #E0F2FE;
+}
+
+.cbd-chicago-spoke .cbd-spoke-trust-list li i {
+  color: #7DD3FC;
+}
+
+/* ==========================================================================
+   2. RIGHT-HAND QUOTE FORM CARD (#project-enquiry)
+   ========================================================================== */
+.cbd-chicago-spoke .cbd-seattle-enquiry {
+  position: relative;
+  padding: 28px 26px 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  color: var(--cs-ink);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 26px 60px rgba(4, 15, 28, 0.36), 0 0 0 1px rgba(65, 182, 230, 0.22);
+  overflow: hidden;
+  scroll-margin-top: 90px;
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #0369A1 0%, #41B6E6 52%, #C8102E 100%);
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry h2 {
+  margin: 12px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--cs-ink);
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry > p {
+  margin: 0;
+  color: var(--cs-body);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-form {
+  padding: 0;
+  margin-top: 16px;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  gap: 11px;
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-form label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-form input,
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-form textarea {
+  border: 1.5px solid rgba(10, 26, 47, 0.18);
+  border-radius: 12px;
+  padding: 10px 13px;
+  background: #F8FCFF;
+  color: var(--cs-ink);
+  font-size: 0.92rem;
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-form input:focus,
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-form textarea:focus {
+  outline: none;
+  border-color: var(--cs-blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.cbd-chicago-spoke .cbd-seattle-contact-help {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #3B5066;
+}
+
+.cbd-chicago-spoke .cbd-seattle-project-details {
+  border: 1px solid rgba(10, 26, 47, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--cs-surface);
+}
+
+.cbd-chicago-spoke .cbd-seattle-project-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cs-blue-dark);
+}
+
+.cbd-chicago-spoke .cbd-seattle-enquiry .cbd-spoke-btn-primary {
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 18px;
+}
+
+.cbd-chicago-spoke .cbd-seattle-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--cs-blue-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cbd-chicago-spoke .cbd-seattle-contact-link:hover {
+  color: var(--cs-crimson-dark);
+}
+
+/* ==========================================================================
+   3. SECTIONS, CARDS, PROCESS BAND, CHECKLIST, FAQs & CTA (WCAG AAA)
+   ========================================================================== */
+.cbd-chicago-spoke .cbd-spoke-section {
+  background: #ffffff;
+  padding: 76px 0;
+}
+
+.cbd-chicago-spoke .cbd-spoke-section-alt {
+  background: var(--cs-mist);
+  border-top: 1px solid rgba(2, 132, 199, 0.1);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.1);
+}
+
+.cbd-chicago-spoke .cbd-spoke-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cbd-chicago-spoke .cbd-spoke-section h2 {
+  color: var(--cs-ink);
+  letter-spacing: -0.02em;
+}
+
+.cbd-chicago-spoke .cbd-spoke-section p {
+  color: var(--cs-body);
+}
+
+.cbd-chicago-spoke .cbd-spoke-context-link {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--cs-mist);
+  border-left: 4px solid var(--cs-blue);
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+.cbd-chicago-spoke .cbd-spoke-context-link a {
+  color: var(--cs-blue-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cbd-chicago-spoke .cbd-ai-summary {
+  background: linear-gradient(180deg, #F4FAFE 0%, #E7F4FC 100%) !important;
+  border: 1px solid rgba(2, 132, 199, 0.22) !important;
+  border-top: 4px solid var(--cs-blue) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 28px rgba(10, 26, 47, 0.06);
+}
+
+.cbd-chicago-spoke .cbd-ai-summary h2 { color: var(--cs-ink) !important; }
+.cbd-chicago-spoke .cbd-ai-summary p,
+.cbd-chicago-spoke .cbd-ai-summary dd { color: var(--cs-body) !important; }
+.cbd-chicago-spoke .cbd-ai-summary dt { color: var(--cs-blue-dark) !important; }
+
+.cbd-chicago-spoke .cbd-spoke-platform-card,
+.cbd-chicago-spoke .cbd-spoke-feature-grid article,
+.cbd-chicago-spoke .cbd-spoke-pricing-grid article,
+.cbd-chicago-spoke .cbd-spoke-related-grid a {
+  background: #ffffff;
+  border: 1px solid var(--cs-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(10, 26, 47, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cbd-chicago-spoke .cbd-spoke-platform-card:hover,
+.cbd-chicago-spoke .cbd-spoke-feature-grid article:hover,
+.cbd-chicago-spoke .cbd-spoke-pricing-grid article:hover,
+.cbd-chicago-spoke .cbd-spoke-related-grid a:hover {
+  transform: translateY(-3px);
+  border-color: rgba(2, 132, 199, 0.44);
+  box-shadow: 0 14px 30px rgba(10, 26, 47, 0.08);
+}
+
+.cbd-chicago-spoke .cbd-spoke-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #102A4B 0%, #0284C7 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.cbd-chicago-spoke .cbd-spoke-platform-card h3,
+.cbd-chicago-spoke .cbd-spoke-detail-list h3,
+.cbd-chicago-spoke .cbd-spoke-feature-grid h3,
+.cbd-chicago-spoke .cbd-spoke-pricing-grid h3,
+.cbd-chicago-spoke .cbd-spoke-related-grid a span {
+  color: var(--cs-ink);
+}
+
+.cbd-chicago-spoke .cbd-spoke-platform-card a,
+.cbd-chicago-spoke .cbd-spoke-proof-footer a,
+.cbd-chicago-spoke .cbd-spoke-related-grid a i {
+  color: var(--cs-blue-dark);
+  font-weight: 700;
+}
+
+.cbd-chicago-spoke .cbd-spoke-related-grid a small {
+  color: var(--cs-body);
+}
+
+.cbd-chicago-spoke .cbd-spoke-detail-list article {
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+.cbd-chicago-spoke .cbd-spoke-detail-list article i,
+.cbd-chicago-spoke .cbd-spoke-feature-grid article i {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #E0F2FE;
+  color: var(--cs-blue-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Deep Lake Michigan Navy Process Section */
+.cbd-chicago-spoke .cbd-spoke-process-section {
+  background: linear-gradient(142deg, #071324 0%, #0E2747 54%, #0C3B5E 100%);
+  color: #ffffff;
+}
+
+.cbd-chicago-spoke .cbd-spoke-process-section .cbd-spoke-section-label {
+  background: rgba(125, 211, 252, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  color: #BAE6FD;
+}
+
+.cbd-chicago-spoke .cbd-spoke-process-section h2,
+.cbd-chicago-spoke .cbd-spoke-process-list h3 {
+  color: #ffffff;
+}
+
+.cbd-chicago-spoke .cbd-spoke-process-section .cbd-spoke-section-heading p,
+.cbd-chicago-spoke .cbd-spoke-process-list p {
+  color: rgba(235, 247, 255, 0.88);
+}
+
+.cbd-chicago-spoke .cbd-spoke-process-list li {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.cbd-chicago-spoke .cbd-spoke-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0284C7 0%, #41B6E6 100%);
+  color: #06182C;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.cbd-chicago-spoke .cbd-spoke-pricing-note {
+  background: var(--cs-mist);
+  border: 1px solid rgba(2, 132, 199, 0.24);
+  border-left: 4px solid var(--cs-blue);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.cbd-chicago-spoke .cbd-spoke-pricing-note i { color: var(--cs-blue-dark); }
+.cbd-chicago-spoke .cbd-spoke-pricing-note p { color: var(--cs-ink); font-weight: 500; }
+
+/* Proof Checklist Card */
+.cbd-chicago-spoke .cbd-spoke-proof-section { background: var(--cs-mist); }
+.cbd-chicago-spoke .cbd-spoke-proof-card {
+  background: #ffffff;
+  border: 1px solid rgba(10, 26, 47, 0.14);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(10, 26, 47, 0.08);
+}
+
+.cbd-chicago-spoke .cbd-spoke-proof-heading {
+  background: linear-gradient(135deg, #071324 0%, #0E2747 60%, #0C3B5E 100%);
+  color: #ffffff;
+}
+
+.cbd-chicago-spoke .cbd-spoke-proof-heading .cbd-spoke-section-label {
+  background: rgba(125, 211, 252, 0.18);
+  color: #BAE6FD;
+}
+
+.cbd-chicago-spoke .cbd-spoke-proof-heading h2 { color: #ffffff; }
+.cbd-chicago-spoke .cbd-spoke-proof-heading p,
+.cbd-chicago-spoke .cbd-spoke-proof-location { color: rgba(236, 248, 255, 0.9); }
+.cbd-chicago-spoke .cbd-spoke-proof-location i { color: #7DD3FC; }
+.cbd-chicago-spoke .cbd-spoke-proof-story article span {
+  color: var(--cs-blue-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.76rem;
+}
+
+.cbd-chicago-spoke .cbd-spoke-proof-footer {
+  background: var(--cs-surface);
+  border-top: 1px solid var(--cs-border);
+  color: var(--cs-ink);
+}
+.cbd-chicago-spoke .cbd-spoke-proof-metrics strong { color: var(--cs-ink); }
+.cbd-chicago-spoke .cbd-spoke-proof-metrics span { color: var(--cs-body); }
+
+/* FAQ Accordion */
+.cbd-chicago-spoke .cbd-spoke-faq-list details {
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 16px;
+}
+
+.cbd-chicago-spoke .cbd-spoke-faq-list details[open] {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.44);
+  box-shadow: 0 10px 26px rgba(10, 26, 47, 0.06);
+}
+
+.cbd-chicago-spoke .cbd-spoke-faq-list summary { color: var(--cs-ink); font-weight: 700; }
+.cbd-chicago-spoke .cbd-spoke-faq-list summary i { color: var(--cs-blue-dark); transition: transform 0.2s ease; }
+.cbd-chicago-spoke .cbd-spoke-faq-list details[open] summary i { transform: rotate(45deg); color: var(--cs-crimson); }
+
+/* Bottom CTA Banner — ZERO Left-Gap Bug */
+.cbd-chicago-spoke .cbd-spoke-cta {
+  position: relative;
+  background: linear-gradient(138deg, #071324 0%, #0E2747 52%, #0C3B5E 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cbd-chicago-spoke .cbd-spoke-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cbd-chicago-spoke .cbd-spoke-cta > .cbd-spoke-container { position: relative; z-index: 2; }
+.cbd-chicago-spoke .cbd-spoke-cta .cbd-spoke-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  color: #BAE6FD;
+}
+.cbd-chicago-spoke .cbd-spoke-cta h2 { color: #ffffff; }
+.cbd-chicago-spoke .cbd-spoke-cta-copy p,
+.cbd-chicago-spoke .cbd-spoke-cta-copy li { color: rgba(236, 248, 255, 0.92); }
+.cbd-chicago-spoke .cbd-spoke-cta-copy li i { color: #7DD3FC; }
+.cbd-chicago-spoke .cbd-seattle-contact-options {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  padding: 30px 28px;
+  backdrop-filter: blur(10px);
+}
+.cbd-chicago-spoke .cbd-seattle-contact-options h3 { margin: 0; color: #ffffff; font-size: 1.35rem; }
+.cbd-chicago-spoke .cbd-seattle-contact-options p { margin: 0; color: rgba(235, 247, 255, 0.9); line-height: 1.6; }
+.cbd-chicago-spoke .cbd-seattle-contact-options > a:not(.cbd-spoke-btn) {
+  color: #BAE6FD;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cbd-chicago-spoke .cbd-seattle-contact-options > a:not(.cbd-spoke-btn):hover { color: #ffffff; }
+
+@media (max-width: 960px) {
+  .cbd-chicago-spoke .cbd-spoke-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .cbd-chicago-spoke .cbd-spoke-hero { padding: 34px 0 64px; }
+}

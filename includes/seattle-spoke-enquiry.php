@@ -13,7 +13,7 @@
         <label>Name <input type="text" name="name" autocomplete="name" maxlength="120" required></label>
         <p id="seattle-contact-help" class="cbd-seattle-contact-help">Enter at least one: email or phone.</p>
         <label>Email <input type="email" name="email" autocomplete="email" maxlength="190" aria-describedby="seattle-contact-help"></label>
-        <label>Phone / WhatsApp (optional if email supplied) <input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="<?= $city['slug'] === 'kirkland' ? 'e.g. +1 425 555 0140' : 'e.g. +1 206 555 0123' ?>" aria-describedby="seattle-contact-help"></label>
+        <label>Phone / WhatsApp (optional if email supplied) <input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="<?= $city['slug'] === 'kirkland' ? 'e.g. +1 425 555 0140' : ($city['slug'] === 'chicago' ? 'e.g. +1 312 555 0140' : 'e.g. +1 206 555 0123') ?>" aria-describedby="seattle-contact-help"></label>
         <details class="cbd-seattle-project-details">
             <summary>Add project details (optional)</summary>
             <label>Business / company <input type="text" name="business" autocomplete="organization" maxlength="160"></label>

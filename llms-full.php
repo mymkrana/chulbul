@@ -146,8 +146,8 @@ if ($pdo instanceof PDO) {
                     $price = trim((string)($r['price_range'] ?? ''));
                     if ((string)$r['slug'] === 'sydney') {
                         $price = 'Starter A$699 · Growth A$1,299 · Enterprise Custom Quote';
-                    } elseif ((string)$r['slug'] === 'seattle') {
-                        $price = 'Starter $799 · Growth $1,499 · Enterprise Custom Quote';
+                    } elseif ((string)$r['slug'] === 'seattle' || (string)$r['slug'] === 'chicago') {
+                        $price = 'Starter $799 · Growth $1,499 · Custom Written Quote';
                     }
                     $out[] = '- [' . $loc . ' Web Design & Development](' . $origin . '/city/' . $r['slug'] . ')' . ($price !== '' ? ' — Typical range: ' . $price : '');
                 }
@@ -238,6 +238,25 @@ if ($pdo instanceof PDO) {
             ],
         ];
 
+        $chicagoDedicatedMeta = [
+            'small-business-web-design' => [
+                'label' => 'Small Business Web Design',
+                'desc'  => 'Custom small business web design for Chicago companies from $799 USD. Clear service pages, mobile usability, tested quote forms & SEO foundations. Remote CST.',
+            ],
+            'ecommerce-development' => [
+                'label' => 'Ecommerce Web Design',
+                'desc'  => 'Shopify, WooCommerce & B2B ecommerce web design for Chicago brands. Product catalog architecture, checkout UX, shipping/tax workflows & SEO migrations. Remote CST.',
+            ],
+            'wordpress-developer' => [
+                'label' => 'WordPress Developer',
+                'desc'  => 'Hire a remote WordPress developer serving Chicago, IL. Custom Gutenberg block themes, plugin governance, speed tuning, migrations & maintenance. CST/CDT reviews.',
+            ],
+            'b2b-web-design' => [
+                'label' => 'B2B Web Design',
+                'desc'  => 'Corporate & B2B web design for Chicago companies. Buyer-journey architecture, capability pages, RFQ forms, CRM webhook routing & CST project reviews. Written quote.',
+            ],
+        ];
+
         $mergedSpokes = [];
         $seenSpokeKeys = [];
         foreach ($spokeRows as $sp) {
@@ -251,6 +270,9 @@ if ($pdo instanceof PDO) {
             } elseif ($cSlug === 'seattle' && isset($seattleDedicatedMeta[$sSlug])) {
                 $label = $seattleDedicatedMeta[$sSlug]['label'];
                 $desc  = $seattleDedicatedMeta[$sSlug]['desc'];
+            } elseif ($cSlug === 'chicago' && isset($chicagoDedicatedMeta[$sSlug])) {
+                $label = $chicagoDedicatedMeta[$sSlug]['label'];
+                $desc  = $chicagoDedicatedMeta[$sSlug]['desc'];
             } else {
                 $label = trim((string)($sp['breadcrumb_label'] ?: ucwords(str_replace('-', ' ', $sSlug))));
                 $desc  = trim((string)($sp['meta_description'] ?? ''));
@@ -296,6 +318,12 @@ if ($pdo instanceof PDO) {
             $key = 'kirkland/' . $kSlug;
             if (!isset($seenSpokeKeys[$key])) {
                 $mergedSpokes[] = '- [Kirkland — ' . $meta['label'] . '](' . $origin . '/city/kirkland/' . $kSlug . '): ' . $meta['desc'];
+            }
+        }
+        foreach ($chicagoDedicatedMeta as $chiSlug => $meta) {
+            $key = 'chicago/' . $chiSlug;
+            if (!isset($seenSpokeKeys[$key])) {
+                $mergedSpokes[] = '- [Chicago — ' . $meta['label'] . '](' . $origin . '/city/chicago/' . $chiSlug . '): ' . $meta['desc'];
             }
         }
 

@@ -16,6 +16,10 @@ if ($slug === 'kirkland') {
     require __DIR__ . '/includes/city-kirkland.php';
     exit;
 }
+if ($slug === 'chicago') {
+    require __DIR__ . '/includes/city-chicago.php';
+    exit;
+}
 $db_location_data = null;
 $cities = [];
 $city_testimonials_data = [];

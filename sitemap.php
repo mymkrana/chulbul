@@ -410,6 +410,19 @@ if (is_file($seattle_override_file)) {
     }
 }
 
+// 7d. Dedicated file-backed Chicago hub & 4 Chicago service spokes (auto-deduplicated by sm_url)
+$chicago_hub_file = $root . '/includes/city-chicago.php';
+if (is_file($chicago_hub_file)) {
+    $xml .= sm_url("$domain/city/chicago", sm_lastmod(filemtime($chicago_hub_file), $today), 'monthly', '0.88');
+}
+$chicago_spoke_file = $root . '/includes/chicago-spoke-seo-overrides.php';
+if (is_file($chicago_spoke_file)) {
+    $chicago_spoke_lastmod = sm_lastmod(filemtime($chicago_spoke_file), $today);
+    foreach (['small-business-web-design', 'ecommerce-development', 'wordpress-developer', 'b2b-web-design'] as $chi_slug) {
+        $xml .= sm_url("$domain/city/chicago/$chi_slug", $chicago_spoke_lastmod, 'monthly', '0.82');
+    }
+}
+
 // 8. Blog posts (exclude 301-consolidated duplicate slugs managed in blog/.htaccess)
 $redirected_blog_slugs = array_fill_keys([
     'shopify-vs-woocommerce',
