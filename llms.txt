@@ -43,6 +43,8 @@
 - **UAE & India:** [Dubai](https://www.chulbuldesign.com/city/dubai), [Abu Dhabi](https://www.chulbuldesign.com/city/abu-dhabi), [Gurugram](https://www.chulbuldesign.com/city/gurgaon), [Delhi](https://www.chulbuldesign.com/city/delhi)
 
 ## Key Planning Guides & Resources
+- [Custom WordPress Gutenberg vs Elementor Speed & Cost Guide (2026)](https://www.chulbuldesign.com/blog/custom-wordpress-gutenberg-vs-elementor-speed-cost-guide-2026)
+- [Seattle & Kirkland Website Redesign RFP & Agency Quote Checklist (2026)](https://www.chulbuldesign.com/blog/seattle-kirkland-website-redesign-rfp-quote-checklist-2026)
 - [Chicago Website Redesign RFP & Agency Quote Checklist (2026)](https://www.chulbuldesign.com/blog/chicago-website-redesign-rfp-agency-quote-checklist-2026)
 - [Sydney Web Design & Ecommerce Cost Guide (2026)](https://www.chulbuldesign.com/blog/sydney-web-design-ecommerce-cost-guide-2026)
 - [Melbourne Ecommerce & Small Business Web Design Guide (2026)](https://www.chulbuldesign.com/blog/ecommerce-web-design-melbourne-small-business-shopify-guide-2026)
