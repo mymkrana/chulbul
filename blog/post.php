@@ -415,7 +415,7 @@ $post_content = preg_replace_callback(
                             <a href="<?= $base ?>/#portfolio" class="text-[#EE483D] hover:underline inline-flex items-center gap-1">
                                 <i class="bi bi-laptop" aria-hidden="true"></i> Inspect Live Client Portfolio
                             </a>
-                            <a href="<?= $base ?>/about-us" class="text-[#49499A] hover:underline inline-flex items-center gap-1">
+                            <a href="<?= $base ?>/about" class="text-[#49499A] hover:underline inline-flex items-center gap-1">
                                 <i class="bi bi-building" aria-hidden="true"></i> About Chulbul Design
                             </a>
                             <a href="<?= $base ?>/contact-us" class="text-[#49499A] hover:underline inline-flex items-center gap-1">
@@ -459,19 +459,23 @@ $post_content = preg_replace_callback(
         <aside class="w-full lg:w-80 xl:w-96 flex-shrink-0 blog-sidebar">
 
             <!-- CTA Card -->
+            <?php
+            $blog_wa_url = 'https://wa.me/919990548795?text=' . rawurlencode('Hi Chulbul Design, I was reading "' . (string)$post['title'] . '" and would like to discuss a website project.');
+            $blog_quote_city = (string)($matched_city_info['name'] ?? '');
+            ?>
             <div class="blog-sidebar-cta rounded-2xl p-6">
-                <i class="blog-sidebar-cta-icon bi bi-rocket-takeoff-fill text-3xl block mb-3"></i>
-                <h3 class="text-lg font-extrabold mb-2">Need Expert Help?</h3>
+                <i class="blog-sidebar-cta-icon bi bi-rocket-takeoff-fill text-3xl block mb-3" aria-hidden="true"></i>
+                <h3 class="text-lg font-extrabold mb-2">Need a Written Website Quote?</h3>
                 <p class="text-sm mb-5 leading-relaxed">
-                    From web design to SEO and digital marketing — Chulbul Design can help your business grow online.
+                    Custom websites, Shopify/WooCommerce stores, WordPress builds, and technical SEO — scoped clearly before you commit.
                 </p>
-                <a href="<?= $base ?>/contact-us"
+                <a href="#blog-quote-box"
                    class="blog-cta-btn-primary block text-center py-2.5 rounded-xl font-bold text-sm transition mb-3">
                     Get a Free Quote
                 </a>
-                <a href="https://wa.me/919990548795" target="_blank" rel="noopener noreferrer"
+                <a href="<?= htmlspecialchars($blog_wa_url, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"
                    class="blog-cta-btn-wa block text-center py-2.5 rounded-xl font-bold text-sm transition">
-                    <i class="bi bi-whatsapp mr-1"></i> Chat on WhatsApp
+                    <i class="bi bi-whatsapp mr-1" aria-hidden="true"></i> Chat on WhatsApp
                 </a>
             </div>
 
@@ -551,29 +555,145 @@ $post_content = preg_replace_callback(
     </div>
 </div>
 
-<section class="city-cta-section">
+<section id="blog-quote-box" class="city-cta-section" aria-labelledby="blog-quote-heading">
     <div class="city-cta-deco-1" aria-hidden="true"></div>
     <div class="city-cta-deco-2" aria-hidden="true"></div>
     <div class="city-cta-deco-3" aria-hidden="true"></div>
     <div class="city-cta-deco-4" aria-hidden="true"></div>
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 city-cta-inner">
-        <div class="city-cta-heading-wrap">
-            <span class="city-cta-badge"><i class="bi bi-lightning-charge-fill"></i> Let's Work Together</span>
-        </div>
-        <h2 class="city-cta-title">Ready to Grow Your <br><span class="city-cta-title-highlight">Business With Us?</span></h2>
-        <p class="city-cta-desc">Free consultation — tell us about your project and we'll get back within 1 hour.</p>
-        <div class="city-cta-stats">
-            <div class="city-cta-stat"><i class="bi bi-patch-check-fill city-cta-stat-icon-green"></i> 500+ Projects Delivered</div>
-            <div class="city-cta-stat"><i class="bi bi-star-fill city-cta-stat-icon-yellow"></i> 5★ Google Rating</div>
-            <div class="city-cta-stat"><i class="bi bi-clock-fill city-cta-stat-icon-pink"></i> Reply within 1 Hour</div>
-            <div class="city-cta-stat"><i class="bi bi-shield-fill-check city-cta-stat-icon-blue"></i> 10+ Years Experience</div>
-        </div>
-        <div class="city-cta-btns">
-            <a href="<?= $base ?>/contact-us" class="city-cta-btn-primary"><i class="bi bi-envelope-fill"></i> Get a Free Quote</a>
-            <a href="https://wa.me/919990548795" target="_blank" rel="noopener noreferrer" class="city-cta-btn-wa"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 city-cta-inner">
+        <div class="blog-quote-grid">
+            <div class="blog-quote-copy">
+                <span class="city-cta-badge"><i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i> Free Written Scope &amp; Quote</span>
+                <h2 id="blog-quote-heading" class="blog-quote-title">
+                    <?php if ($blog_quote_city !== ''): ?>
+                        Planning a <?= htmlspecialchars($blog_quote_city) ?> <span class="city-cta-title-highlight">Website Project?</span>
+                    <?php else: ?>
+                        Ready to Scope Your <span class="city-cta-title-highlight">Website or Store?</span>
+                    <?php endif; ?>
+                </h2>
+                <p class="blog-quote-desc">
+                    Share your current URL, page count, or redesign goals. Our Gurugram-based web design and development team sends a transparent written quote during business hours — no obligation.
+                </p>
+                <ul class="blog-quote-points">
+                    <li><i class="bi bi-globe2" aria-hidden="true"></i> Gurugram HQ · Serving US, AU, UK, CA, UAE &amp; India remotely</li>
+                    <li><i class="bi bi-tag-fill" aria-hidden="true"></i> Transparent pricing: Starter from $799 USD · Growth $1,499 USD</li>
+                    <li><i class="bi bi-code-slash" aria-hidden="true"></i> Direct access to your assigned designer and developer</li>
+                    <li><i class="bi bi-shield-check" aria-hidden="true"></i> Clean handover of agreed custom deliverables and source code</li>
+                </ul>
+                <div class="blog-quote-alt-links">
+                    <a href="<?= htmlspecialchars($blog_wa_url, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="city-cta-btn-wa">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+                    </a>
+                    <a href="<?= $base ?>/contact-us" class="blog-quote-text-link">
+                        Full Contact Form <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="blog-quote-card">
+                <p class="blog-quote-card-kicker">Quick Project Enquiry</p>
+                <h3 class="blog-quote-card-heading">Get Your Free Written Estimate</h3>
+                <form id="blogQuoteForm" class="blog-quote-form" action="<?= $base ?>/lead-submit.php" method="post">
+                    <input type="text" name="_hp" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                    <input type="hidden" name="source" value="blog-post">
+                    <input type="hidden" name="city" value="<?= htmlspecialchars($blog_quote_city, ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden" name="service" value="<?= htmlspecialchars(mb_substr((string)$post['title'], 0, 110), ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden" name="page_url" value="<?= htmlspecialchars($page_canonical, ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden" name="form_version" value="city-service-v3">
+
+                    <div class="blog-quote-field">
+                        <label for="bqName">Your Name *</label>
+                        <input id="bqName" type="text" name="name" placeholder="Full Name" autocomplete="name" maxlength="120" required>
+                    </div>
+                    <div class="blog-quote-row">
+                        <div class="blog-quote-field">
+                            <label for="bqEmail">Work Email</label>
+                            <input id="bqEmail" type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="190">
+                        </div>
+                        <div class="blog-quote-field">
+                            <label for="bqPhone">Phone / WhatsApp</label>
+                            <input id="bqPhone" type="tel" name="phone" placeholder="+1 / +61 / +44 / +91" autocomplete="tel" maxlength="24">
+                        </div>
+                    </div>
+                    <p class="blog-quote-hint">Enter either your email address or phone/WhatsApp number.</p>
+                    <div class="blog-quote-field">
+                        <label for="bqMsg">Current URL or Project Scope (Optional)</label>
+                        <textarea id="bqMsg" name="message" rows="2" maxlength="1000" placeholder="e.g. Redesigning 10-page service site, Shopify store, or WordPress speed fix"></textarea>
+                    </div>
+                    <button id="blogQuoteSubmit" type="submit" class="blog-quote-submit">
+                        <i class="bi bi-send-fill" aria-hidden="true"></i> Request Free Quote
+                    </button>
+                    <div id="blogQuoteMessage" class="blog-quote-status" role="status" aria-live="polite" hidden></div>
+                </form>
+            </div>
         </div>
     </div>
 </section>
+
+<script>
+(function(){
+    var form = document.getElementById('blogQuoteForm');
+    if (!form) return;
+    var button = document.getElementById('blogQuoteSubmit');
+    var status = document.getElementById('blogQuoteMessage');
+    var originalButton = button.innerHTML;
+
+    ['email', 'phone'].forEach(function (fieldName) {
+        if (form.elements[fieldName]) {
+            form.elements[fieldName].addEventListener('input', function () {
+                form.elements.email.setCustomValidity('');
+            });
+        }
+    });
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        form.elements.email.setCustomValidity(
+            form.elements.email.value.trim() || form.elements.phone.value.trim()
+                ? ''
+                : 'Please enter an email address or phone number.'
+        );
+        if (!form.reportValidity()) return;
+
+        button.disabled = true;
+        button.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sending…';
+        status.hidden = true;
+        status.replaceChildren();
+
+        try {
+            var response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            });
+            var data = await response.json();
+            if (!response.ok || !data.success) throw new Error(data.error || 'Submission failed');
+
+            status.className = 'blog-quote-status is-success';
+            status.append(document.createTextNode('Thank you! Your project enquiry has been received. We will reply shortly.'));
+            if (data.whatsapp_url) {
+                var link = document.createElement('a');
+                link.href = data.whatsapp_url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = ' Continue on WhatsApp';
+                status.append(link);
+            }
+            status.hidden = false;
+            form.reset();
+        } catch (error) {
+            status.className = 'blog-quote-status is-error';
+            status.textContent = !(error instanceof SyntaxError) && !(error instanceof TypeError) && error.message && error.message !== 'Submission failed'
+                ? error.message
+                : 'Your request could not be sent. Please try again or chat on WhatsApp.';
+            status.hidden = false;
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalButton;
+        }
+    });
+})();
+</script>
 
 <script>
 (function(){

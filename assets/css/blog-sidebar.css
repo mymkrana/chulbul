@@ -153,3 +153,212 @@
         overflow: visible;
     }
 }
+
+/* Inline Blog Quote Conversion Block */
+.blog-quote-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.blog-quote-copy {
+    color: #fff;
+}
+
+.blog-quote-title {
+    margin: 1rem 0 .85rem;
+    color: #fff;
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+}
+
+.blog-quote-desc {
+    margin: 0 0 1.25rem;
+    color: rgba(255, 255, 255, .86);
+    font-size: .95rem;
+    line-height: 1.65;
+    max-width: 34rem;
+}
+
+.blog-quote-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: .65rem;
+}
+
+.blog-quote-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    color: rgba(255, 255, 255, .92);
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+.blog-quote-points i {
+    color: #ff8a75;
+    margin-top: .1rem;
+    flex-shrink: 0;
+}
+
+.blog-quote-alt-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.blog-quote-text-link {
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.blog-quote-text-link:hover {
+    color: #ffd5cf;
+}
+
+.blog-quote-card {
+    background: #fff;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: 0 24px 60px rgba(10, 12, 42, .28);
+    color: #1e1e5c;
+}
+
+.blog-quote-card-kicker {
+    margin: 0 0 .25rem;
+    color: #c8231a;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.blog-quote-card-heading {
+    margin: 0 0 1rem;
+    color: #1e1e5c;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.blog-quote-form {
+    display: grid;
+    gap: .75rem;
+}
+
+.blog-quote-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.blog-quote-field label {
+    display: block;
+    margin-bottom: .3rem;
+    color: #2f3350;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.blog-quote-field input,
+.blog-quote-field textarea {
+    width: 100%;
+    padding: .68rem .85rem;
+    border: 1px solid #d7daea;
+    border-radius: .65rem;
+    background: #f9faff;
+    color: #1a1e38;
+    font-size: .875rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.blog-quote-field input:focus,
+.blog-quote-field textarea:focus {
+    outline: none;
+    border-color: #49499a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(73, 73, 154, .14);
+}
+
+.blog-quote-hint {
+    margin: -.25rem 0 0;
+    color: #5b6077;
+    font-size: .75rem;
+}
+
+.blog-quote-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    padding: .82rem 1.25rem;
+    border: 0;
+    border-radius: .75rem;
+    background: #d9352b;
+    color: #fff;
+    font-size: .92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .18s ease, transform .15s ease;
+}
+
+.blog-quote-submit:hover {
+    background: #be2920;
+}
+
+.blog-quote-submit:disabled {
+    opacity: .72;
+    cursor: not-allowed;
+}
+
+.blog-quote-status {
+    padding: .7rem .85rem;
+    border-radius: .65rem;
+    font-size: .84rem;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.blog-quote-status.is-success {
+    background: #ecfdf3;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.blog-quote-status.is-success a {
+    color: #047857;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.blog-quote-status.is-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+@media (max-width: 900px) {
+    .blog-quote-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .blog-quote-row {
+        grid-template-columns: 1fr;
+    }
+    .blog-quote-card {
+        padding: 1.35rem;
+    }
+}

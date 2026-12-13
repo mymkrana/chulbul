@@ -565,21 +565,21 @@ $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEn
                         <input type="hidden" name="source" value="city-<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="city" value="<?= htmlspecialchars($c['name'], ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="page_url" value="<?= htmlspecialchars($c['canonical'], ENT_QUOTES, 'UTF-8') ?>">
-                        <input type="hidden" name="form_version" value="city-project-v2">
+                        <input type="hidden" name="form_version" value="city-service-v3">
                         <div>
-                            <input type="text" name="name" placeholder="Your Name" aria-label="Your name" autocomplete="name" required
+                            <input type="text" name="name" placeholder="Your Name *" aria-label="Your name" autocomplete="name" required
                                 class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#49499A] transition">
                         </div>
                         <div>
-                            <input type="text" name="business" placeholder="Business / Company Name" aria-label="Business or company name" autocomplete="organization" maxlength="160" required
+                            <input type="email" name="email" placeholder="Work Email (or enter Phone below)" aria-label="Work email address" autocomplete="email" maxlength="190"
                                 class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#49499A] transition">
                         </div>
                         <div>
-                            <input type="tel" name="phone" placeholder="Phone / WhatsApp with country code" aria-label="Phone or WhatsApp number with country code" autocomplete="tel" maxlength="24" required
+                            <input type="tel" name="phone" placeholder="Phone / WhatsApp with country code (optional if email provided)" aria-label="Phone or WhatsApp number with country code" autocomplete="tel" maxlength="24"
                                 class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#49499A] transition">
                         </div>
                         <div>
-                            <input type="email" name="email" placeholder="Email Address" aria-label="Email address (optional)" autocomplete="email"
+                            <input type="text" name="business" placeholder="Business / Company Name (optional)" aria-label="Business or company name (optional)" autocomplete="organization" maxlength="160"
                                 class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#49499A] transition">
                         </div>
                         <div>
@@ -1478,7 +1478,7 @@ cbd_render_au_pet_shopify_cta((string)$c['name'], $base);
             <a href="<?= $base ?>/contact-us" class="city-cta-btn-primary">
                 <i class="bi bi-envelope-fill"></i> Get a Free Quote
             </a>
-            <a href="https://wa.me/919990548795" target="_blank" rel="noopener noreferrer" class="city-cta-btn-wa">
+            <a href="https://wa.me/919990548795?text=Hi%2C+I+need+a+website+for+my+<?= urlencode($c['name']) ?>+business" target="_blank" rel="noopener noreferrer" class="city-cta-btn-wa">
                 <i class="bi bi-whatsapp"></i> WhatsApp Us
             </a>
         </div>
@@ -1513,8 +1513,23 @@ cbd_render_au_pet_shopify_cta((string)$c['name'], $base);
         }
     };
 
+    ['email', 'phone'].forEach((fieldName) => {
+        if (form.elements[fieldName]) {
+            form.elements[fieldName].addEventListener('input', () => {
+                form.elements.email.setCustomValidity('');
+            });
+        }
+    });
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (form.elements.email && form.elements.phone) {
+            form.elements.email.setCustomValidity(
+                form.elements.email.value.trim() || form.elements.phone.value.trim()
+                    ? ''
+                    : 'Please enter an email address or phone number.'
+            );
+        }
         if (!form.reportValidity()) return;
 
         button.disabled = true;

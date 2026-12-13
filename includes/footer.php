@@ -15,7 +15,7 @@
                     <img src="<?= $base ?>/assets/images/logo/chulbuldesign.svg" alt="Chulbul Design" class="h-7 mb-4" width="160" height="28">
                 </a>
                 <p class="text-gray-500 text-sm leading-relaxed mb-5">
-                    Web design &amp; development company based in <strong class="text-gray-700">Gurugram, Delhi NCR</strong>. Serving businesses across India, USA, UK &amp; UAE since 2013.
+                    Web design &amp; development agency headquartered in <strong class="text-gray-700">Gurugram, India</strong> — serving businesses remotely across the US, Australia, UK, Canada, UAE &amp; India.
                 </p>
                 <!-- Social icons -->
                 <div class="flex gap-3">
@@ -79,6 +79,8 @@
                     <a href="<?= $base ?>/city/toronto"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Toronto</a>
                     <a href="<?= $base ?>/city/seattle"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Seattle</a>
                     <a href="<?= $base ?>/city/kirkland"   class="text-gray-600 hover:text-[#EE483D] text-sm transition">Kirkland</a>
+                    <a href="<?= $base ?>/city/chicago"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Chicago</a>
+                    <a href="<?= $base ?>/city/sydney"     class="text-gray-600 hover:text-[#EE483D] text-sm transition">Sydney</a>
                 </div>
                 <a href="<?= $base ?>/cities" class="inline-block mt-3 text-xs hover:underline font-semibold" style="color:#c8231a;min-height:28px;display:inline-flex;align-items:center;">View all 53 cities →</a>
             </div>

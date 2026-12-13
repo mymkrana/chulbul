@@ -13,8 +13,8 @@ if (cbd_is_direct_script_request('web-design.php')) {
 $base = cbd_base_path();
 $canonical = cbd_canonical_url('/web-design');
 $page_robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
-$pageTitle = 'Web Design Company | Custom Website Design | Chulbul Design';
-$pageDescription = 'Custom web design company creating responsive, accessible and conversion-focused websites for businesses, startups and growing organizations.';
+$pageTitle = 'Custom Web Design Company | Responsive Business Websites from $799';
+$pageDescription = 'Custom, mobile-first web design for small businesses, B2B firms and online stores. Transparent written scoping from $799 USD — request a free quote.';
 $shareImage = cbd_public_url('/assets/images/service-heroes/web-design-hero.webp');
 
 $designServices = [
@@ -140,7 +140,7 @@ $schema = [
                 <span class="wd-eyebrow"><i class="bi bi-palette2" aria-hidden="true"></i> Custom Web Design Services</span>
                 <h1 id="web-design-page-title">Custom Web Design Services for <span>High-Converting Websites</span></h1>
                 <p class="wd-hero-lead">We design responsive websites around your customers, content and commercial goals. From information architecture and wireframes to a distinctive visual system and development-ready handoff, every page is planned to communicate clearly, build trust and support meaningful action.</p>
-                <div class="wd-actions"><a class="wd-button wd-button-primary" href="<?= $base ?>/contact-us"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Discuss Your Website</a><a class="wd-button wd-button-secondary" href="#web-design-services">Explore Design Services <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
+                <div class="wd-actions"><a class="wd-button wd-button-primary" href="#web-design-quote"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Get a Free Quote</a><a class="wd-button wd-button-secondary" href="#web-design-services">Explore Design Services <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
                 <ul class="wd-trust-list" aria-label="Web design commitments"><li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Original, brand-led design</li><li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Responsive page systems</li><li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Accessible interaction planning</li><li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Clear development handoff</li></ul>
             </div>
             <div class="wd-hero-visual wd-reveal"><div class="wd-browser"><div class="wd-browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>your-brand.com</b></div><img src="<?= $base ?>/assets/images/service-heroes/web-design-hero.webp" alt="Custom responsive website design showing wireframes, page hierarchy and user journey planning" width="960" height="640" fetchpriority="high"><div class="wd-code-chip wd-code-chip-one" aria-hidden="true"><i class="bi bi-grid-3x3-gap"></i><span>Clear visual system</span></div><div class="wd-code-chip wd-code-chip-two" aria-hidden="true"><i class="bi bi-phone"></i><span>Responsive by design</span></div></div></div>
@@ -157,8 +157,8 @@ $schema = [
         'facts' => [
             'Service Focus'  => 'Custom Web Design & UI Systems',
             'Regions Served' => 'Australia, US, UK, Canada, UAE & India',
-            'Ownership'      => '100% client-owned design files & code',
-            'Engagement'     => 'Fixed-scope builds or monthly care',
+            'Ownership'      => 'Agreed custom deliverables & source code',
+            'Engagement'     => 'Starter from $799 USD · Growth $1,499 USD',
         ],
     ]);
     ?>
@@ -193,15 +193,101 @@ $schema = [
 
     <?php cbd_render_service_city_links('web-design', $base, 'wd'); ?>
 
-    <section class="wd-final-cta"><div class="wd-container wd-reveal"><span class="wd-kicker">Planning a new website?</span><h2>Let’s Make the Design Clear Before Development Begins.</h2><p>Share your current website, audience and goals. We will help you identify the right pages, design scope and next step.</p><div class="wd-actions"><a class="wd-button wd-button-white" href="<?= $base ?>/contact-us"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Request a Project Discussion</a><a class="wd-button wd-button-outline" href="https://wa.me/919990548795?text=Hi%20Chulbul%20Design%2C%20I%20want%20to%20discuss%20a%20custom%20web%20design%20project." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a></div></div></section>
+    <section id="web-design-quote" class="wd-final-cta"><div class="wd-container wd-reveal"><span class="wd-kicker">Planning a new website?</span><h2>Let’s Make the Design Clear Before Development Begins.</h2><p>Share your current website, audience and goals for a written scope and transparent estimate (Starter from $799 USD · Growth $1,499 USD).</p>
+        <div class="wd-inline-quote">
+            <form id="wdQuoteForm" class="wd-inline-quote-form" action="<?= $base ?>/lead-submit.php" method="post">
+                <input type="text" name="_hp" value="" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+                <input type="hidden" name="source" value="web-design">
+                <input type="hidden" name="service" value="Custom Web Design">
+                <input type="hidden" name="page_url" value="<?= cbd_escape_text($canonical) ?>">
+                <input type="hidden" name="form_version" value="city-service-v3">
+                <div class="wd-inline-quote-row">
+                    <div><label for="wdqName">Your Name *</label><input id="wdqName" type="text" name="name" placeholder="Full Name" autocomplete="name" maxlength="120" required></div>
+                    <div><label for="wdqEmail">Work Email</label><input id="wdqEmail" type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="190"></div>
+                    <div><label for="wdqPhone">Phone / WhatsApp</label><input id="wdqPhone" type="tel" name="phone" placeholder="+1 / +61 / +44 / +91" autocomplete="tel" maxlength="24"></div>
+                </div>
+                <div class="wd-inline-quote-msg">
+                    <label for="wdqMsg">Current URL or Project Scope (Optional)</label>
+                    <textarea id="wdqMsg" name="message" rows="2" maxlength="1000" placeholder="e.g. 8-page business site redesign, B2B website, or custom Shopify/WordPress design"></textarea>
+                </div>
+                <div class="wd-inline-quote-actions">
+                    <button id="wdQuoteSubmit" type="submit" class="wd-button wd-button-primary"><i class="bi bi-send-fill" aria-hidden="true"></i> Request Free Quote</button>
+                    <a class="wd-inline-wa" href="https://wa.me/919990548795?text=Hi%20Chulbul%20Design%2C%20I%20want%20to%20discuss%20a%20custom%20web%20design%20project." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i> Or Chat on WhatsApp</a>
+                </div>
+                <div id="wdQuoteMessage" class="wd-inline-quote-status" role="status" aria-live="polite" hidden></div>
+            </form>
+        </div>
+    </div></section>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var items = document.querySelectorAll('.wd-reveal');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(function (item) { item.classList.add('is-visible'); }); return; }
-    var observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px' });
-    items.forEach(function (item) { observer.observe(item); });
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(function (item) { item.classList.add('is-visible'); }); } else {
+        var observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px' });
+        items.forEach(function (item) { observer.observe(item); });
+    }
+
+    var form = document.getElementById('wdQuoteForm');
+    if (!form) return;
+    var button = document.getElementById('wdQuoteSubmit');
+    var status = document.getElementById('wdQuoteMessage');
+    var originalButton = button.innerHTML;
+
+    ['email', 'phone'].forEach(function (fieldName) {
+        if (form.elements[fieldName]) {
+            form.elements[fieldName].addEventListener('input', function () {
+                form.elements.email.setCustomValidity('');
+            });
+        }
+    });
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        form.elements.email.setCustomValidity(
+            form.elements.email.value.trim() || form.elements.phone.value.trim()
+                ? ''
+                : 'Please enter an email address or phone number.'
+        );
+        if (!form.reportValidity()) return;
+
+        button.disabled = true;
+        button.innerHTML = '<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Sending…';
+        status.hidden = true;
+        status.replaceChildren();
+
+        try {
+            var response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            });
+            var data = await response.json();
+            if (!response.ok || !data.success) throw new Error(data.error || 'Submission failed');
+
+            status.className = 'wd-inline-quote-status is-success';
+            status.append(document.createTextNode('Thank you! Your web design enquiry has been received. We will reply shortly.'));
+            if (data.whatsapp_url) {
+                var link = document.createElement('a');
+                link.href = data.whatsapp_url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = ' Continue on WhatsApp';
+                status.append(link);
+            }
+            status.hidden = false;
+            form.reset();
+        } catch (error) {
+            status.className = 'wd-inline-quote-status is-error';
+            status.textContent = !(error instanceof SyntaxError) && !(error instanceof TypeError) && error.message && error.message !== 'Submission failed'
+                ? error.message
+                : 'Your request could not be sent. Please try again or chat on WhatsApp.';
+            status.hidden = false;
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalButton;
+        }
+    });
 });
 </script>
 
