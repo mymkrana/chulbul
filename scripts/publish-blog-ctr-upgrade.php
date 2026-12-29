@@ -77,9 +77,50 @@ function cbd_load_blog_ctr_payload(string $filename): array
         if ($faqHtml !== '' && preg_match('/<\s*(script|iframe|form)\b|\bon[a-z]+\s*=|javascript:/i', $faqHtml)) {
             throw new RuntimeException("Unsafe HTML detected in append_faq_html: {$slug}");
         }
+        foreach ($post['replacements'] ?? [] as $edit) {
+            if (!is_array($edit) || !is_string($edit['find'] ?? null) || $edit['find'] === ''
+                || !is_string($edit['with'] ?? null) || $edit['with'] === '') {
+                throw new RuntimeException("Invalid replacement: {$slug}");
+            }
+            if (preg_match('/<\s*(script|iframe|form)\b|\bon[a-z]+\s*=|javascript:/i', $edit['with'])) {
+                throw new RuntimeException("Unsafe HTML detected in replacement: {$slug}");
+            }
+        }
+        if (isset($post['remove_from']) && (!is_string($post['remove_from']) || strlen($post['remove_from']) < 20)) {
+            throw new RuntimeException("remove_from is too short to be safe: {$slug}");
+        }
     }
 
     return $payload;
+}
+
+/**
+ * Apply exact-text edits to one article. Every edit is safe to run twice: text that
+ * already contains the new version is left alone, and text that cannot be found is
+ * reported instead of guessed.
+ */
+function cbd_blog_ctr_edit_content(string $content, array $post): array
+{
+    $missed = [];
+    foreach ($post['replacements'] ?? [] as $edit) {
+        if (str_contains($content, $edit['with'])) continue;
+        $count = substr_count($content, $edit['find']);
+        if ($count > 1) {
+            throw new RuntimeException('Replacement text is not unique in ' . $post['slug'] . ': ' . substr($edit['find'], 0, 60));
+        }
+        if ($count === 0) {
+            $missed[] = substr($edit['find'], 0, 80);
+            continue;
+        }
+        $content = str_replace($edit['find'], $edit['with'], $content);
+    }
+
+    // Drop everything from this heading to the end of the article.
+    $removeFrom = (string)($post['remove_from'] ?? '');
+    if ($removeFrom !== '' && ($position = strpos($content, $removeFrom)) !== false) {
+        $content = rtrim(substr($content, 0, $position)) . "\n";
+    }
+    return [$content, $missed];
 }
 
 /** Backup current live rows for target blog slugs before applying updates. */
@@ -141,6 +182,7 @@ function cbd_publish_blog_ctr_upgrade(
         'posts_unchanged' => 0,
         'posts_missing' => 0,
         'faqs_appended' => 0,
+        'edits_not_found' => [],
         'updated_slugs' => [],
         'missing_slugs' => [],
     ];
@@ -169,12 +211,16 @@ function cbd_publish_blog_ctr_upgrade(
             }
 
             $currentContent = (string)$existing['content'];
-            $newContent = $currentContent;
+            // A finished article already carries the marker, so its body is not cut again.
+            [$newContent, $missed] = str_contains($currentContent, $marker)
+                ? [$currentContent, []]
+                : cbd_blog_ctr_edit_content($currentContent, $post);
+            if ($missed) $summary['edits_not_found'][$post['slug']] = $missed;
             $faqHtml = trim((string)($post['append_faq_html'] ?? ''));
             $appendedFaq = false;
 
             if ($faqHtml !== '' && !str_contains($currentContent, $marker)) {
-                $newContent = rtrim($currentContent) . "\n" . $faqHtml . "\n";
+                $newContent = rtrim($newContent) . "\n" . $faqHtml . "\n";
                 $appendedFaq = true;
             }
 

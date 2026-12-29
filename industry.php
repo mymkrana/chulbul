@@ -412,6 +412,33 @@ cbd_render_ai_summary_box([
     </div>
 </section>
 
+<?php if (!empty($ind['guide'])): $guide = $ind['guide']; ?>
+<section class="wd-section" data-industry-section="guide">
+    <div class="wd-container">
+        <div class="wd-heading">
+            <span class="wd-kicker"><?= htmlspecialchars($guide['kicker']) ?></span>
+            <h2><?= htmlspecialchars($guide['heading']) ?></h2>
+            <p><?= htmlspecialchars($guide['intro']) ?></p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach ($guide['blocks'] as $block): ?>
+            <article class="wd-quality-card">
+                <h3><?= htmlspecialchars($block['title']) ?></h3>
+                <p><?= htmlspecialchars($block['desc']) ?></p>
+            </article>
+            <?php endforeach; ?>
+        </div>
+        <?php if (!empty($guide['links'])): ?>
+        <nav class="flex flex-wrap justify-center" style="gap: 12px 32px; margin-top: 40px;" aria-label="Related guides">
+            <?php foreach ($guide['links'] as $link): ?>
+            <a href="<?= $base . htmlspecialchars($link['href']) ?>" class="wd-text-link"><?= htmlspecialchars($link['label']) ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <?php endforeach; ?>
+        </nav>
+        <?php endif; ?>
+    </div>
+</section>
+<?php endif; ?>
+
 <section class="wd-section wd-process" data-industry-section="process">
     <div class="wd-container wd-cost-grid">
         <div class="wd-heading wd-heading-left">

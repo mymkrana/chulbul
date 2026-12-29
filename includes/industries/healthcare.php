@@ -1,11 +1,11 @@
 <?php
 
 return [
-    'meta_title' => 'Healthcare Websites & Patient Portals | Chulbul Design',
-    'meta_desc' => 'Plan healthcare websites and patient portals around appointment requests, practitioner information, referrals and reception workflows with Chulbul Design.',
+    'meta_title' => 'Healthcare Web Design Company for Clinics | Chulbul Design',
+    'meta_desc' => 'Healthcare web design for clinics, doctors and medical practices: booking requests, provider profiles, patient portals and privacy-aware forms. Free quote.',
     'badge' => 'Healthcare',
-    'h1' => 'Healthcare Website Design for Trusted Patient Care Journeys',
-    'h1_highlight' => 'for Trusted Patient Care Journeys',
+    'h1' => 'Healthcare Web Design for Clinics, Doctors and Medical Practices',
+    'h1_highlight' => 'for Clinics, Doctors and Medical Practices',
     'desc' => 'People visiting a healthcare website may be arranging a first appointment, checking a location or helping someone else access care. Chulbul Design organises those practical journeys around clear service information and realistic reception workflows. We plan practitioner directories, appointment requests and referral handoffs with the teams responsible for them. Clinical information stays subject to provider review, while each form has a defined purpose, destination and response expectation that reflects how your organisation actually works.',
     'services' => [
         [
@@ -100,6 +100,24 @@ return [
         ],
     ],
     'industries' => ['Primary care', 'Dental practices', 'Outpatient clinics', 'Physiotherapy', 'Diagnostic centres', 'Community care', 'Specialist practices', 'Hospital networks'],
+    'guide' => [
+        'kicker' => 'Buyer Guide',
+        'heading' => 'What Good Healthcare Web Design Includes',
+        'intro' => 'Patients visit a medical website to find the right doctor, check practical details and ask for an appointment. These are the parts that make that easy and keep your staff in control.',
+        'blocks' => [
+            ['title' => 'A page for each service and condition', 'desc' => 'Give every main treatment its own page in plain language: what it is, who provides it, how to prepare and how to book. A qualified person in your practice should approve all clinical statements.'],
+            ['title' => 'Doctor and practitioner profiles', 'desc' => 'Show qualifications, registration details, languages, locations and clinic days. Patients often search for a doctor by name, so each practitioner deserves a proper page rather than one line in a list.'],
+            ['title' => 'Appointment requests that are easy on a phone', 'desc' => 'Keep the form short, show the phone number clearly and say whether the slot is confirmed or only requested. Connecting to your scheduling software is possible where the supplier supports it.'],
+            ['title' => 'Privacy planned before the forms', 'desc' => 'Collect only what reception needs. In the US, a practice covered by HIPAA should check which vendors handle patient information and whether business associate agreements are needed. Your compliance adviser makes that decision, and we build to it.'],
+            ['title' => 'Accessible pages', 'desc' => 'Readable text, strong contrast, labelled fields and keyboard access help older patients, people with disabilities and anyone booking under stress. We check these on real pages, not only on the homepage.'],
+            ['title' => 'How to compare healthcare web design companies', 'desc' => 'Ask who writes and approves medical content, where form data is stored, how old URLs are redirected, who owns the website and what support costs after launch. Get the answers in the written scope.'],
+        ],
+        'links' => [
+            ['label' => 'Healthcare clinic website design guide', 'href' => '/blog/healthcare-clinic-website-design-guide'],
+            ['label' => 'Website design for doctors and clinics in Delhi', 'href' => '/blog/healthcare-clinic-website-design-delhi'],
+            ['label' => 'Website redesign SEO checklist', 'href' => '/blog/website-redesign-seo-checklist-migration-guide'],
+        ],
+    ],
     'process' => [
         [
             'step' => '01',
@@ -162,6 +180,9 @@ return [
         ],
     ],
     'faqs' => [
+        ['q' => 'How much does a healthcare website cost?', 'a' => 'It depends on scope. Our published starter websites begin at $799 USD and growth websites at $1,499 USD, which can suit a clinic with service pages, doctor profiles and an appointment request form. Patient portals, scheduling connections and multi-location sites are quoted separately after a scope call.'],
+        ['q' => 'Do you design websites for individual doctors and small clinics?', 'a' => 'Yes. A single doctor or small clinic usually needs a clear profile, service pages, location and timing details, and a simple way to request an appointment. We can start with that and add more doctors, locations or booking connections later without rebuilding the site.'],
+        ['q' => 'Is the website HIPAA compliant?', 'a' => 'No website is compliant by design alone. HIPAA depends on what patient information you collect, where it is stored, who can see it and the agreements you hold with vendors. We can keep forms minimal and build to your written requirements, while your compliance adviser confirms the final setup.'],
         [
             'q' => 'Does a request reserve an appointment?',
             'a' => 'Only if the agreed scheduling connection reserves that slot. Otherwise, the form is an appointment request awaiting confirmation. We make that distinction visible in the form and acknowledgement, explain the expected response route and define what staff should do when the requested time is unavailable.',

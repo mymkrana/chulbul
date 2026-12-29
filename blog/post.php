@@ -157,25 +157,8 @@ if ($matched_city_info) {
     }
 }
 
-// Related posts — same tag first, then any
-$related        = [];
-$related_slugs  = [];
-foreach ($blog_posts as $p) {
-    if ($p['slug'] === $post['slug']) continue;
-    $p_tag_slugs = array_column($p['tags'] ?? [], 'slug');
-    if (array_intersect($post_tag_slugs, $p_tag_slugs)) {
-        $related[]       = $p;
-        $related_slugs[] = $p['slug'];
-        if (count($related) >= 3) break;
-    }
-}
-if (count($related) < 3) {
-    foreach ($blog_posts as $p) {
-        if ($p['slug'] === $post['slug'] || in_array($p['slug'], $related_slugs)) continue;
-        $related[] = $p;
-        if (count($related) >= 3) break;
-    }
-}
+// Related posts — closest topics, plus one slot that keeps every post linked
+$related = cbd_related_blog_posts($post, $blog_posts);
 
 $date_fmt = date('d M Y, h:i A', strtotime($post['created_at'] ?? $post['date']));
 $published_at = (string)($post['date'] ?: ($post['created_at'] ?? ''));
@@ -242,7 +225,7 @@ $breadcrumb_schema = [
 
 // FAQPage schema — auto-detect <h3> ending with ? followed by <p>
 $faq_items = [];
-preg_match_all('/<h3[^>]*>(.*?\?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/i', $post['content'], $faq_matches, PREG_SET_ORDER);
+preg_match_all('/<h3[^>]*>((?:(?!<\/h3>)[\s\S])*?\?)\s*<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/i', $post['content'], $faq_matches, PREG_SET_ORDER);
 foreach ($faq_matches as $faq) {
     $q = trim(strip_tags($faq[1]));
     $a = trim(strip_tags($faq[2]));

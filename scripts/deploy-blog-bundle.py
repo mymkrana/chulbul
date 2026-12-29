@@ -15,20 +15,26 @@ import urllib.request
 
 
 def main():
+    upgrade_mode = bool(os.environ.get('UPGRADE_BUNDLE'))
     metadata_mode = bool(os.environ.get('METADATA_BUNDLE'))
     spoke_mode = bool(os.environ.get('SPOKE_BUNDLE'))
     city_mode = bool(os.environ.get('CITY_BUNDLE')) and not spoke_mode
-    bundle = os.environ['METADATA_BUNDLE'] if metadata_mode else (os.environ['SPOKE_BUNDLE'] if spoke_mode else (os.environ['CITY_BUNDLE'] if city_mode else os.environ['BLOG_BUNDLE']))
+    bundle = os.environ['METADATA_BUNDLE'] if metadata_mode else (os.environ['SPOKE_BUNDLE'] if spoke_mode else (os.environ['CITY_BUNDLE'] if city_mode else os.environ.get('BLOG_BUNDLE', '')))
     valid = bundle == 'seo_metadata_2026_10_25.json' if metadata_mode else (bundle == 'seo_spokes_seattle_2026_10_09.json' if spoke_mode else (bundle == 'seo_city_seattle_2026_10_09.json' if city_mode else re.fullmatch(r'blogs_[a-z0-9_]+\.json', bundle)))
+    if upgrade_mode:
+        bundle = os.environ['UPGRADE_BUNDLE']
+        valid = re.fullmatch(r'blog_page1_upgrade_[0-9_]+\.json', bundle)
     if not valid:
         raise ValueError('Invalid bundle filename')
     bundle_bytes = (Path(__file__).parent / bundle).read_bytes()
     posts = json.loads(bundle_bytes)
+    if upgrade_mode:
+        posts = posts['posts']
     if city_mode and posts.get('city_slug') != 'seattle':
         raise ValueError('Invalid city bundle')
     if spoke_mode and [p['slug'] for p in posts] != ['contractor-web-design', 'ecommerce-development', 'small-business-web-design', 'wordpress-developer']:
         raise ValueError('Invalid Seattle service scope')
-    if not metadata_mode and not city_mode and not spoke_mode and len(posts) not in (2, 4):
+    if not upgrade_mode and not metadata_mode and not city_mode and not spoke_mode and len(posts) not in (2, 4):
         raise ValueError('Expected two or four articles')
     token = secrets.token_hex(32)
     filename = 'cbd-publish-' + secrets.token_hex(16) + '.php'
@@ -57,6 +63,16 @@ try {
     echo json_encode(['success' => false, 'error' => 'Editorial publish failed; review server logs.']);
 }
 '''.replace('EXPIRY', str(int(time.time()) + 600)).replace('TOKEN_HASH', hashlib.sha256(token.encode()).hexdigest()).replace('BUNDLE_HASH', hashlib.sha256(bundle_bytes).hexdigest()).replace('BUNDLE', bundle)
+    if upgrade_mode:
+        # Rehearse first; write nothing unless every post and every edit is found.
+        source = source.replace('publish-blog-bundle.php', 'publish-blog-ctr-upgrade.php').replace(
+            "echo json_encode(cbd_publish_blog_bundle('" + bundle + "'), JSON_THROW_ON_ERROR);",
+            "$result = cbd_publish_blog_ctr_upgrade('" + bundle + "', true);\n"
+            "    if ($result['missing_slugs'] || $result['edits_not_found']) $result['success'] = false;\n"
+            "    else $result = cbd_publish_blog_ctr_upgrade('" + bundle + "');\n"
+            "    echo json_encode($result, JSON_THROW_ON_ERROR);")
+        if 'cbd_publish_blog_bundle' in source:
+            raise RuntimeError('Upgrade runner was not prepared')
     if spoke_mode:
         source = source.replace('publish-blog-bundle.php', 'publish-seattle-spokes.php').replace('cbd_publish_blog_bundle', 'cbd_publish_seattle_spokes')
     if city_mode:
@@ -107,7 +123,11 @@ try {
                 time.sleep(2 ** (attempt + 1))
         with open_with_retry(request, timeout=30) as response:
             result = json.load(response)
-        if metadata_mode:
+        if upgrade_mode:
+            print(json.dumps(result), flush=True)
+            if not result.get('success') or result.get('dry_run') or result.get('posts_updated', 0) + result.get('posts_unchanged', 0) != len(posts):
+                raise RuntimeError('Upgrade was not applied; see the response above')
+        elif metadata_mode:
             if not result.get('success') or result.get('paths') != [post['path'] for post in posts] or result.get('missing_local') or result.get('updated', 0) + result.get('unchanged', 0) != len(posts):
                 raise RuntimeError('Publication response did not confirm reviewed metadata')
         elif spoke_mode:
@@ -129,6 +149,17 @@ try {
     sitemap_request = urllib.request.Request('https://www.chulbuldesign.com/sitemap.xml', headers={'User-Agent': 'Mozilla/5.0 (compatible; ChulbulDeployMonitor/1.0)'})
     with open_with_retry(sitemap_request, timeout=30) as response:
         sitemap = response.read().decode()
+    if upgrade_mode:
+        import html
+        for post in posts:
+            url = 'https://www.chulbuldesign.com/blog/' + post['slug']
+            request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; ChulbulDeployMonitor/1.0)'})
+            with open_with_retry(request, timeout=60) as response:
+                markup = response.read().decode()
+            if any(html.escape(post[field], quote=False) not in markup for field in ('title', 'meta_title')) or url not in sitemap:
+                raise RuntimeError('Live upgrade verification failed: ' + post['slug'])
+            print('Verified live upgrade: ' + url, flush=True)
+        return
     if metadata_mode:
         import html
         # Spot-check each repository type here; the full live crawl is reviewed separately.

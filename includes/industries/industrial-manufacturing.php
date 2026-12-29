@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'meta_title' => 'Industrial & Manufacturing Websites | Chulbul Design',
-    'meta_desc' => 'Develop industrial and manufacturing websites with technical product catalogues, structured quotation requests, document control and practical team workflows.',
+    'meta_title' => 'Manufacturing Web Design Company | Chulbul Design',
+    'meta_desc' => 'Manufacturing web design agency for product catalogues, RFQ forms, drawing uploads and ERP links. See features, process and cost factors. Get a written quote.',
     'badge' => 'Industrial & Manufacturing',
     'h1' => 'Manufacturing Website Design for Product Catalogues and RFQs',
     'h1_highlight' => 'for Product Catalogues and RFQs',
-    'desc' => 'Industrial buyers arrive with specifications, drawings and questions about suitability. Sales and engineering teams need context before discussing a product or preparing a quotation. We build manufacturing websites and tools around this exchange. Technical catalogues explain product differences, while structured enquiries capture details needed for review. The approach accommodates standard components, configured equipment and contract manufacturing, with responsibilities for product information, document revisions and handoffs between commercial and technical teams.',
+    'desc' => 'Chulbul Design is a manufacturing web design company for component makers, fabricators and industrial suppliers. Industrial buyers arrive with specifications, drawings and questions about suitability. Sales and engineering teams need context before discussing a product or preparing a quotation. We build manufacturing websites and tools around this exchange. Technical catalogues explain product differences, while structured enquiries capture details needed for review. The approach accommodates standard components, configured equipment and contract manufacturing, with responsibilities for product information, document revisions and handoffs between commercial and technical teams.',
     'services' => [
         [
             'slug' => 'web-development',
@@ -72,6 +72,24 @@ return [
         ]],
     ],
     'industries' => ['Component manufacturers', 'Machine builders', 'Metal fabricators', 'Contract manufacturers', 'Packaging producers', 'Process equipment', 'Industrial distributors', 'Tooling suppliers'],
+    'guide' => [
+        'kicker' => 'Buyer Guide',
+        'heading' => 'What Good Manufacturing Web Design Includes',
+        'intro' => 'Engineers and purchasing teams use a manufacturer website to answer one question: can this supplier make what we need? These are the parts that help them decide and send a usable request.',
+        'blocks' => [
+            ['title' => 'Capability pages, one per process', 'desc' => 'Give CNC machining, fabrication, moulding or assembly its own page. State materials, size limits, tolerances, batch quantities and finishing options, so a buyer can check fit before contacting sales.'],
+            ['title' => 'A product catalogue people can filter', 'desc' => 'Buyers search by dimension, material, rating or part number. Consistent units and specification tables make products comparable, and give search engines clear text to read instead of a scanned PDF.'],
+            ['title' => 'An RFQ form that saves a phone call', 'desc' => 'Ask for quantity, material, drawing and revision, delivery location and required date. Allow file uploads with agreed types and size limits, then route each request to the right sales engineer.'],
+            ['title' => 'Evidence buyers can verify', 'desc' => 'Publish certificates with their scope and dates, machine lists, inspection equipment and real photographs of your floor. Only show customer names and project details you have permission to use.'],
+            ['title' => 'What affects the cost', 'desc' => 'The main cost drivers are the number of product families, how clean your product data is, drawing uploads, distributor logins and ERP or CRM connections. A capability site with an RFQ form costs far less than a connected catalogue.'],
+            ['title' => 'How to choose a manufacturing web design agency', 'desc' => 'Ask who will structure your product data, how engineers will review content, what happens to existing URLs and rankings, and who owns the code at handover. Compare written scopes, not just homepage designs.'],
+        ],
+        'links' => [
+            ['label' => 'Manufacturing website design and RFQ guide', 'href' => '/blog/manufacturing-website-design-rfq-guide'],
+            ['label' => 'Drawing upload and RFQ workflow for manufacturers', 'href' => '/blog/noida-manufacturing-website-rfq-drawing-upload-workflow'],
+            ['label' => 'B2B lead generation website architecture', 'href' => '/blog/b2b-lead-generation-website-design-architecture'],
+        ],
+    ],
     'process' => [
         ['step' => '01', 'title' => 'Trace enquiries', 'desc' => 'We review typical quotation requests with sales and engineering, identifying the information needed to evaluate them. Sample product records, drawings and system exports reveal how technical data is maintained and where incomplete requests need clarification.'],
         ['step' => '02', 'title' => 'Define attributes', 'desc' => 'We group products by attributes buyers use to distinguish them. Units, document relationships and enquiry fields are agreed with product owners, then reviewed through catalogue pages and forms before the structure extends across the range.'],
@@ -90,6 +108,9 @@ return [
         ['name' => 'Industrial workspace', 'desc' => 'An indicative scope for distributor access, specification tools and connections. Pricing and timelines are defined after discovery of account rules, engineering decisions and integration access.', 'features' => ['Distributor portal', 'Specification tools', 'System interfaces', 'Review queues', 'Operational handover']],
     ],
     'faqs' => [
+        ['q' => 'How much does a manufacturing website cost?', 'a' => 'It depends on scope. Our published starter websites begin at $799 USD and growth websites at $1,499 USD, which can suit a capability site with an RFQ form. Large catalogues, distributor portals and ERP connections are quoted separately after we review your product data and requirements.'],
+        ['q' => 'Do you work with manufacturers outside India?', 'a' => 'Yes. Our team is based in Gurugram, India and works remotely with companies in the US, UK, Canada, Australia and the UAE. Reviews happen over scheduled calls and written feedback. We do not have a local office in those countries, so any factory photography is arranged by you.'],
+        ['q' => 'Can you redesign our existing manufacturing website without losing rankings?', 'a' => 'We start by listing your current URLs and the pages that already receive search traffic. Useful content is kept or improved, changed addresses get one-to-one 301 redirects, and Search Console is checked after launch. Some movement in rankings is normal, and nobody can promise fixed positions.'],
         ['q' => 'How do you organise products with different specifications?', 'a' => 'We define shared fields across the catalogue and additional attributes for each product family. Units and allowed values are agreed with your product owners. This lets search filters reflect useful technical distinctions without forcing unrelated products into the same table or making every field mandatory.'],
         ['q' => 'Can buyers attach drawings to a quotation request?', 'a' => 'Yes, with agreed file types, size limits and access rules. The request should retain the submitted filename and revision reference alongside quantities and application details. Staff need a way to request clarification, and uploaded materials should be available only to the people authorised to review that enquiry.'],
         ['q' => 'Can the site recommend a technically suitable component?', 'a' => 'We can implement selection rules supplied and approved by your technical team. The interface should explain required inputs and identify when a result still needs engineering review. Suitability depends on the application, so the workflow must preserve assumptions and provide a route for questions outside the agreed rules.'],
