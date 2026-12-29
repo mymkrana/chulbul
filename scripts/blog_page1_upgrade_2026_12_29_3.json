@@ -1,0 +1,50 @@
+{
+  "version": "2026-12-29",
+  "marker": "<!-- cbd-laravel-claims-2026-12-29 -->",
+  "posts": [
+    {
+      "slug": "custom-php-vs-laravel-web-development",
+      "title": "Custom PHP vs Laravel in 2026: Speed, Security, Cost and Which to Choose",
+      "meta_title": "Custom PHP vs Laravel (2026): Speed, Cost & Which to Pick",
+      "meta_desc": "Custom PHP or Laravel 13? Compare speed, security, build cost and upkeep, check PHP and Laravel support dates, and choose the right one for your project.",
+      "replacements": [
+        {
+          "find": "Our recommendation at Chulbul Design based on hundreds of enterprise deployments:",
+          "with": "Our recommendation at Chulbul Design:"
+        },
+        {
+          "find": "Requests Per Second (RPS)</td>",
+          "with": "Speed per request</td>"
+        },
+        {
+          "find": "2,800 – 4,200 RPS (Ultra Fast)",
+          "with": "Less overhead, because only your own code loads"
+        },
+        {
+          "find": "850 – 1,400 RPS (Standard) / 3,000+ with Octane",
+          "with": "More overhead per request; caching and Octane reduce it"
+        },
+        {
+          "find": "Memory Footprint per Request</td>",
+          "with": "Memory use</td>"
+        },
+        {
+          "find": "1.8MB – 4.5MB",
+          "with": "Usually lower"
+        },
+        {
+          "find": "12MB – 25MB (Framework boot overhead)",
+          "with": "Usually higher, because the framework loads first"
+        },
+        {
+          "find": "A single vanilla PHP file using PDO can process 4,000+ requests per second on a $10 VPS.",
+          "with": "A small PHP file using PDO avoids that startup work, so it suits simple, busy endpoints. Test both on your own server before deciding on speed alone."
+        },
+        {
+          "find": "However, with Laravel Octane and Redis caching, Laravel can serve thousands of requests per second, making the speed difference negligible for 99% of web applications.",
+          "with": "Caching and Laravel Octane reduce the gap. On most business websites, database queries, images and hosting affect loading time more than the framework does."
+        }
+      ]
+    }
+  ]
+}
