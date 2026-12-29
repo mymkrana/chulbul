@@ -192,6 +192,13 @@ function cbd_city_content_overrides(): array
                 $card('bristol-affordable-websites', 'bi-shop', 'Affordable websites for small Bristol businesses', "A small budget works best with a short page list. For a trade, studio, café or consultant we usually suggest a home page, services, about, contact and one page that answers common questions.\n\nThe £649 starter covers these five pages. We tell you early if your idea needs more, and you can add pages, bookings or a store later without starting again.", 'Compare web design options', '/web-design'),
             ],
         ],
+
+        // Only one answer changes here: the old one promised first-page rankings.
+        'noida' => [
+            'faq_replace' => [
+                "Do you provide SEO services in Noida?" => ['q' => "Do you provide SEO services in Noida?", 'a' => "Yes. We offer local and national SEO, Google Business Profile management and content marketing for Noida businesses. We start by fixing page titles, service content, speed and internal links, then review your Search Console data with you. Results depend on competition and your current website, so we do not promise a fixed position or date."],
+            ],
+        ],
     ];
 }
 
