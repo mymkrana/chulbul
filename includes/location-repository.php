@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/city-consolidation.php';
+require_once __DIR__ . '/city-content-overrides.php';
 
 /**
  * Read-only database connection for public country/city content.
@@ -276,6 +278,14 @@ function cbd_location_fetch_city_spokes(PDO $pdo, int $cityId, string $citySlug,
         error_log('City spokes lookup failed for ' . $citySlug . ': ' . $e->getMessage());
         return [];
     }
+    $rows = array_map(
+        static fn(array $row): array => cbd_current_uk_starter_price((string)$row['slug'], $row),
+        $rows
+    );
+    $rows = array_values(array_filter(
+        $rows,
+        static fn(array $row): bool => cbd_retired_city_spoke_target($citySlug, (string)$row['slug']) === null
+    ));
 
     return array_map(
         static fn(array $row): array => [
@@ -804,7 +814,7 @@ function cbd_location_page(string $slug): array
             'meta_title' => $row['meta_title'],
             'meta_desc' => $row['meta_description'],
             'canonical' => 'https://www.chulbuldesign.com/city/' . $row['slug'],
-            'areas' => array_column($areaRows, 'area_name'),
+            'areas' => array_values(array_unique(array_column($areaRows, 'area_name'))),
             'industries' => array_column($industryRows, 'industry_name'),
             'intro' => $row['introduction'],
             'why_local' => $row['why_local'],
@@ -814,6 +824,8 @@ function cbd_location_page(string $slug): array
             ),
             'schema_city' => $row['schema_city_name'],
         ];
+        // The same question was imported several times for some cities; show it once.
+        $city['faq'] = array_values(array_column($city['faq'], null, 'q'));
 
         if ($cityStats) {
             $city['stats'] = $cityStats;
@@ -846,6 +858,9 @@ function cbd_location_page(string $slug): array
             $related['Kirkland'] = 'kirkland';
         }
 
+        $marketInsight = (string)$row['market_insight'];
+        cbd_apply_city_content_override((string)$row['slug'], $city, $marketInsight, $querySections);
+
         $citySpokes = cbd_location_fetch_city_spokes($pdo, $cityId, (string)$row['slug'], (string)$row['name']);
         $cityBlogs = cbd_location_fetch_city_blogs($pdo, (string)$row['slug'], (string)$row['name'], $countryKey);
 
@@ -863,7 +878,7 @@ function cbd_location_page(string $slug): array
                 'spokes' => $citySpokes,
                 'blogs' => $cityBlogs,
                 'pricing_plans' => $plans,
-                'market_insight' => $row['market_insight'],
+                'market_insight' => $marketInsight,
                 'query_sections' => $querySections,
                 'price_range' => $row['price_range'],
                 'og_locale' => $row['og_locale'],
@@ -938,6 +953,8 @@ function cbd_location_spoke_page(string $citySlug, string $spokeSlug): array
         if (!$row) {
             return $cache[$cacheKey] = ['status' => 'not_found', 'source' => 'database'];
         }
+
+        $row = cbd_current_uk_starter_price($spokeSlug, $row);
 
         $decodeObject = static function (mixed $json, string $label) use ($cacheKey): array {
             $decoded = json_decode((string)$json, true);

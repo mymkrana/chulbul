@@ -71,8 +71,8 @@
                     <a href="<?= $base ?>/city/mumbai"     class="text-gray-600 hover:text-[#EE483D] text-sm transition">Mumbai</a>
                     <a href="<?= $base ?>/city/bangalore"  class="text-gray-600 hover:text-[#EE483D] text-sm transition">Bangalore</a>
                     <a href="<?= $base ?>/city/hyderabad"  class="text-gray-600 hover:text-[#EE483D] text-sm transition">Hyderabad</a>
-                    <a href="<?= $base ?>/city/pune"       class="text-gray-600 hover:text-[#EE483D] text-sm transition">Pune</a>
-                    <a href="<?= $base ?>/city/chennai"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Chennai</a>
+                    <a href="<?= $base ?>/city/bristol"    class="text-gray-600 hover:text-[#EE483D] text-sm transition">Bristol</a>
+                    <a href="<?= $base ?>/city/dallas"     class="text-gray-600 hover:text-[#EE483D] text-sm transition">Dallas</a>
                     <a href="<?= $base ?>/city/new-york"   class="text-gray-600 hover:text-[#EE483D] text-sm transition">New York</a>
                     <a href="<?= $base ?>/city/london"     class="text-gray-600 hover:text-[#EE483D] text-sm transition">London</a>
                     <a href="<?= $base ?>/city/dubai"      class="text-gray-600 hover:text-[#EE483D] text-sm transition">Dubai</a>

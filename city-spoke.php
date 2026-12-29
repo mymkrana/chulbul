@@ -7,6 +7,11 @@ $spokeSlug = trim((string)($_GET['service'] ?? ''));
 require_once __DIR__ . '/includes/location-repository.php';
 require_once __DIR__ . '/includes/http.php';
 
+$retiredTarget = cbd_retired_city_spoke_target($citySlug, $spokeSlug);
+if ($retiredTarget !== null) {
+    cbd_redirect_path($retiredTarget);
+}
+
 $spokeResult = cbd_location_spoke_page($citySlug, $spokeSlug);
 if ($citySlug === 'sydney' && $spokeSlug === 'ecommerce-development') {
     require __DIR__ . '/includes/city-sydney-ecommerce.php';
@@ -660,7 +665,7 @@ require __DIR__ . '/includes/header.php';
     $mergedRelatedLinks = [];
     $seenRelatedHrefs = [];
     $appendRelatedLink = static function (string $href, string $label, string $description) use (&$mergedRelatedLinks, &$seenRelatedHrefs): void {
-        $normalized = '/' . ltrim(trim($href), '/');
+        $normalized = cbd_resolve_city_path('/' . ltrim(trim($href), '/'));
         if ($normalized === '/' || isset($seenRelatedHrefs[$normalized]) || trim($label) === '') {
             return;
         }

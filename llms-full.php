@@ -272,6 +272,10 @@ if ($pdo instanceof PDO) {
             $sSlug = (string)$sp['spoke_slug'];
             $key = $cSlug . '/' . $sSlug;
             $seenSpokeKeys[$key] = true;
+            if (cbd_retired_city_spoke_target($cSlug, $sSlug) !== null) {
+                continue;
+            }
+            $sp = cbd_current_uk_starter_price($sSlug, $sp);
             if ($cSlug === 'sydney' && isset($sydneyDedicatedMeta[$sSlug])) {
                 $label = $sydneyDedicatedMeta[$sSlug]['label'];
                 $desc  = $sydneyDedicatedMeta[$sSlug]['desc'];

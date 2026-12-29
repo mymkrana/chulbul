@@ -355,12 +355,16 @@ if (file_exists($root . '/industry.php')) {
 }
 
 // 6. City pages
+$cbd_rewritten_cities = cbd_city_content_overrides();
 foreach ($city_rows as $city_row) {
     $city_slug = (string)($city_row['slug'] ?? '');
-    if (!sm_valid_slug($city_slug)) {
+    if (!sm_valid_slug($city_slug) || cbd_city_is_noindex($city_slug)) {
         continue;
     }
-    $lastmod = sm_lastmod($city_row['updated_at'] ?? '', $today);
+    $lastmod = sm_lastmod(
+        isset($cbd_rewritten_cities[$city_slug]) ? filemtime($root . '/includes/city-content-overrides.php') : ($city_row['updated_at'] ?? ''),
+        $today
+    );
     $xml .= sm_url("$domain/city/" . $city_slug, $lastmod, 'monthly', '0.85');
 }
 
@@ -369,7 +373,8 @@ foreach ($city_rows as $city_row) {
 foreach ($city_spoke_rows as $spoke_row) {
     $city_slug = (string)($spoke_row['city_slug'] ?? '');
     $spoke_slug = (string)($spoke_row['spoke_slug'] ?? '');
-    if (!sm_valid_slug($city_slug) || !sm_valid_slug($spoke_slug)) {
+    if (!sm_valid_slug($city_slug) || !sm_valid_slug($spoke_slug)
+        || cbd_retired_city_spoke_target($city_slug, $spoke_slug) !== null) {
         continue;
     }
     $lastmod = sm_lastmod($spoke_row['lastmod'] ?? '', $today);

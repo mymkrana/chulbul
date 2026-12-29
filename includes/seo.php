@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/city-consolidation.php';
 
 const CBD_CANONICAL_ORIGIN = 'https://www.chulbuldesign.com';
 
@@ -95,6 +96,11 @@ function cbd_editorial_links(string $html, ?array $publishedSpokesOverride = nul
                     $city = strtolower($m[2]);
                     $spoke = strtolower($m[3]);
                     $key = $city . '/' . $spoke;
+
+                    $retiredTarget = cbd_retired_city_spoke_target($city, $spoke);
+                    if ($retiredTarget !== null) {
+                        return $prefix . $retiredTarget;
+                    }
 
                     if (isset($publishedSpokes[$key])) {
                         return $m[0];

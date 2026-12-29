@@ -80,7 +80,7 @@ if (!function_exists('cbd_service_city_destinations')) {
                     'desc' => 'Custom Gutenberg blocks & migrations from $799',
                 ],
                 [
-                    'href' => '/city/london/small-business-web-design',
+                    'href' => '/city/london',
                     'icon' => 'bi-geo-alt-fill',
                     'title' => 'London Small Business Web Design',
                     'desc' => 'Custom UK WordPress & business sites from £649',
@@ -115,7 +115,7 @@ if (!function_exists('cbd_service_city_destinations')) {
                     'desc' => 'D2C & B2B wholesale stores from $799',
                 ],
                 [
-                    'href' => '/city/dallas/ecommerce-development',
+                    'href' => '/city/dallas',
                     'icon' => 'bi-cart-check',
                     'title' => 'Dallas TX Ecommerce Web Design',
                     'desc' => 'Custom B2B & retail storefronts from $799',
@@ -218,7 +218,7 @@ if (!function_exists('cbd_service_city_destinations')) {
                     'desc' => 'High-converting UK online stores from £649',
                 ],
                 [
-                    'href' => '/city/dubai/ecommerce-development',
+                    'href' => '/city/dubai',
                     'icon' => 'bi-cart-check',
                     'title' => 'Dubai Bilingual Ecommerce Stores',
                     'desc' => 'Arabic/English stores & UAE gateways from AED 2,999',

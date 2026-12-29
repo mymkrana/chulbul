@@ -57,6 +57,9 @@ if (cbd_is_direct_script_request('city.php')) {
 }
 
 $c = $cities[$slug];
+if (cbd_city_is_noindex($slug)) {
+    $page_robots = 'noindex, follow';
+}
 
 // All location content below comes from the database.
 $country = $db_location_data['country_key'];
