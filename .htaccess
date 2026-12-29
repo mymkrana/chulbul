@@ -77,6 +77,21 @@ RewriteRule ^(.*)$ https://www.chulbuldesign.com/$1 [R=301,L]
 RewriteCond %{REQUEST_URI} ^(.*/)ecommerce-website-design(?:\.php)?/?$
 RewriteRule ^ecommerce-website-design(?:\.php)?/?$ %1ecommerce-website-development [R=301,L,NE]
 
+RewriteCond %{REQUEST_URI} ^(.*/)custom-website-design(?:\.php)?/?$
+RewriteRule ^custom-website-design(?:\.php)?/?$ %1web-design [R=301,L,NE]
+
+RewriteCond %{REQUEST_URI} ^(.*/)about-us(?:\.php)?/?$
+RewriteRule ^about-us(?:\.php)?/?$ %1about [R=301,L,NE]
+
+RewriteCond %{REQUEST_URI} ^(.*/)gurgaon/?$ [NC]
+RewriteRule ^gurgaon/?$ %1city/gurgaon [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_URI} ^(.*/)delhi/?$ [NC]
+RewriteRule ^delhi/?$ %1city/delhi [R=301,L,NE,NC]
+
+RewriteCond %{REQUEST_URI} ^(.*/)mumbai/?$ [NC]
+RewriteRule ^mumbai/?$ %1city/mumbai [R=301,L,NE,NC]
+
 # Route clean URLs relative to this project directory on local and live hosts.
 RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
 RewriteRule ^llms-full\.txt$ llms-full.php [L,QSA]

@@ -3,13 +3,136 @@ require_once __DIR__ . '/database.php';
 
 const CBD_CANONICAL_ORIGIN = 'https://www.chulbuldesign.com';
 
-/** Resolve known historical editorial links without touching other sites or slug prefixes. */
-function cbd_editorial_links(string $html): string
+/**
+ * Return the set of live published "city/spoke" keys (DB + file-backed flagship spokes),
+ * or null if the database is unavailable so callers fail open without altering valid links.
+ */
+function cbd_published_city_spokes(): ?array
 {
-    $html = preg_replace('~(\bhref=["\x27])(?:https?://(?:www\.)?chulbuldesign\.com)?/ecommerce-website-design/?(?=["\x27?#])~i',
-        '$1/ecommerce-website-development', $html) ?? $html;
-    return preg_replace('~(\bhref=["\x27])(?:https?://(?:www\.)?chulbuldesign\.com)?/blog(?=["\x27?])~i',
-        '$1/blog/', $html) ?? $html;
+    static $loaded = false;
+    static $spokes = null;
+
+    if ($loaded) {
+        return $spokes;
+    }
+    $loaded = true;
+
+    $pdo = cbd_database();
+    if (!$pdo) {
+        return $spokes = null;
+    }
+
+    $map = [];
+    try {
+        $stmt = $pdo->query(
+            "SELECT ci.slug AS city_slug, sp.slug AS spoke_slug
+             FROM city_spokes sp
+             INNER JOIN cities ci ON ci.id = sp.city_id
+             INNER JOIN countries co ON co.id = ci.country_id
+             WHERE sp.status = 'published'
+               AND ci.status = 'published'
+               AND co.status = 'published'"
+        );
+        if ($stmt) {
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                $city = strtolower(trim((string)($row['city_slug'] ?? '')));
+                $spoke = strtolower(trim((string)($row['spoke_slug'] ?? '')));
+                if ($city !== '' && $spoke !== '') {
+                    $map[$city . '/' . $spoke] = true;
+                }
+            }
+        }
+    } catch (Throwable $e) {
+        error_log('Published city spokes lookup failed: ' . $e->getMessage());
+        return $spokes = null;
+    }
+
+    // Merge file-backed flagship spokes handled directly in city-spoke.php.
+    $fileBacked = [
+        'sydney'   => ['ecommerce-development', 'small-business-web-design', 'website-development', 'wordpress-development', 'shopify-development', 'ui-ux-design', 'seo-services'],
+        'seattle'  => ['ui-ux-design', 'custom-web-development', 'ecommerce-development', 'small-business-web-design', 'wordpress-developer', 'contractor-web-design'],
+        'kirkland' => ['custom-web-development', 'wordpress-developer', 'small-business-web-design', 'ecommerce-development', 'contractor-web-design'],
+        'chicago'  => ['ui-ux-design', 'custom-web-development', 'small-business-web-design', 'ecommerce-development', 'wordpress-developer', 'b2b-web-design'],
+    ];
+    foreach ($fileBacked as $city => $slugs) {
+        foreach ($slugs as $spoke) {
+            $map[$city . '/' . $spoke] = true;
+        }
+    }
+
+    return $spokes = $map;
+}
+
+/** Resolve known historical editorial links and unbuilt city-spoke links without touching other sites. */
+function cbd_editorial_links(string $html, ?array $publishedSpokesOverride = null): string
+{
+    $origin = '(?:https?://(?:www\.)?chulbuldesign\.com)?';
+
+    $staticRewrites = [
+        '~(\bhref=["\x27])' . $origin . '/ecommerce-website-design(?:\.php)?/?(?=["\x27?#])~i' => '$1/ecommerce-website-development',
+        '~(\bhref=["\x27])' . $origin . '/custom-website-design(?:\.php)?/?(?=["\x27?#])~i'    => '$1/web-design',
+        '~(\bhref=["\x27])' . $origin . '/web-design\.php(?=["\x27?#])~i'                      => '$1/web-design',
+        '~(\bhref=["\x27])' . $origin . '/contact-us\.php(?=["\x27?#])~i'                      => '$1/contact-us',
+        '~(\bhref=["\x27])' . $origin . '/about-us(?:\.php)?/?(?=["\x27?#])~i'                 => '$1/about',
+        '~(\bhref=["\x27])' . $origin . '/gurgaon/?(?=["\x27?#])~i'                            => '$1/city/gurgaon',
+        '~(\bhref=["\x27])' . $origin . '/delhi/?(?=["\x27?#])~i'                              => '$1/city/delhi',
+        '~(\bhref=["\x27])' . $origin . '/mumbai/?(?=["\x27?#])~i'                             => '$1/city/mumbai',
+        '~(\bhref=["\x27])' . $origin . '/blog/birmingham-jewellery-website-design-guide/?(?=["\x27?#])~i' => '$1/blog/birmingham-web-design-jewellery-quarter-guide-2026',
+        '~(\bhref=["\x27])' . $origin . '/blog(?=["\x27?])~i'                                  => '$1/blog/',
+    ];
+    foreach ($staticRewrites as $pattern => $replacement) {
+        $html = preg_replace($pattern, $replacement, $html) ?? $html;
+    }
+
+    // Dynamically protect against unbuilt /city/{city}/{spoke} links that would otherwise 404.
+    if (stripos($html, '/city/') !== false) {
+        $publishedSpokes = $publishedSpokesOverride ?? cbd_published_city_spokes();
+        if (is_array($publishedSpokes)) {
+            $html = preg_replace_callback(
+                '~(\bhref=["\x27])' . $origin . '/city/([a-z0-9-]+)/([a-z0-9-]+)/?(?=["\x27?#])~i',
+                static function (array $m) use ($publishedSpokes): string {
+                    $prefix = $m[1];
+                    $city = strtolower($m[2]);
+                    $spoke = strtolower($m[3]);
+                    $key = $city . '/' . $spoke;
+
+                    if (isset($publishedSpokes[$key])) {
+                        return $m[0];
+                    }
+
+                    if ($spoke === 'wordpress-developer' || $spoke === 'wordpress-development') {
+                        return $prefix . '/wordpress-development';
+                    }
+                    if ($spoke === 'contractor-web-design') {
+                        if (isset($publishedSpokes[$city . '/small-business-web-design'])) {
+                            return $prefix . '/city/' . $city . '/small-business-web-design';
+                        }
+                        return $prefix . '/city/' . $city;
+                    }
+                    if ($spoke === 'ecommerce-development') {
+                        return $prefix . '/ecommerce-website-development';
+                    }
+                    if ($spoke === 'website-redesign') {
+                        return $prefix . '/website-redesign';
+                    }
+                    if ($spoke === 'shopify-development') {
+                        return $prefix . '/shopify-development';
+                    }
+                    if ($spoke === 'magento-development') {
+                        return $prefix . '/magento-development';
+                    }
+                    if ($spoke === 'seo-services') {
+                        return $prefix . '/local-seo-services';
+                    }
+
+                    return $prefix . '/city/' . $city;
+                },
+                $html
+            ) ?? $html;
+        }
+    }
+
+    return $html;
 }
 
 function cbd_canonical_url(string $path = '/'): string
