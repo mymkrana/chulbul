@@ -1,0 +1,30 @@
+{
+  "version": "2026-12-29",
+  "marker": "<!-- cbd-birmingham-price-2026-12-29 -->",
+  "posts": [
+    {
+      "slug": "birmingham-web-design-jewellery-quarter-guide-2026",
+      "title": "Jewellery Quarter Web Design Company & Birmingham Agency Guide (2026): Pricing & Bespoke UX",
+      "meta_title": "Jewellery Quarter Web Design Company | Birmingham (£649+)",
+      "meta_desc": "Specialist Jewellery Quarter web design company serving Birmingham (B18) & West Midlands. Custom showroom, bespoke jewellery & business websites from £649.",
+      "replacements": [
+        {
+          "find": "between <strong>£999 and £9,500+</strong>",
+          "with": "between <strong>£649 and £9,500+</strong>"
+        },
+        {
+          "find": "<strong>£999 to £2,200</strong>",
+          "with": "<strong>£649 to £2,200</strong>"
+        },
+        {
+          "find": "£999 – £2,400",
+          "with": "£649 – £2,400"
+        },
+        {
+          "find": "from £999 with 2-4 week",
+          "with": "from £649 with 2-4 week"
+        }
+      ]
+    }
+  ]
+}
