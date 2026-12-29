@@ -308,7 +308,7 @@ h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h5 span,h6 span{font-family:'X
                                 <span class="ind-header-title">Industries We Serve</span>
                                 <span class="ind-header-count"><?= count($cbd_industry_menu) ?> industry verticals</span>
                             </div>
-                            <!-- Reuse the Services four-column grid: 16 industries, four rows. -->
+                            <!-- Reuse the Services four-column grid. -->
                             <div class="mm-grid">
                                 <?php foreach ($cbd_industry_menu as $cbd_industry_nav): ?>
                                 <a href="<?= $base ?>/industry/<?= htmlspecialchars($cbd_industry_nav['slug']) ?>" role="menuitem" class="mm-cat-cell ind-item <?= htmlspecialchars($cbd_industry_nav['menu_class']) ?>">

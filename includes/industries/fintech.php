@@ -195,7 +195,7 @@ return [
             'a' => 'We scope the product journeys, provider access, data sources and review requirements before defining prices and timelines. Integration readiness and review can affect delivery planning. The proposal identifies these dependencies, supplier charges where known and the verification work included, with later functions listed as options.',
         ],
     ],
-    'related' => ['ecommerce', 'professional-services', 'startup', 'logistics-transportation'],
+    'related' => ['cpa-accounting', 'professional-services', 'startup', 'ecommerce'],
     'stats' => [
         ['num' => 'Plan', 'label' => 'Product states and decision ownership'],
         ['num' => 'Build', 'label' => 'Onboarding and operational workspaces'],

@@ -216,7 +216,7 @@ return [
             'a' => 'The estimate depends on content readiness, approval responsibilities, portal functions and access to scheduling or referral suppliers. We define prices and timelines after discovery and identify third-party charges where known. The proposal also records review dependencies and the selected maintenance scope, so release planning reflects the work required.',
         ],
     ],
-    'related' => ['beauty-wellness', 'professional-services', 'nonprofits-public-sector', 'education'],
+    'related' => ['mental-health', 'beauty-wellness', 'professional-services', 'nonprofits-public-sector'],
     'stats' => [
         ['num' => 'Plan', 'label' => 'Patient access and reception duties'],
         ['num' => 'Build', 'label' => 'Service information and request routes'],

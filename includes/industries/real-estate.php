@@ -99,7 +99,7 @@ return [
         ['q' => 'Who checks listing descriptions and supporting documents?', 'a' => 'Your team remains responsible for the accuracy and approval of property information. We provide fields and review states that make that responsibility visible. Document records can include a publication owner and revision details, helping editors replace outdated particulars and identify listings needing information before publication.'],
         ['q' => 'Will existing listing and area URLs be preserved?', 'a' => 'We inventory URLs and map them to the new content structure before migration work. Where a page still represents the same property or area, retaining its address is practical. Changed paths need redirects to relevant destinations, and enquiry links should be checked alongside navigation changes.'],
     ],
-    'related' => ['home-services', 'industrial-manufacturing', 'professional-services', 'startup'],
+    'related' => ['construction-contractors', 'home-services', 'industrial-manufacturing', 'professional-services'],
     'stats' => [
         ['num' => 'Plan', 'label' => 'Property data structure'],
         ['num' => 'Build', 'label' => 'Search and viewing requests'],

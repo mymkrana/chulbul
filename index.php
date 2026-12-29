@@ -780,7 +780,7 @@ $jsonFlags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JS
             <div class="ht-head ht-reveal">
                 <span class="ht-pill-kicker ht-pill-kicker-dark"><i class="bi bi-globe2" aria-hidden="true"></i> Sector Experience</span>
                 <h2 id="industries-heading" class="ht-h2">Industries We <span class="ht-grad-text">Serve</span></h2>
-                <p class="ht-lead">Explore dedicated web design, custom development, and UX architectures tailored to 16 specialized business sectors.</p>
+                <p class="ht-lead">Explore dedicated web design, custom development, and UX architectures tailored to <?= count(cbd_industry_catalog()) ?> specialized business sectors.</p>
             </div>
 
             <div class="ht-ind-grid ht-reveal">

@@ -194,7 +194,7 @@ return [
             'a' => 'Your nominated specialists approve statements about professional services, credentials and engagement terms. We support that process with draft previews, ownership fields and review reminders. Website production does not replace professional review, and published material should show appropriate context and review dates where your firm considers them useful.',
         ],
     ],
-    'related' => ['fintech', 'education', 'real-estate', 'startup'],
+    'related' => ['cpa-accounting', 'fintech', 'real-estate', 'startup'],
     'stats' => [
         ['num' => 'Plan', 'label' => 'Practices and audiences'],
         ['num' => 'Build', 'label' => 'Expertise and intake'],

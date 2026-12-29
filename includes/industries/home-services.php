@@ -194,7 +194,7 @@ return [
             'a' => 'We agree how failures are detected and where staff find affected requests. The customer should receive an accurate status rather than an unsupported confirmation. Depending on the connected system, recovery may involve a manual queue, retry handling or a contact route for completing the booking with staff.',
         ],
     ],
-    'related' => ['real-estate', 'professional-services', 'automotive', 'logistics-transportation'],
+    'related' => ['construction-contractors', 'real-estate', 'professional-services', 'automotive'],
     'stats' => [
         ['num' => 'Plan', 'label' => 'Jobs and coverage'],
         ['num' => 'Build', 'label' => 'Enquiries and visits'],

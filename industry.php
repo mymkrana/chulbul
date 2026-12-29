@@ -279,7 +279,7 @@ $industry_h1_highlight_position = $industry_h1_highlight !== ''
 require_once __DIR__ . '/includes/geo-schema.php';
 cbd_render_ai_summary_box([
     'heading' => 'Quick Facts: ' . $ind['name'] . ' Website Design & Development',
-    'summary' => (string)$ind['meta_desc'] . ' Chulbul Design is headquartered in Gurugram, India and delivers custom ' . strtolower((string)$ind['name']) . ' websites and web applications remotely for businesses across Australia, the United States, the United Kingdom, Canada, the UAE, and India.',
+    'summary' => (string)$ind['meta_desc'] . ' Chulbul Design is headquartered in Gurugram, India and delivers custom ' . (string)($ind['name_inline'] ?? strtolower((string)$ind['name'])) . ' websites and web applications remotely for businesses across Australia, the United States, the United Kingdom, Canada, the UAE, and India.',
     'facts' => [
         'Industry Focus' => (string)$ind['name'],
         'Regions Served' => 'Australia, US, UK, Canada, UAE & India',
@@ -431,7 +431,8 @@ cbd_render_ai_summary_box([
         <?php if (!empty($guide['links'])): ?>
         <nav class="flex flex-wrap justify-center" style="gap: 12px 32px; margin-top: 40px;" aria-label="Related guides">
             <?php foreach ($guide['links'] as $link): ?>
-            <a href="<?= $base . htmlspecialchars($link['href']) ?>" class="wd-text-link"><?= htmlspecialchars($link['label']) ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <?php $external = str_starts_with($link['href'], 'https://'); ?>
+            <a href="<?= ($external ? '' : $base) . htmlspecialchars($link['href']) ?>" class="wd-text-link"<?= $external ? ' target="_blank" rel="noopener"' : '' ?>><?= htmlspecialchars($link['label']) ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             <?php endforeach; ?>
         </nav>
         <?php endif; ?>
