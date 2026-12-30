@@ -203,6 +203,41 @@ if (!function_exists('cbd_portfolio_projects')) {
                 ],
             ],
             [
+                'slug'       => 'gurjarmahotsav',
+                'name'       => 'Gurjar Mahotsav',
+                'category'   => 'Website',
+                'tech'       => 'Astro',
+                'summary'    => 'Event website for a three-day cultural festival at Surajkund, Faridabad, with the daily programme, stages, speakers and volunteer sign-up in one place.',
+                'highlights' => [
+                    'Day-by-day programme and seven festival stages',
+                    'Speaker & artist directory grouped by category',
+                    'Volunteer registration & event enquiry flows',
+                ],
+                'metrics'    => [],
+                'pages'      => [
+                    ['label' => 'Home',               'desktop' => "$imgDir/gurjarmahotsav-p0-d.jpg", 'mobile' => "$imgDir/gurjarmahotsav-p0-m.jpg"],
+                    ['label' => 'Speakers & artists', 'desktop' => "$imgDir/gurjarmahotsav-p1-d.jpg", 'mobile' => "$imgDir/gurjarmahotsav-p1-m.jpg"],
+                ],
+            ],
+            [
+                'slug'       => 'gurjartrust',
+                'name'       => 'Gurjar Art & Culture Trust',
+                'category'   => 'Website',
+                'tech'       => 'Next.js',
+                'summary'    => 'Hindi and English website for a cultural heritage trust, bringing its events, photo gallery, press coverage, membership and donations together.',
+                'highlights' => [
+                    'Event pages with a filterable photo gallery',
+                    'Membership, volunteering & donation journeys',
+                    'Hindi-first content with English navigation',
+                ],
+                'metrics'    => [],
+                'pages'      => [
+                    ['label' => 'Home',    'desktop' => "$imgDir/gurjartrust-p0-d.jpg", 'mobile' => "$imgDir/gurjartrust-p0-m.jpg"],
+                    ['label' => 'Events',  'desktop' => "$imgDir/gurjartrust-p1-d.jpg", 'mobile' => "$imgDir/gurjartrust-p1-m.jpg"],
+                    ['label' => 'Gallery', 'desktop' => "$imgDir/gurjartrust-p2-d.jpg", 'mobile' => "$imgDir/gurjartrust-p2-m.jpg"],
+                ],
+            ],
+            [
                 'slug'       => 'upmuddamanch',
                 'name'       => 'UP Mudda Manch',
                 'category'   => 'Website',
