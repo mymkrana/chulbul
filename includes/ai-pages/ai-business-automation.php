@@ -4,7 +4,7 @@ return [
     'platform' => 'business process automation',
     'icon' => 'bi-building-gear',
     'meta_title' => 'Business Process Automation Services | Chulbul Design',
-    'meta_desc' => 'Improve end-to-end business processes with clear ownership, approvals, connected records and exception handling. Practical process automation for teams worldwide.',
+    'meta_desc' => 'Improve business processes from start to finish with clear ownership, approvals, connected records and exception handling. Practical process automation.',
     'hero_badge' => 'Connect the process, not just the software',
     'hero_h1' => 'Business Process Automation',
     'hero_highlight' => 'From First Request to Finished Work.',

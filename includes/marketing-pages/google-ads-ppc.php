@@ -4,7 +4,7 @@ return [
     'platform' => 'paid advertising',
     'icon' => 'bi-google',
     'meta_title' => 'Google Ads & PPC Management Services | Chulbul Design',
-    'meta_desc' => 'Google Ads and PPC management with focused campaigns, relevant landing pages and clear conversion measurement. Plan your paid search strategy with Chulbul Design.',
+    'meta_desc' => 'Google Ads and PPC management with focused campaigns, relevant landing pages and clear conversion tracking. Plan your paid search with Chulbul Design.',
     'hero_badge' => 'Google Ads & PPC Management',
     'hero_h1' => 'Google Ads & PPC',
     'hero_highlight' => 'With a Clear Plan for Every Click',

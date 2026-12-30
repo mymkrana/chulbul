@@ -15,16 +15,20 @@ $root   = __DIR__;
 // ── DB Connection ─────────────────────────────────────────────────────────────
 $_pdo = cbd_location_database();
 
+require_once __DIR__ . '/includes/blog-render.php';
+
 // ── Fetch: Blog posts ─────────────────────────────────────────────────────────
 $blog_posts = [];
 $sitemap_db_error = '';
 if ($_pdo) {
     try {
         $blog_posts = $_pdo->query(
-            "SELECT slug, COALESCE(updated_at, date, created_at) AS lastmod FROM posts
+            "SELECT slug, date, created_at, updated_at FROM posts
              WHERE status='published' AND deleted_at IS NULL
              ORDER BY date DESC"
         )->fetchAll();
+        foreach ($blog_posts as &$sitemap_post) $sitemap_post['lastmod'] = cbd_post_modified_at($sitemap_post);
+        unset($sitemap_post);
     } catch (Throwable $e) {
         $sitemap_db_error = 'posts';
         error_log('Sitemap posts query failed: ' . $e->getMessage());

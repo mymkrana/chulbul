@@ -99,6 +99,8 @@ $storedMessage = mb_substr(implode("\n", $leadDetails), 0, 2000);
 
 try {
     $savedLeadId = (string)cbd_save_lead($name, $phone, $business, $storedMessage, $source);
+} catch (CbdLeadLimitException $e) {
+    lead_response(['success' => false, 'error' => 'We already have your recent enquiries. Please wait a few minutes, or message us on WhatsApp.'], 429);
 } catch (Throwable $e) {
     error_log('Lead save failed: ' . $e->getMessage());
     lead_response(['success' => false, 'error' => 'We could not save your enquiry. Please try again shortly.'], 500);

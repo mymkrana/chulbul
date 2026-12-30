@@ -1,7 +1,7 @@
 <?php
 return [
     'meta_title' => 'Home Services Websites | Chulbul Design',
-    'meta_desc' => 'Websites for repair, cleaning, installation and property care teams, with clear service areas, useful job enquiries and booking workflows that fit your operations.',
+    'meta_desc' => 'Websites for repair, cleaning, installation and property care teams, with clear service areas, useful job enquiries and booking workflows.',
     'badge' => 'Home Services',
     'h1' => 'Home Services Website Design for Local Enquiries and Bookings',
     'h1_highlight' => 'for Local Enquiries and Bookings',

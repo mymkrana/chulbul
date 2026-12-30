@@ -4,7 +4,7 @@ return [
     'platform' => 'website security work',
     'icon' => 'bi-shield-check',
     'meta_title' => 'Website Security Services & Hardening | Chulbul Design',
-    'meta_desc' => 'Reduce avoidable website risks with access reviews, update planning, security hardening and recovery preparation. Website security services for businesses worldwide.',
+    'meta_desc' => 'Reduce avoidable website risks with access reviews, update planning, security hardening and recovery preparation from Chulbul Design.',
     'hero_badge' => 'Reduce risk. Prepare for recovery.',
     'hero_h1' => 'Website Security Services',
     'hero_highlight' => 'With Clear Priorities.',

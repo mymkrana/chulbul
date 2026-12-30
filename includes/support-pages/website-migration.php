@@ -4,7 +4,7 @@ return [
     'platform' => 'website migration',
     'icon' => 'bi-arrow-left-right',
     'meta_title' => 'SEO-Safe Website Migration Services | Zero Traffic Loss',
-    'meta_desc' => 'Zero-downtime website migration & platform replatforming with full 301 redirect mapping, schema preservation & Google Search Console QA.',
+    'meta_desc' => 'Plan your website move with content checks, URL mapping, backups and launch validation. Hosting, domain and CMS migration by Chulbul Design.',
     'hero_badge' => 'A planned move, not just a file transfer',
     'hero_h1' => 'Website Migration',
     'hero_highlight' => 'With a Clear Launch Plan.',

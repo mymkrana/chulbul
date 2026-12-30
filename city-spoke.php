@@ -204,6 +204,8 @@ if (($spokeResult['status'] ?? '') !== 'ok') {
 $data = $spokeResult['data'];
 $page = $data['page'];
 $city = $data['city'];
+$city['schema_city_name'] ??= $city['name'];
+$city['canonical_url'] ??= 'https://www.chulbuldesign.com/city/' . $city['slug'];
 $country = $data['country'];
 $content = $data['content'];
 $isSeattleSpoke = $city['slug'] === 'seattle' && in_array($page['slug'], $seattleAllSpokeSlugs, true);

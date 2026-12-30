@@ -34,13 +34,15 @@ if(isset($_POST['submit'])){
     if ($from && $name && $mag) {
         try {
             $savedLeadId = cbd_save_lead($name, $phone, $cname, $storedBody, 'contact-us');
+        } catch (CbdLeadLimitException $error) {
+            $contactStatus = 'limited';
         } catch (Throwable $error) {
             error_log('Contact enquiry could not be saved: ' . $error->getMessage());
             $contactStatus = 'failed';
         }
     }
 
-    if ($contactStatus !== 'failed' && $from && $name && $mag) {
+    if (!in_array($contactStatus, ['failed', 'limited'], true) && $from && $name && $mag) {
         $subject = "New Contact Form Enquiry — " . ($projectType !== '' ? $projectType : $name);
         $message = "Name: $name\nEmail: $from\nPhone/WhatsApp: " . ($phone !== '' ? $phone : '-') . "\nCompany: " . ($cname !== '' ? $cname : '-') . "\nProject Type: " . ($projectType !== '' ? $projectType : '-') . "\nEstimated Budget: " . ($budget !== '' ? $budget : '-') . "\n\nMessage:\n$mag";
         $headers = "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nFrom: Chulbul Leads <noreply@chulbuldesign.com>\r\nReply-To: $from\r\nX-Mailer: PHP/" . phpversion();
@@ -66,7 +68,7 @@ if(isset($_POST['submit'])){
 <head><meta charset="utf-8">
     <title>Contact Us | Request a Free Website Quote | Chulbul Design</title>
     <link rel="canonical" href="https://www.chulbuldesign.com/contact-us">
-    <meta name="description" content="Request a written quote or free website review from Chulbul Design. Headquartered in Gurugram, India, serving businesses remotely across the US, Australia, UK, Canada, UAE & India.">
+    <meta name="description" content="Request a written quote or free website review from Chulbul Design, Gurugram, India. We work remotely with clients in the US, UK, Australia, Canada and UAE.">
     <meta property="og:title" content="Contact Us | Request a Free Website Quote | Chulbul Design">
     <meta property="og:url" content="https://www.chulbuldesign.com/contact-us">
     <meta property="og:type" content="website">
@@ -143,6 +145,10 @@ require __DIR__ . '/includes/page-hero.php';
                    class="inline-flex items-center gap-1.5 mt-2 text-sm font-bold text-green-700 underline hover:text-green-900">
                     <i class="bi bi-whatsapp" aria-hidden="true"></i> Prefer faster chat? Continue on WhatsApp
                 </a>
+            </div>
+            <?php elseif ($contactStatus === 'limited'): ?>
+            <div role="alert" class="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 mb-6">
+                We already have your recent enquiries. Please wait a few minutes before sending another, or reach us on WhatsApp.
             </div>
             <?php elseif ($contactStatus !== ''): ?>
             <div role="alert" class="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 mb-6">

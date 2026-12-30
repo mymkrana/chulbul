@@ -4,7 +4,7 @@ return [
     'platform' => 'AI integration',
     'icon' => 'bi-cpu',
     'meta_title' => 'AI Integration Services for Websites & Apps | Chulbul Design',
-    'meta_desc' => 'Add scoped AI features to your website, CRM or application with data controls, output checks and fallback behaviour. AI integration services for businesses worldwide.',
+    'meta_desc' => 'Add scoped AI features to your website, CRM or application, with data controls, output checks and fallback behaviour. AI integration by Chulbul Design.',
     'hero_badge' => 'Add useful intelligence to the tools you already use',
     'hero_h1' => 'AI Integration Services',
     'hero_highlight' => 'Built into Your Existing Workflow.',

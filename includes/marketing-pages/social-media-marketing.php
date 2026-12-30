@@ -4,7 +4,7 @@ return [
     'platform' => 'social media campaigns',
     'icon' => 'bi-instagram',
     'meta_title' => 'Social Media Marketing Services | Chulbul Design',
-    'meta_desc' => 'Social media strategy, content planning and campaign support for your business. Build a consistent presence with clear approvals and reporting from Chulbul Design.',
+    'meta_desc' => 'Social media strategy, content planning and campaign support for your business, with clear approvals and reporting from Chulbul Design.',
     'hero_badge' => 'Social Media Strategy & Management',
     'hero_h1' => 'Social Media Marketing',
     'hero_highlight' => 'With Something Worth Saying',

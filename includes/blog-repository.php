@@ -83,15 +83,10 @@ function cbd_blog_title_terms(array $post): array
     return array_values(array_unique($words));
 }
 
-/**
- * Related posts for one article: the closest matches by topic, plus one slot that
- * walks through every post in topic order. That last slot gives each published post
- * at least one link from another article, so older posts are not left unlinked.
- */
-function cbd_related_blog_posts(array $post, array $posts, int $limit = 3): array
+/** Posts whose address now redirects (see blog/.htaccess; sitemap.php skips them too). */
+function cbd_redirected_blog_slugs(): array
 {
-    // Skip posts whose address now redirects (see blog/.htaccess; sitemap.php skips them too).
-    $redirected = [
+    return [
         'shopify-vs-woocommerce',
         'web-development-seattle',
         'web-design-leeds',
@@ -111,6 +106,16 @@ function cbd_related_blog_posts(array $post, array $posts, int $limit = 3): arra
         'birmingham-jewellery-website-design-guide',
         'financial-services-web-design-chicago-guide',
     ];
+}
+
+/**
+ * Related posts for one article: the closest matches by topic, plus one slot that
+ * walks through every post in topic order. That last slot gives each published post
+ * at least one link from another article, so older posts are not left unlinked.
+ */
+function cbd_related_blog_posts(array $post, array $posts, int $limit = 3): array
+{
+    $redirected = cbd_redirected_blog_slugs();
     $posts = array_values(array_filter($posts, static fn(array $candidate): bool =>
         !in_array($candidate['slug'], $redirected, true)));
 

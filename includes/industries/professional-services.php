@@ -1,7 +1,7 @@
 <?php
 return [
     'meta_title' => 'Professional Services Websites | Chulbul Design',
-    'meta_desc' => 'Websites for consulting, accounting, legal and advisory firms, connecting clear expertise, practical enquiry forms and client intake with your internal workflows.',
+    'meta_desc' => 'Websites for consulting, accounting, legal and advisory firms, connecting clear expertise, practical enquiry forms and client intake.',
     'badge' => 'Business & Professional Services',
     'h1' => 'Professional Services Web Design for Credible Client Enquiries',
     'h1_highlight' => 'for Credible Client Enquiries',

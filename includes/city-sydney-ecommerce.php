@@ -68,7 +68,7 @@ $cityBlogs = !empty($dbSpokeData['blogs']) ? $dbSpokeData['blogs'] : [
 // SEO Metadata (Exact brief requirements)
 $canonicalUrl  = 'https://www.chulbuldesign.com/city/sydney/ecommerce-development';
 $pageTitle     = 'Ecommerce Website Development Sydney | Shopify & WooCommerce';
-$metaDesc      = 'Build a custom ecommerce website in Sydney with Shopify or WooCommerce. Get mobile-friendly design, Australian payment and shipping integrations, and a clear project quote from Chulbul Design.';
+$metaDesc      = 'Custom ecommerce websites in Sydney with Shopify or WooCommerce. Mobile-friendly design, Australian payment and shipping setup, and a clear quote.';
 $shareImage    = 'https://www.chulbuldesign.com/assets/images/ecomerse-image.webp';
 $shareImageAlt = 'Custom Shopify and WooCommerce ecommerce website development for Sydney businesses by Chulbul Design';
 

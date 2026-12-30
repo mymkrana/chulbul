@@ -5,7 +5,7 @@ return [
     'platform' => 'website support and optimization',
     'icon' => 'bi-tools',
     'meta_title' => 'Website Support & Optimization Services | Chulbul Design',
-    'meta_desc' => 'Keep your website maintained, fast and dependable. Explore maintenance, speed, Core Web Vitals, migration, security and performance services with Chulbul Design.',
+    'meta_desc' => 'Keep your website maintained, fast and dependable. Explore maintenance, speed, Core Web Vitals, migration and security services from Chulbul Design.',
     'hero_badge' => 'Care for the website your business depends on',
     'hero_h1' => 'Website Support & Optimization',
     'hero_highlight' => 'For Reliable Everyday Use',

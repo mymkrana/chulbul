@@ -92,7 +92,7 @@
 
 /* ===== BASE FONT ===== */
 * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-h1, h2, h3, h4, h5, h6, h1 span, h2 span, h3 span, h4 span, h5 span, h6 span { font-family: 'Xmind', 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3, h4, h5, h6, h1 span, h2 span, h3 span, h4 span, h5 span, h6 span { font-family: 'Xmind', 'Heading Fallback', 'Heading Fallback Android', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
 
 /* ===== TYPEWRITER ===== */
 .typewrite > .wrap { border-right: 0.08em solid #EE483D; }
@@ -1061,8 +1061,9 @@ html { scroll-behavior: smooth; }
 @keyframes hero-float-c { 0%,100%{transform:translateY(0)} 50%{transform:translateY(18px)} }
 @keyframes hero-spin-cw  { to { transform: rotate(360deg); } }
 @keyframes hero-spin-ccw { to { transform: rotate(-360deg); } }
-@keyframes hero-slide-up { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
-@keyframes hero-badge-pop { 0%{opacity:0;transform:scale(.85)} 70%{transform:scale(1.04)} 100%{opacity:1;transform:scale(1)} }
+/* No opacity here: hidden text delays the main content on phones. */
+@keyframes hero-slide-up { from{transform:translateY(28px)} to{transform:translateY(0)} }
+@keyframes hero-badge-pop { 0%{transform:scale(.85)} 70%{transform:scale(1.04)} 100%{transform:scale(1)} }
 .h-anim-1 { animation: hero-slide-up .55s .05s ease both; }
 .h-anim-2 { animation: hero-slide-up .55s .18s ease both; }
 .h-anim-3 { animation: hero-slide-up .55s .32s ease both; }

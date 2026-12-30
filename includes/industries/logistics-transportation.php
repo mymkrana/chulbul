@@ -2,7 +2,7 @@
 
 return [
     'meta_title' => 'Logistics & Transportation Websites | Chulbul Design',
-    'meta_desc' => 'Build logistics and transportation websites with structured freight enquiries, shipment visibility, customer portals and clear workflows for delivery exceptions.',
+    'meta_desc' => 'Logistics and transportation websites with structured freight enquiries, shipment visibility, customer portals and clear delivery exception workflows.',
     'badge' => 'Logistics & Transportation',
     'h1' => 'Logistics Website Development for Freight Quotes and Tracking',
     'h1_highlight' => 'for Freight Quotes and Tracking',

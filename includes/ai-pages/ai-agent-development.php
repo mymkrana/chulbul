@@ -4,7 +4,7 @@ return [
     'platform' => 'AI agent development',
     'icon' => 'bi-robot',
     'meta_title' => 'AI Agent Development Services for Business | Chulbul Design',
-    'meta_desc' => 'Build task-focused AI agents with scoped tools, approval gates, evaluation and usage limits. Chulbul Design develops controlled business agents for teams worldwide.',
+    'meta_desc' => 'Build task-focused AI agents with scoped tools, approval gates, evaluation and usage limits. Controlled business agents by Chulbul Design.',
     'hero_badge' => 'Useful initiative. Defined authority.',
     'hero_h1' => 'AI Agent Development',
     'hero_highlight' => 'With Boundaries Your Business Controls.',

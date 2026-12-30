@@ -1,7 +1,7 @@
 <?php
 return [
     'meta_title' => 'Automotive Websites & Digital Workflows | Chulbul Design',
-    'meta_desc' => 'Websites for dealerships, workshops, parts suppliers and automotive specialists, connecting vehicle stock, service requests and customer enquiries to operations.',
+    'meta_desc' => 'Websites for dealerships, workshops, parts suppliers and automotive specialists, connecting vehicle stock, service requests and enquiries.',
     'badge' => 'Automotive',
     'h1' => 'Automotive Website Design for Dealers and Workshop Bookings',
     'h1_highlight' => 'for Dealers and Workshop Bookings',

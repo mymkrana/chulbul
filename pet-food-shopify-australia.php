@@ -25,7 +25,7 @@ $bffJpgUrl    = cbd_asset_url('/assets/images/pet-food-au/brunswick-fur-food-pre
 $shareImage   = cbd_public_url('/assets/images/pet-food-au/au-pet-happy-owner-hero.jpg');
 
 $pageTitle = 'Pet Food Shopify Development Australia | Chulbul Design';
-$pageDescription = 'Build a high-converting Shopify store for your Australian pet food brand. Get custom Shopify design, subscription features, smart product filters and ongoing support from Chulbul Design.';
+$pageDescription = 'Build a Shopify store for your Australian pet food brand, with custom design, subscriptions, smart product filters and ongoing support.';
 
 $faqs = [
     [

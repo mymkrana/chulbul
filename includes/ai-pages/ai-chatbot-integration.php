@@ -4,7 +4,7 @@ return [
     'platform' => 'AI chatbot development',
     'icon' => 'bi-robot',
     'meta_title' => 'AI Chatbot Integration for WordPress, Shopify & Web',
-    'meta_desc' => 'Deploy custom knowledge-base AI chatbots on WordPress, Shopify or custom web apps to qualify leads, answer FAQs & sync with your CRM.',
+    'meta_desc' => 'Build a business chatbot with approved knowledge, lead qualification and human handoff. Website and support chatbots by Chulbul Design.',
     'hero_badge' => 'Helpful conversations. Clear handoffs.',
     'hero_h1' => 'AI Chatbot Development',
     'hero_highlight' => 'For Questions Your Customers Actually Ask.',

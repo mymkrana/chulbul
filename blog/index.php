@@ -18,6 +18,10 @@ if (!$_blog_pdo) {
     exit;
 }
 
+// Link straight to the current article instead of an address that redirects.
+$_redirected_slugs = cbd_redirected_blog_slugs();
+$blog_posts = array_values(array_filter($blog_posts, static fn(array $p): bool => !in_array($p['slug'], $_redirected_slugs, true)));
+
 // Extract thumbnail from content for each post
 foreach ($blog_posts as &$_bp_idx) {
     $_bp_idx['thumb'] = '';

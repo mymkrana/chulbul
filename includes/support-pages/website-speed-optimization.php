@@ -4,7 +4,7 @@ return [
     'platform' => 'website speed optimization',
     'icon' => 'bi-speedometer2',
     'meta_title' => 'Website Speed Optimization Services | Chulbul Design',
-    'meta_desc' => 'Improve slow-loading pages with image, script, caching and delivery fixes. Chulbul Design provides practical website speed optimization for businesses worldwide.',
+    'meta_desc' => 'Improve slow-loading pages with image, script, caching and delivery fixes. Practical website speed optimization for businesses from Chulbul Design.',
     'hero_badge' => 'Less waiting. More usable pages.',
     'hero_h1' => 'Website Speed Optimization',
     'hero_highlight' => 'Built Around Real Loading Issues.',

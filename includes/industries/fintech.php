@@ -2,7 +2,7 @@
 
 return [
     'meta_title' => 'FinTech Websites & Software Development | Chulbul Design',
-    'meta_desc' => 'Develop FinTech websites and software around onboarding, transaction status, account access and operations review, with defined integrations from Chulbul Design.',
+    'meta_desc' => 'FinTech websites and software built around onboarding, transaction status, account access and operations review, with defined integrations.',
     'badge' => 'FinTech',
     'h1' => 'FinTech Web Development for Secure Customer Account Journeys',
     'h1_highlight' => 'for Secure Customer Account Journeys',

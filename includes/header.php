@@ -168,8 +168,13 @@ $_menu_icons = [
     <style>
 [x-cloak]{display:none!important}
 #back-to-top{opacity:0;pointer-events:none}
+/* Keep room for icons until the icon font arrives */
+.bi{min-width:1em;min-height:1em}
 *{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
-h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h5 span,h6 span{font-family:'Xmind','Inter',sans-serif;font-weight:700;letter-spacing:-0.02em}
+/* Same width as Xmind, so headings keep their line breaks when the web font arrives */
+@font-face{font-family:'Heading Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Neue Bold'),local('Helvetica-Bold');font-weight:600 800;size-adjust:101.2%}
+@font-face{font-family:'Heading Fallback Android';src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto');font-weight:600 800;size-adjust:112%}
+h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h5 span,h6 span{font-family:'Xmind','Heading Fallback','Heading Fallback Android',sans-serif;font-weight:700;letter-spacing:-0.02em}
 .typewrite>.wrap{border-right:.08em solid #EE483D}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .hero-gradient{background:linear-gradient(-45deg,#1e1e5c,#49499A,#2d2d7a,#3b0f6e);background-size:400% 400%;animation:gradientShift 10s ease infinite}

@@ -1,7 +1,7 @@
 <?php
 return [
     'meta_title' => 'Media & Entertainment Websites | Chulbul Design',
-    'meta_desc' => 'Websites for publishers, event organisers, video studios and creative teams, with editorial workflows, programme discovery and audience journeys shaped to your work.',
+    'meta_desc' => 'Websites for publishers, event organisers, video studios and creative teams, with editorial workflows and programme discovery shaped to your work.',
     'badge' => 'Media & Entertainment',
     'h1' => 'News and Media Website Development for Digital Publishing Teams',
     'h1_highlight' => 'for Digital Publishing Teams',

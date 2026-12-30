@@ -508,7 +508,7 @@ $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEn
             <div class="w-full lg:w-[60%] text-center lg:text-left">
 
                 <!-- Breadcrumb -->
-                <nav aria-label="Breadcrumb" class="h-anim-1 flex items-center justify-center lg:justify-start gap-2 text-gray-400 text-sm mb-5">
+                <nav aria-label="Breadcrumb" class="h-anim-1 flex items-center justify-center lg:justify-start gap-2 text-gray-500 text-sm mb-5">
                     <a href="<?= $base ?>/" class="hover:text-[#49499A] transition">Home</a>
                     <i class="bi bi-chevron-right text-xs" aria-hidden="true"></i>
                     <span class="text-[#49499A] font-semibold"><?= htmlspecialchars($c['name']) ?></span>
@@ -546,12 +546,12 @@ $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEn
                         <i class="bi bi-tag-fill text-white text-sm" aria-hidden="true"></i>
                     </div>
                     <div class="text-left">
-                        <p class="text-gray-400 text-xs leading-none mb-0.5">Websites Starting From</p>
-                        <p class="text-[#1e1e5c] font-extrabold text-lg leading-none"><?= ($c['symbol'] ?? '₹') . ($c['starter_price'] ?? '18,000') ?> <span class="text-gray-400 font-normal text-xs">one-time</span></p>
+                        <p class="text-gray-500 text-xs leading-none mb-0.5">Websites Starting From</p>
+                        <p class="text-[#1e1e5c] font-extrabold text-lg leading-none"><?= ($c['symbol'] ?? '₹') . ($c['starter_price'] ?? '18,000') ?> <span class="text-gray-500 font-normal text-xs">one-time</span></p>
                     </div>
                     <div class="h-8 w-px bg-gray-200 mx-1"></div>
                     <div class="text-left">
-                        <p class="text-gray-400 text-xs leading-none mb-0.5">Free Consultation</p>
+                        <p class="text-gray-500 text-xs leading-none mb-0.5">Free Consultation</p>
                         <p class="text-[#1e1e5c] font-bold text-sm leading-none">No Commitment</p>
                     </div>
                 </div>
@@ -561,7 +561,7 @@ $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEn
             <!-- Right: Stats Card -->
             <div class="w-full lg:w-[40%] flex justify-center lg:justify-end">
                 <div class="bg-white border border-gray-200 rounded-2xl p-8 w-full shadow-2xl shadow-indigo-100/60">
-                    <p class="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-1">Get A Free Quote</p>
+                    <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Get A Free Quote</p>
                     <p class="text-[#1e1e5c] font-extrabold text-lg mb-5">Tell us about your <?= htmlspecialchars($c['name']) ?> project</p>
                     <form id="cityQuoteForm" action="<?= $base ?>/lead-submit.php" method="POST" class="space-y-3">
                         <input type="text" name="_hp" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
@@ -621,7 +621,7 @@ $faq_schema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEn
                         </button>
                         <div id="cityQuoteMessage" class="hidden rounded-xl px-4 py-3 text-sm text-center" role="status" aria-live="polite"></div>
                     </form>
-                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-500">
                         <i class="bi bi-shield-check text-green-500"></i>
                         <span>Used to respond to your enquiry</span>
                         <span class="text-gray-300">·</span>
@@ -682,7 +682,7 @@ if ($country === 'india') {
                 </div>
                 <div>
                     <div class="text-sm font-bold text-gray-900 leading-snug">Chulbul Design</div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Custom Web &amp; AI</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Custom Web &amp; AI</div>
                 </div>
             </div>
 
@@ -694,7 +694,7 @@ if ($country === 'india') {
                 </div>
                 <div>
                     <div class="text-sm font-bold text-gray-900 leading-snug truncate" title="<?= $service_region_label ?>"><?= $service_region_label ?></div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Remote Delivery</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Remote Delivery</div>
                 </div>
             </div>
 
@@ -706,7 +706,7 @@ if ($country === 'india') {
                 </div>
                 <div>
                     <div class="text-sm font-bold text-gray-900 leading-snug">2–4 Weeks</div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Typical Launch</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Typical Launch</div>
                 </div>
             </div>
 
@@ -718,7 +718,7 @@ if ($country === 'india') {
                 </div>
                 <div>
                     <div class="text-sm font-bold text-gray-900 leading-snug"><?= $c['symbol'] ?><?= htmlspecialchars($c['starter_price']) ?></div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Transparent Quote</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Transparent Quote</div>
                 </div>
             </div>
 
@@ -730,7 +730,7 @@ if ($country === 'india') {
                 </div>
                 <div>
                     <div class="text-sm font-bold text-gray-900 leading-snug">WordPress · PHP</div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Shopify &amp; Custom Code</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Shopify &amp; Custom Code</div>
                 </div>
             </div>
 
@@ -742,7 +742,7 @@ if ($country === 'india') {
                 </div>
                 <div>
                     <div class="text-sm font-bold text-gray-900 leading-snug truncate" title="<?= $timezone_label ?>"><?= $timezone_label ?></div>
-                    <div class="text-[11px] text-gray-400 mt-0.5">Milestone Approvals</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Milestone Approvals</div>
                 </div>
             </div>
         </div>
@@ -851,7 +851,7 @@ if ($country === 'india') {
 ═══════════════════════════════════════════════ -->
 <section class="bg-gray-50 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-center text-xs font-bold tracking-widest uppercase text-gray-400 mb-8">
+        <p class="text-center text-xs font-bold tracking-widest uppercase text-gray-500 mb-8">
             What a High-Performing <?= htmlspecialchars($c['name']) ?> Website Needs
         </p>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
@@ -913,7 +913,7 @@ cbd_render_ai_summary_box([
                 <h3 class="text-lg font-bold text-gray-900 mb-2"><?= htmlspecialchars($svc['title']) ?></h3>
                 <p class="city-service-card-description text-gray-500 text-sm leading-relaxed"><?= htmlspecialchars($svc['desc']) ?></p>
                 <a href="<?= htmlspecialchars($base . $svc['href']) ?>" class="city-service-card-link inline-flex items-center gap-1 text-[#EE483D] text-sm font-semibold mt-4 hover:gap-2 transition-all">
-                    <?= htmlspecialchars($svc['link_label'] ?? 'Learn More') ?> <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    <?= htmlspecialchars($svc['link_label'] ?? 'Learn More') ?><?php if (empty($svc['link_label'])): ?><span class="sr-only"> about <?= htmlspecialchars($svc['title']) ?></span><?php endif; ?> <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
             </article>
             <?php endforeach; ?>
@@ -1091,7 +1091,7 @@ cbd_render_ai_summary_box([
                         <i class="bi bi-envelope-fill" aria-hidden="true"></i>
                         Send Us a Message
                     </a>
-                    <p class="text-center text-gray-400 text-xs pt-2">
+                    <p class="text-center text-gray-500 text-xs pt-2">
                         <i class="bi bi-shield-check text-green-500" aria-hidden="true"></i>
                         Free consultation · Replies during business hours
                     </p>
@@ -1247,12 +1247,12 @@ cbd_render_ai_summary_box([
             <?php endif; ?>
             <div class="p-8 flex flex-col flex-1">
                 <h3 class="text-lg font-extrabold text-gray-900"><?= $plan['name'] ?></h3>
-                <p class="text-gray-400 text-sm mb-4"><?= $plan['label'] ?></p>
+                <p class="text-gray-500 text-sm mb-4"><?= $plan['label'] ?></p>
                 <p class="text-4xl font-extrabold text-[#49499A] mb-1"><?= $plan['price'] ?></p>
                 <?php if ($plan['price'] !== 'Custom'): ?>
-                <p class="text-gray-400 text-xs mb-6">One-time cost</p>
+                <p class="text-gray-500 text-xs mb-6">One-time cost</p>
                 <?php else: ?>
-                <p class="text-gray-400 text-xs mb-6">Based on requirements</p>
+                <p class="text-gray-500 text-xs mb-6">Based on requirements</p>
                 <?php endif; ?>
 
                 <ul class="space-y-3 mb-8 flex-1">
@@ -1424,7 +1424,7 @@ cbd_render_au_pet_shopify_cta((string)$c['name'], $base);
 <?php if (count($related) > 1): ?>
 <section class="bg-gray-50 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-center text-xs font-bold tracking-widest uppercase text-gray-400 mb-6">
+        <p class="text-center text-xs font-bold tracking-widest uppercase text-gray-500 mb-6">
             We Also Serve These Cities
         </p>
         <div class="flex flex-wrap justify-center gap-3">

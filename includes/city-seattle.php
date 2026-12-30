@@ -86,7 +86,7 @@ $relatedCities = [
 // SEO Metadata — Focused strictly on broad "web design Seattle" + "website development Seattle" main-page ownership
 $canonicalUrl  = 'https://www.chulbuldesign.com/city/seattle';
 $pageTitle     = 'Web Design Seattle | Custom Website Development from $799';
-$metaDesc      = 'Looking for web design in Seattle? Chulbul Design builds custom, mobile-friendly business websites from $799, with clear USD pricing and Pacific Time collaboration.';
+$metaDesc      = 'Looking for web design in Seattle? Custom, mobile-friendly business websites from $799, with clear USD pricing and Pacific Time collaboration.';
 $shareImage    = 'https://www.chulbuldesign.com/assets/images/service-heroes/web-design-hero.webp';
 $shareImageAlt = 'Custom web design and website development for Seattle businesses from $799 by Chulbul Design';
 

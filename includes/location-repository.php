@@ -47,7 +47,6 @@ function cbd_location_city_blog_map(): array
     return [
         'chicago' => [
             'chicago-web-design-costs-b2b-financial-guide-2026',
-            'financial-services-web-design-chicago-guide',
             'b2b-lead-generation-website-design-architecture',
             'website-development-cost-2026',
         ],
@@ -111,7 +110,6 @@ function cbd_location_city_blog_map(): array
         'birmingham' => [
             'birmingham-web-design-jewellery-quarter-guide-2026',
             'ecommerce-website-design-birmingham-jewellery-quarter-agency-guide-2026',
-            'birmingham-jewellery-website-design-guide',
             'bespoke-jewellery-website-quote-design-approval-workflow',
             'uk-ecommerce-platforms-comparison-guide',
         ],

@@ -7,7 +7,7 @@ cbd_render_legal_page([
     'slug' => 'refund-cancellation-policy',
     'title' => 'Refund & Cancellation Policy',
     'meta_title' => 'Refund & Cancellation Policy | Chulbul Design',
-    'meta_desc' => 'Transparent milestone billing, cancellation notice, and refund terms for custom web design, Shopify, development, and monthly care engagements with Chulbul Design.',
+    'meta_desc' => 'Milestone billing, cancellation notice and refund terms for web design, Shopify, development and monthly care engagements with Chulbul Design.',
     'eyebrow' => 'Billing & Engagement Fairness',
     'intro' => 'Because custom web design, software engineering, and digital marketing involve dedicated team time and bespoke deliverables, this policy explains clearly how milestones, cancellations, and refunds are handled.',
     'updated' => 'November 28, 2026',

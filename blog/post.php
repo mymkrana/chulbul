@@ -10,6 +10,7 @@ if (cbd_is_direct_script_request('post.php')
 }
 
 require_once __DIR__ . '/data.php';
+require_once dirname(__DIR__) . '/includes/blog-render.php';
 if (!$_blog_pdo) {
     require dirname(__DIR__) . '/503.php';
     exit;
@@ -32,7 +33,7 @@ if ($post && $_blog_pdo instanceof PDO
     && !$is_crawler
     && !isset($_SESSION['admin_logged_in'])) {
     try {
-        $_blog_pdo->prepare("UPDATE posts SET views = views + 1 WHERE id = ?")->execute([$post['id']]);
+        $_blog_pdo->prepare("UPDATE posts SET views = views + 1, updated_at = updated_at WHERE id = ?")->execute([$post['id']]);
         $post['views'] = ($post['views'] ?? 0) + 1;
     } catch (Throwable $_ve) {}
 }
@@ -68,7 +69,7 @@ if (!$post) {
 
 // Set meta from post
 $page_title       = trim((string)$post['meta_title']) ?: (string)$post['title'];
-$page_description = trim((string)$post['meta_desc']) ?: mb_substr(strip_tags((string)$post['excerpt']), 0, 155);
+$page_description = cbd_post_meta_description((string)$post['slug'], (string)$post['meta_desc']) ?: mb_substr(strip_tags((string)$post['excerpt']), 0, 155);
 $page_canonical   = cbd_canonical_url('/blog/' . $post['slug']);
 $page_styles[]    = '/assets/css/blog-sidebar.css';
 
@@ -162,7 +163,7 @@ $related = cbd_related_blog_posts($post, $blog_posts);
 
 $date_fmt = date('d M Y, h:i A', strtotime($post['created_at'] ?? $post['date']));
 $published_at = (string)($post['date'] ?: ($post['created_at'] ?? ''));
-$modified_at = (string)(($post['updated_at'] ?? '') ?: $published_at);
+$modified_at = cbd_post_modified_at($post);
 $post['content'] = cbd_editorial_links((string)cbd_normalize_schema_urls((string)$post['content']));
 $schema_img = cbd_public_url('', '/assets/images/Fb_chulbuldesign.jpg');
 if (preg_match('/<img[^>]+src=["\']([^"\']+)["\'][^>]*>/i', $post['content'], $img_m)) {
@@ -199,7 +200,7 @@ $schema = [
     '@context'         => 'https://schema.org',
     '@type'            => 'BlogPosting',
     'headline'         => $post['title'],
-    'description'      => $post['meta_desc'],
+    'description'      => $page_description,
     'url'              => 'https://www.chulbuldesign.com/blog/' . $post['slug'],
     'datePublished'    => $published_at,
     'dateModified'     => $modified_at,
@@ -252,7 +253,7 @@ $cbd_geo_page = [
     'name' => $page_title,
     'description' => $page_description,
     'inLanguage' => 'en',
-    'dateModified' => !empty($post['updated_at']) ? date('Y-m-d', strtotime((string)$post['updated_at'])) : (string)$post['date'],
+    'dateModified' => date('Y-m-d', strtotime($modified_at)),
     'about' => array_values(array_filter([
         (string)($post['category'] ?? ''),
         !empty($matched_city_info['name']) ? ('Web Design & Development in ' . (string)$matched_city_info['name']) : '',
@@ -286,10 +287,10 @@ require_once dirname(__DIR__) . '/includes/header.php';
 
             <!-- Date + Read Time -->
             <div class="flex flex-wrap items-center gap-3 mb-4">
-                <span class="text-sm text-gray-400 flex items-center gap-1.5">
+                <span class="text-sm text-gray-500 flex items-center gap-1.5">
                     <i class="bi bi-calendar3"></i> <?= $date_fmt ?>
                 </span>
-                <span class="text-sm text-gray-400 flex items-center gap-1.5">
+                <span class="text-sm text-gray-500 flex items-center gap-1.5">
                     <i class="bi bi-clock"></i> <?= htmlspecialchars($post['read_time']) ?>
                 </span>
             </div>
@@ -351,6 +352,7 @@ $post_content = preg_replace_callback(
         . $match[1],
     $post_content
 ) ?: $post_content;
+$post_content = cbd_post_table_of_contents(cbd_post_image_attributes($post_content));
 ?>
                 <?= $post_content ?>
             </div>
@@ -483,7 +485,7 @@ $post_content = preg_replace_callback(
                         <p class="text-sm font-semibold text-[#1e1e5c] mt-2 mb-1 leading-snug hover:text-[#EE483D] transition">
                             <?= htmlspecialchars($r['title']) ?>
                         </p>
-                        <span class="text-xs text-gray-400"><i class="bi bi-calendar3 mr-1"></i><?= $r_date ?></span>
+                        <span class="text-xs text-gray-500"><i class="bi bi-calendar3 mr-1"></i><?= $r_date ?></span>
                     </a>
                     <?php endforeach; ?>
                 </div>
@@ -683,37 +685,10 @@ $post_content = preg_replace_callback(
     var prose = document.querySelector('.prose-custom');
     if (!prose) return;
 
-    // ── Auto Table of Contents (only for long articles: 4+ H2 sections) ──────
+    // ── Table of Contents: open/close and smooth scroll ─────────────────────
     (function(){
-        if (prose.querySelector('.blog-toc')) return; // Avoid duplicate TOC if already present in content
-        var h2s = prose.querySelectorAll('h2');
-        if (h2s.length < 4) return;           // short article — no TOC
-
-        var items = [];
-        for (var i = 0; i < h2s.length; i++) {
-            var text = (h2s[i].textContent || '').trim();
-            if (!text) continue;
-            if (!h2s[i].id) {
-                h2s[i].id = 'sec-' + (i + 1) + '-' + text.toLowerCase()
-                    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-            }
-            items.push({ id: h2s[i].id, text: text });
-        }
-        if (items.length < 4) return;
-
-        var links = items.map(function (it) {
-            return '<li><a href="#' + it.id + '">' + it.text + '</a></li>';
-        }).join('');
-
-        var toc = document.createElement('div');
-        toc.className = 'blog-toc';
-        toc.innerHTML =
-            '<button type="button" class="blog-toc-head" aria-expanded="true">' +
-                '<span><i class="bi bi-list-ul"></i> Table of Contents</span>' +
-                '<i class="bi bi-chevron-up blog-toc-arrow"></i></button>' +
-            '<ul class="blog-toc-list">' + links + '</ul>';
-
-        prose.insertBefore(toc, h2s[0]);      // place before the first section
+        var toc = prose.querySelector('.blog-toc[data-auto-toc]'); // built on the server
+        if (!toc) return;
 
         var head  = toc.querySelector('.blog-toc-head');
         var list  = toc.querySelector('.blog-toc-list');

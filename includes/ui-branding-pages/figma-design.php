@@ -4,7 +4,7 @@ return [
     'platform' => 'Figma design deliverables',
     'icon' => 'bi-bezier2',
     'meta_title' => 'Figma Design Services & Prototyping | Chulbul Design',
-    'meta_desc' => 'Figma design services for responsive interfaces, reusable components, interactive prototypes and organized developer handoff. Plan your project with Chulbul Design.',
+    'meta_desc' => 'Figma design services for responsive interfaces, reusable components, interactive prototypes and organized developer handoff from Chulbul Design.',
     'hero_badge' => 'Figma UI Design & Prototyping',
     'hero_h1' => 'Figma Design Services',
     'hero_highlight' => 'Your Team Can Build From',

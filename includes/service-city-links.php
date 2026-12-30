@@ -25,7 +25,8 @@ if (!function_exists('cbd_service_apply_db_meta')) {
                 if (isset($row['meta_title']) && trim((string)$row['meta_title']) !== '') {
                     $page['meta_title'] = trim((string)$row['meta_title']);
                 }
-                if (isset($row['meta_desc']) && trim((string)$row['meta_desc']) !== '') {
+                // A stored description too long for search results gives way to the page's own one.
+                if (isset($row['meta_desc']) && trim((string)$row['meta_desc']) !== '' && mb_strlen(trim((string)$row['meta_desc'])) <= 160) {
                     $page['meta_desc'] = trim((string)$row['meta_desc']);
                 }
             }

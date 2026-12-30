@@ -67,10 +67,14 @@ function cbd_published_city_spokes(): ?array
 /** Resolve known historical editorial links and unbuilt city-spoke links without touching other sites. */
 function cbd_editorial_links(string $html, ?array $publishedSpokesOverride = null): string
 {
-    $origin = '(?:https?://(?:www\.)?chulbuldesign\.com)?';
+    // Stored posts also use ../page links, which resolve to the site root.
+    $origin = '(?:https?://(?:www\.)?chulbuldesign\.com|\.\.)?';
 
     $staticRewrites = [
         '~(\bhref=["\x27])' . $origin . '/ecommerce-website-design(?:\.php)?/?(?=["\x27?#])~i' => '$1/ecommerce-website-development',
+        '~(\bhref=["\x27])' . $origin . '/ecommerce-solutions(?:\.php)?/?(?=["\x27?#])~i' => '$1/ecommerce-website-development',
+        // Generated picture that was never saved to the site.
+        '~<p>\s*<img[^>]+api/blog-image/b603e9750b1cec73\.jpg[^>]*>\s*</p>~i' => '',
         '~(\bhref=["\x27])' . $origin . '/custom-website-design(?:\.php)?/?(?=["\x27?#])~i'    => '$1/web-design',
         '~(\bhref=["\x27])' . $origin . '/web-design\.php(?=["\x27?#])~i'                      => '$1/web-design',
         '~(\bhref=["\x27])' . $origin . '/contact-us\.php(?=["\x27?#])~i'                      => '$1/contact-us',

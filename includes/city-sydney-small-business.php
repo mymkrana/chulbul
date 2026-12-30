@@ -40,7 +40,7 @@ $renderAuFlag = static function () use (&$auFlagIndex): string {
 // SEO Metadata (Exact approved specs)
 $canonicalUrl  = 'https://www.chulbuldesign.com/city/sydney/small-business-web-design';
 $pageTitle     = 'Small Business Web Design Sydney | Websites from A$699';
-$metaDesc      = 'Get professional small business web design in Sydney. We create mobile-friendly, SEO-ready websites with custom designs, enquiry forms and transparent pricing from A$699.';
+$metaDesc      = 'Small business web design in Sydney. Mobile-friendly, SEO-ready websites with custom design, enquiry forms and clear pricing from A$699.';
 $shareImage    = 'https://www.chulbuldesign.com/assets/images/service-heroes/web-design-hero.webp';
 $shareImageAlt = 'Responsive small business web design visual showing desktop and mobile layouts by Chulbul Design';
 

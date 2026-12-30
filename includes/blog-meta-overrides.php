@@ -1,0 +1,31 @@
+<?php
+// Short search descriptions for posts whose stored one is too long (over 160).
+// A stored description of 160 characters or fewer always wins.
+return [
+    'ahmedabad-textile-ecommerce-fabric-samples-bulk-orders' => 'Plan an Ahmedabad textile ecommerce website with clear fabric details, colour variants, sample requests, selling units and a bulk-order workflow.',
+    'biotech-website-design-pipeline-research-partnership-pages' => 'Plan a biotech website with clear pipeline pages, research evidence, publications, partnership enquiries and a scientific content review process.',
+    'shopify-product-page-audit-checklist' => 'Audit Shopify product pages before changing themes. Check images, variants, fulfilment details, cart behaviour, mobile layouts and sales tracking.',
+    'dallas-b2b-website-brief-sales-handover' => 'Prepare a Dallas B2B website brief covering buyer questions, approved proof, enquiry forms, CRM handover and lead measurement before you get quotes.',
+    'seattle-ecommerce-website-brief-checklist' => 'Prepare a Seattle ecommerce project brief covering products, migration, checkout, integrations and launch checks. Includes a scope worksheet.',
+    'seattle-contractor-website-lead-audit' => 'Audit contractor website leads: relevant visits, mobile contact actions, forms, saved enquiries, notifications and follow-up. For Seattle teams.',
+    'ai-chatbot-integration-wordpress-shopify-guide' => 'Add an AI chatbot to WordPress or Shopify using Retrieval-Augmented Generation (RAG). How to automate support, answer order queries and qualify leads.',
+    'figma-design-guide' => 'How Figma supports collaborative UI/UX design, responsive layouts and smooth developer handoff, and how that helps a website convert better.',
+    'custom-travel-website-design-in-london' => 'Plan a custom travel website in London: design, development and booking features that help more visitors become customers.',
+    'travel-agency-website-cost' => 'How much does a travel agency or tour operator website cost in 2026? Realistic pricing from $1,500 to $15,000+ with booking engines and APIs.',
+    'google-algorithm-updates-2026' => 'The latest Google algorithm updates and SEO trends for 2026, and how to adapt your strategy to protect your search visibility.',
+    'web-design-marketing-strategies-2026' => '15 marketing strategies for growing a web design business in 2026, from SEO and social media to referrals, and how to attract more clients.',
+    'best-programming-languages-web-development' => 'The top programming languages for web development in 2026, compared for front-end, back-end and full-stack work.',
+    'next-gen-homepage-design' => 'The latest homepage design tools and ideas, covering AI, responsive design and analytics, and how they improve the user experience.',
+    'web-development-trends-2026' => 'The latest web development trends in 2026, including AI-powered tools, edge computing and WebAssembly, for faster and more scalable web apps.',
+    'use-slots-to-build-flexible-components-in-figma' => 'Learn how to create, edit and use Figma slots to build flexible components, streamline your design process and work better as a team.',
+    'framer-vs-figma-ecommerce' => 'Framer vs Figma for ecommerce: compare features, pricing and usability to choose the right design tool for your online store.',
+    'google-ranking-factors' => 'The key Google ranking factors and how to improve them, so your website becomes easier to find and brings in more search traffic.',
+    'seo-tips-small-business-2026' => '10 practical SEO tips for small businesses in 2026, from Google Business Profile to Core Web Vitals. Learn what actually works this year.',
+    'what-is-shopify' => 'New to Shopify? A beginner-friendly guide to what it is, how it works, pricing, key features and whether it is right for your business.',
+    'why-mobile-friendly-website' => 'Why a mobile-friendly website matters for your business in 2026, how it affects visitors and search, and what you can do about it.',
+    'what-is-web-development' => 'Web development vs web design in plain English. What web development is, what developers do and when your business needs one.',
+    'why-delhi-business-needs-website' => 'Why a professional website matters for Delhi businesses in 2026, and what it can do for your enquiries, trust and growth in a competitive market.',
+    'how-to-improve-website-speed' => 'Slow websites lose visitors. This guide explains Core Web Vitals, why they matter for SEO and the practical steps to speed up your website in 2026.',
+    'what-is-uiux-design' => 'UI and UX design decide whether visitors enjoy a website or leave it. Learn what the two terms mean and why they matter for business growth.',
+    'digital-marketing-strategy-india' => 'A practical digital marketing guide for Indian small businesses in 2026. Which channels to prioritise, how to set budgets and measure success.',
+];
