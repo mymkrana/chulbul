@@ -243,69 +243,94 @@ require __DIR__ . '/includes/page-hero.php';
             <p class="text-gray-500 max-w-2xl mx-auto">A multidisciplinary team blending strategy, design, engineering and growth. We align to outcomes, move fast, and keep every project transparent from brief to launch.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <style>
+            .cbd-team{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;list-style:none;margin:0;padding:0}
+            .cbd-team-card{position:relative;display:flex;flex-direction:column;width:100%;max-width:360px;overflow:hidden;background:#fff;border:1px solid #e8e8f5;border-radius:20px;box-shadow:0 1px 3px rgba(30,30,92,.06);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+            .cbd-team-photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#eef0ff 0%,#dfe1f7 55%,#ffe3df 100%)}
+            .cbd-team-photo::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 75% at 50% 100%,#ee483d 0%,#a8407a 45%,#49499a 100%);opacity:0;transition:opacity .4s ease}
+            .cbd-team-photo img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:bottom;transition:transform .4s ease;transform-origin:50% 100%}
+            .cbd-team-in{position:absolute;top:12px;right:12px;z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#49499a;font-size:18px;box-shadow:0 4px 14px rgba(30,30,92,.14);transition:background .2s ease,color .2s ease}
+            .cbd-team-in:hover,.cbd-team-in:focus-visible{background:#49499a;color:#fff}
+            .cbd-team-info{flex:1;padding:18px 20px 22px;border-top:3px solid #49499a}
+            .cbd-team-name{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:#1e1e5c}
+            .cbd-team-role{margin:4px 0 10px;font-size:14px;font-weight:600;color:#c2352b}
+            .cbd-team-desc{margin:0;font-size:14px;line-height:1.6;color:#5b6172}
+            @media (max-width:639px){.cbd-team{gap:16px}.cbd-team-card{flex-direction:row;max-width:none}.cbd-team-photo{flex:0 0 38%;aspect-ratio:auto;min-height:172px}.cbd-team-photo img{position:absolute;inset:0;object-position:50% 100%}.cbd-team-info{padding:16px;border-top:0;border-left:3px solid #49499a}.cbd-team-name,.cbd-team-role{padding-right:48px}.cbd-team-in{background:#eef0ff;box-shadow:none}}
+            @media (min-width:640px){.cbd-team-card{width:calc(50% - 12px);max-width:none}}
+            @media (min-width:1024px){.cbd-team-card{width:calc(25% - 18px)}}
+            @media (hover:hover){.cbd-team-card:hover{transform:translateY(-4px);border-color:#c9c9ea;box-shadow:0 18px 40px rgba(30,30,92,.14)}.cbd-team-card:hover .cbd-team-photo::before{opacity:1}.cbd-team-card:hover .cbd-team-photo img{transform:scale(1.03)}}
+            @media (prefers-reduced-motion:reduce){.cbd-team-card,.cbd-team-photo::before,.cbd-team-photo img{transition:none}.cbd-team-card:hover,.cbd-team-card:hover .cbd-team-photo img{transform:none}}
+        </style>
+        <ul class="cbd-team">
             <?php
             $team = [
                 [
-                    'name'   => 'Shakti Singh',
-                    'role'   => 'Strategy Lead',
-                    'img'    => '/assets/images/team/shakti-singh.jpg',
-                    'desc'   => 'Drives vision and strategic clarity — connecting market insight, execution, and leadership to deliver long-term, sustainable digital growth for every client.',
-                    'quote'  => 'Strong strategy is not about ideas — it\'s about making the right decisions consistently.',
-                    'color'  => '#EE483D',
+                    'name'     => 'Shakti Singh',
+                    'role'     => 'Strategy Lead',
+                    'img'      => 'shakti-singh.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/gurjarshakti/',
+                    'desc'     => 'Connects market insight, execution and leadership, so every project starts with a clear direction.',
                 ],
                 [
-                    'name'   => 'Shahad Hassan',
-                    'role'   => 'FullStack Developer',
-                    'img'    => '/assets/images/team/shahad-hassan.jpg',
-                    'desc'   => 'Engineers robust, scalable applications with a focus on performance, security, and maintainable architecture across both frontend and backend systems.',
-                    'quote'  => 'Clean architecture today prevents production fires tomorrow.',
-                    'color'  => '#49499A',
+                    'name'     => 'Tanmay Sharma',
+                    'role'     => 'SaaS Sales Professional',
+                    'img'      => 'tanmay-sharma.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/tanmaybummlers/',
+                    'desc'     => 'Listens to what you need in the first conversation and helps you choose the right scope.',
                 ],
                 [
-                    'name'   => 'Neeraj Kumar',
-                    'role'   => 'Shopify Developer',
-                    'img'    => '/assets/images/team/neeraj-kumar.jpg',
-                    'desc'   => 'Builds and optimises high-converting Shopify stores with a strong emphasis on performance, scalability, and seamless customer journeys from browse to checkout.',
-                    'quote'  => 'E-commerce success lives at the intersection of speed, clarity, and trust.',
-                    'color'  => '#f59e0b',
+                    'name'     => 'Neeraj Kumar',
+                    'role'     => 'Shopify Developer',
+                    'img'      => 'neeraj-kumar.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/neerajkumar94/',
+                    'desc'     => 'Builds and optimises Shopify stores for speed and a smooth journey from browsing to checkout.',
                 ],
                 [
-                    'name'   => 'Divyansh Veermanya',
-                    'role'   => 'Product Lead',
-                    'img'    => '/assets/images/team/divyansh-veermanya.jpg',
-                    'desc'   => 'Translates client goals into structured product roadmaps — ensuring every feature shipped solves a real business problem and delivers measurable outcomes.',
-                    'quote'  => 'Great products are built backwards from the user, not forward from the code.',
-                    'color'  => '#10b981',
+                    'name'     => 'Divyansh Chaudhary',
+                    'role'     => 'Product Lead',
+                    'img'      => 'divyansh-chaudhary.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/divyansh-chaudhary-887744119/',
+                    'desc'     => 'Turns client goals into a structured product roadmap, so each feature solves a real business problem.',
+                ],
+                [
+                    'name'     => 'Shahad Hassan',
+                    'role'     => 'Full-Stack Developer',
+                    'img'      => 'shahad-hassan.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/shahad-hassan-82287a220/',
+                    'desc'     => 'Engineers frontend and backend systems with a focus on performance, security and clean architecture.',
+                ],
+                [
+                    'name'     => 'Manish Rana',
+                    'role'     => 'UI/UX Designer',
+                    'img'      => 'manish-rana.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/mymkrana/',
+                    'desc'     => 'Designs clear, easy-to-use interfaces and page layouts that guide visitors to the next step.',
+                ],
+                [
+                    'name'     => 'Sparsh Yadav',
+                    'role'     => 'Senior Product Designer',
+                    'img'      => 'sparsh-yadav.webp',
+                    'linkedin' => 'https://www.linkedin.com/in/sparsh-yadav-8a794714a/',
+                    'desc'     => 'Shapes product flows and design systems, so the experience stays consistent on every screen.',
                 ],
             ];
             foreach ($team as $member): ?>
-            <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-
-                <!-- Photo -->
-                <div class="relative overflow-hidden" style="height:220px">
-                    <img src="<?= $base . $member['img'] ?>"
-                         alt="<?= htmlspecialchars($member['name']) ?> — <?= htmlspecialchars($member['role']) ?> at Chulbul Design"
-                         class="w-full h-full object-cover object-top"
-                         loading="lazy" width="300" height="220">
-                    <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+            <li class="cbd-team-card">
+                <div class="cbd-team-photo">
+                    <img src="<?= $base ?>/assets/images/team/<?= htmlspecialchars($member['img']) ?>"
+                         alt="<?= htmlspecialchars($member['name'] . ', ' . $member['role']) ?> at Chulbul Design"
+                         width="640" height="800" loading="lazy" decoding="async">
                 </div>
-
-                <!-- Info -->
-                <div class="p-5 flex flex-col flex-1">
-                    <h3 class="font-extrabold text-[#1e1e5c] text-lg mb-0.5"><?= htmlspecialchars($member['name']) ?></h3>
-                    <p class="text-xs font-bold tracking-widest uppercase mb-3" style="color:<?= $member['color'] ?>"><?= htmlspecialchars($member['role']) ?></p>
-                    <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1"><?= htmlspecialchars($member['desc']) ?></p>
-
-                    <!-- Quote -->
-                    <div class="bg-gray-50 rounded-xl px-4 py-3 border-l-4 mt-auto" style="border-color:<?= $member['color'] ?>">
-                        <p class="text-xs text-gray-600 italic leading-relaxed">"<?= htmlspecialchars($member['quote']) ?>"</p>
-                    </div>
+                <a class="cbd-team-in" href="<?= htmlspecialchars($member['linkedin']) ?>" target="_blank" rel="noopener noreferrer"
+                   aria-label="<?= htmlspecialchars($member['name']) ?> on LinkedIn (opens in a new tab)"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                <div class="cbd-team-info">
+                    <h3 class="cbd-team-name"><?= htmlspecialchars($member['name']) ?></h3>
+                    <p class="cbd-team-role"><?= htmlspecialchars($member['role']) ?></p>
+                    <p class="cbd-team-desc"><?= htmlspecialchars($member['desc']) ?></p>
                 </div>
-
-            </div>
+            </li>
             <?php endforeach; ?>
-        </div>
+        </ul>
     </div>
 </section>
 
